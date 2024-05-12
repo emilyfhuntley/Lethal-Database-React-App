@@ -1,0 +1,92 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+
+function CreateEmployee() {
+  const navigate = useNavigate();
+
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    rank: "",
+    status: "",
+  });
+  
+  const handleSubmit = async (e) => {
+    // Prevent page reload
+    e.preventDefault();
+    // Create a new employee object from the formData
+    const newEmployee = {
+      firstName: formData.firstName,
+      lastName: formData.lastName,
+      rank: formData.rank,
+      status: formData.status,
+    };
+
+    try {
+      const URL = import.meta.env.VITE_API_URL + "employees";
+      const response = await axios.post(URL, newEmployee);
+      if (response.status === 201) {
+        navigate("/employees");
+      } else {
+        alert("Error creating employee");
+      }
+    } catch (error) {
+      alert("Error creating employee");
+      console.error("Error creating employee:", error);
+    }
+    // Reset the form fields
+    resetFormFields();
+  };
+
+  const resetFormFields = () => {
+    setFormData({
+      firstName: "",
+      lastName: "",
+      rank: "",
+      status: "",
+    });
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
+  return (
+    <>
+      <h2>Create Employee</h2>
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="firstName">First Name</label>
+        <input
+          type="text"
+          name="firstName"
+          defaultValue={formData.firstName}
+          onChange={handleInputChange}
+        />
+        <label htmlFor="lastName">Last Name</label>
+        <input
+          type="text"
+          name="lastName"
+          defaultValue={formData.lastName}
+          onChange={handleInputChange}
+        />
+        <label htmlFor="rank">Rank</label>
+        <input
+          type="text"
+          name="rank"
+          value={formData.rank}
+          onChange={handleInputChange}
+        />
+        <label htmlFor="status">Status</label>
+        <input type="text" name="status" value={formData.status} onChange={handleInputChange} />
+        <button type="submit">Create Employee</button>
+      </form>
+    </>
+  );
+}
+
+export default CreateEmployee;

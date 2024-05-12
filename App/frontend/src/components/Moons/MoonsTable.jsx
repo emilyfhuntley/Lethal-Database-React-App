@@ -1,0 +1,55 @@
+import { useState, useEffect } from "react";
+import { RiCreativeCommonsZeroFill } from "react-icons/ri";
+import TableRow from "./MoonsTableRow";
+import axios from "axios";
+
+const MoonsTable = () => {
+  const [moons, setMoons] = useState([]);
+
+  const fetchMoons = async () => {
+    try {
+      const URL = import.meta.env.VITE_API_URL + "moons";
+      const response = await axios.get(URL);
+      setMoons(response.data);
+    } catch (error) {
+      alert("Error fetching moons from the server.");
+      console.error("Error fetching moons:", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchMoons();
+  }, []);
+
+  return (
+    <div>
+      <h2>Moons Table</h2>
+      {moons.length === 0 ? (
+        <div>
+          <RiCreativeCommonsZeroFill size={70} color="#ccc" />
+          <p>No moon in Moons found.</p>
+        </div>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>Moon ID</th>
+              <th>Name</th>
+              <th>Visit Cost</th>
+              <th>Risk Level</th>
+              <th>Edit</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            {moons.map((moon) => (
+              <TableRow key={moon.id} moon={moon} fetchMoons={fetchMoons} />
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+};
+
+export default MoonsTable;
