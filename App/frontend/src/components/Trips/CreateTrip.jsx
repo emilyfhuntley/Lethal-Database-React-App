@@ -17,7 +17,7 @@ function CreateTrip() {
     // Prevent page reload
     e.preventDefault();
     // Create a new moon object from the formData
-    const newMoon = {
+    const newTrip = {
       date: formData.date,
       quotaMet: formData.quotaMet,
       weather: formData.weather,

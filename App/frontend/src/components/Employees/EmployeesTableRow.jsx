@@ -11,6 +11,7 @@ const TableRow = ({ employee, fetchEmployees }) => {
   const handleEdit = () => {
     // We can access the id (and query the person) with useParams() in the UpdateEmployee component
     navigate("/employees/edit/" + employee.employeeID, { state: { employee } });
+    
   };
 
   const deleteRow = async () => {
@@ -28,13 +29,18 @@ const TableRow = ({ employee, fetchEmployees }) => {
     fetchEmployees();
   };
 
+  const statusMapping = {
+    0: "Dead",
+    1: "Alive"
+  };
+  
   return (
     <tr key={employee.employeeID}>
       <td>{employee.employeeID}</td>
       <td>{employee.firstName}</td>
       <td>{employee.lastName}</td>
       <td>{employee.rank}</td>
-      <td>{employee.status}</td>
+      <td>{statusMapping[employee.status]}</td>
       <td>
         <BiEditAlt onClick={handleEdit} size={25} style={{ cursor: "pointer" }} />
       </td>

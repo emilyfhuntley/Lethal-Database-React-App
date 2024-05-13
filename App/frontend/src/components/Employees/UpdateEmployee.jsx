@@ -13,7 +13,7 @@ const UpdateEmployee = () => {
     firstName: prevEmployee.firstName || '',
     lastName: prevEmployee.lastName || '',
     rank: prevEmployee.rank || '',
-    status: prevEmployee.status || '',
+    status: prevEmployee.status === 0 ? '0' : '1',
   });
 
   const handleInputChange = (event) => {
@@ -84,23 +84,23 @@ const UpdateEmployee = () => {
           />
         </div>
         <div>
-          <label>Rank:</label>
-          <input
-            type="text"
-            name="rank"
-            onChange={handleInputChange}
-            defaultValue={prevEmployee.rank}
-          />
+        <label htmlFor="rank">Rank</label>
+          <select name="rank" value={formData.rank} onChange={handleInputChange}>
+            <option value="">&nbsp;</option>
+            <option value="Intern">Intern</option>
+            <option value="Part-Timer">Part-Timer</option>
+            <option value="Employee">Employee</option>
+            <option value="Leader">Leader</option>
+            <option value="Boss">Boss</option>
+          </select>
         </div>
         <div>
-          <label>Status:</label>
-          <input
-            type="text"
-            name="status"
-            onChange={handleInputChange}
-            required
-            defaultValue={prevEmployee.status}
-          />
+        <label htmlFor="status">Status</label>
+        <select name="status" value={formData.status} onChange={handleInputChange}>
+          <option value="">&nbsp;</option>
+          <option value="0">Dead</option>
+          <option value="1">Alive</option>
+        </select>
         </div>
         <button type="button" onClick={() => navigate("/employees")}>
           Cancel
@@ -112,4 +112,6 @@ const UpdateEmployee = () => {
 };
 
 export default UpdateEmployee;
+
+
 

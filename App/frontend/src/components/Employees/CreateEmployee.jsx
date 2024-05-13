@@ -75,14 +75,22 @@ function CreateEmployee() {
           onChange={handleInputChange}
         />
         <label htmlFor="rank">Rank</label>
-        <input
-          type="text"
-          name="rank"
-          value={formData.rank}
-          onChange={handleInputChange}
-        />
+        <select name="rank" value={formData.rank} onChange={handleInputChange}>
+          <option value="">&nbsp;</option>
+          <option value="Intern">Intern</option>
+          <option value="Part-Timer">Part-Timer</option>
+          <option value="Employee">Employee</option>
+          <option value="Leader">Leader</option>
+          <option value="Boss">Boss</option>
+        </select>
+
         <label htmlFor="status">Status</label>
-        <input type="text" name="status" value={formData.status} onChange={handleInputChange} />
+        <select name="status" value={formData.status} onChange={handleInputChange}>
+          <option value="">&nbsp;</option>
+          <option value="0">Dead</option>
+          <option value="1">Alive</option>
+        </select>
+
         <button type="submit">Create Employee</button>
       </form>
     </>

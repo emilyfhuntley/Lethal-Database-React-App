@@ -28,13 +28,18 @@ const TableRow = ({ monster, fetchMonsters}) => {
     fetchMonsters();
   };
 
+  const monstersMapping = {
+    0: "No",
+    1: "Yes"
+  }
+
   return (
     <tr key={monster.monsterID}>
       <td>{monster.monsterID}</td>
       <td>{monster.species}</td>
-      <td>{monster.killable}</td>
+      <td>{monstersMapping[monster.killable]}</td>
       <td>{monster.location}</td>
-      <td>{monster.hostile}</td>
+      <td>{monstersMapping[monster.hostile]}</td>
       <td>
         <BiEditAlt onClick={handleEdit} size={25} style={{ cursor: "pointer" }} />
       </td>

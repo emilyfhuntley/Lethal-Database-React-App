@@ -38,10 +38,17 @@ const getEmployeeByID = async (req, res) => {
   }
 };
 
+const statusMapping = {
+    "Dead": 0,
+    "Alive": 1
+};
+
 // Returns status of creation of new employee in Employees
 const createEmployee = async (req, res) => {
   try {
     const { firstName, lastName, rank, status } = req.body;
+    const statusMapped = statusMapping[status] || status;
+    console.log("Mapped Status:", statusMapped);
     const query =
       "INSERT INTO Employees (firstName, lastName, rank, status) VALUES (?, ?, ?, ?)";
 
@@ -49,7 +56,7 @@ const createEmployee = async (req, res) => {
       firstName,
       lastName,
       rank,
-      status,
+      statusMapped,
     ]);
     res.status(201).json(response);
   } catch (error) {
@@ -78,7 +85,8 @@ const updateEmployee = async (req, res) => {
     if (!lodash.isEqual(newEmployee, oldEmployee)) {
       const query =
         "UPDATE Employees SET firstName=?, lastName=?, rank=?, status=? WHERE employeeID = ?";
-
+      
+        console.log("Mapped Status:", newEmployee.status);
       const values = [
         newEmployee.firstName,
         newEmployee.lastName,
