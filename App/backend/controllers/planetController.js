@@ -152,5 +152,5 @@ module.exports = {
   getPlanetByID,
   createPlanet,
   updatePlanet,
-  deletePlanet,
+  deletePlanet
 };

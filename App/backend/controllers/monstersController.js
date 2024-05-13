@@ -148,5 +148,5 @@ module.exports = {
   getMonsterByID,
   createMonster,
   updateMonster,
-  deleteMonster,
+  deleteMonster
 };

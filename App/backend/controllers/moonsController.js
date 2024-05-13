@@ -146,5 +146,5 @@ module.exports = {
   getMoonByID,
   createMoon,
   updateMoon,
-  deleteMoon,
+  deleteMoon
 };

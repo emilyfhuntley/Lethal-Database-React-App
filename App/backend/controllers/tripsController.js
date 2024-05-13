@@ -150,5 +150,5 @@ module.exports = {
   getTripByID,
   createTrip,
   updateTrip,
-  deleteTrip,
+  deleteTrip
 };

@@ -23,9 +23,9 @@ const getTripsHasMonsters = async (req, res) => {
 // Returns a single monster by their unique ID from Monsters
 const getTripsHasMonstersByID = async (req, res) => {
   try {
-    const monsterID = req.params.id;
-    const query = "SELECT * FROM TripsHasMonsters WHERE id = ?";
-    const [result] = await db.query(query, [monsterID]);
+    const tripMonsterID = req.params.id;
+    const query = "SELECT * FROM TripsHasMonsters WHERE tripMonsterid = ?";
+    const [result] = await db.query(query, [tripMonsterID]);
     // Check if monster was found
     if (result.length === 0) {
       return res.status(404).json({ error: "tripshasmonsters not found" });
@@ -43,7 +43,7 @@ const createTripsHasMonsters = async (req, res) => {
   try {
     const { tripID, monsterID, killed } = req.body;
     const query =
-      "INSERT INTO TripsHasMonsters (species, killable, location, hostile) VALUES (?, ?, ?, ?)";
+      "INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (?, ?, ?)";
 
     const response = await db.query(query, [
       tripID,
@@ -71,10 +71,10 @@ const updateTripsHasMonsters = async (req, res) => {
         tripMonsterID,
     ]);
 
-    const oldTripsHasMonstersr = data[0];
+    const oldTripsHasMonsters = data[0];
 
     // If any attributes are not equal, perform update
-    if (!lodash.isEqual(newTripsHasMonsters, oldTripsHasMonstersr)) {
+    if (!lodash.isEqual(newTripsHasMonsters, oldTripsHasMonsters)) {
       const query =
         "UPDATE TripsHasMonsters SET tripID=?, monsterID=?, killed=? WHERE tripMonsterID = ?";
 
@@ -130,7 +130,7 @@ const deleteTripsHasMonsters = async (req, res) => {
     //);
 
     // Delete the monster from Monsters
-    await db.query("DELETE FROM TripsHasMonsters WHERE tripMonsterID  = ?", [monsterID]);
+    await db.query("DELETE FROM TripsHasMonsters WHERE tripMonsterID  = ?", [tripMonsterID]);
 
     // Return the appropriate status code
     res.status(204).json({ message: "Monster deleted successfully" })
@@ -146,5 +146,5 @@ module.exports = {
   getTripsHasMonstersByID,
   createTripsHasMonsters,
   updateTripsHasMonsters,
-  deleteTripsHasMonsters,
+  deleteTripsHasMonsters
 };

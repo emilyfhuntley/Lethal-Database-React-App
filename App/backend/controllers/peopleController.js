@@ -151,5 +151,5 @@ module.exports = {
   getPersonByID,
   createPerson,
   updatePerson,
-  deletePerson,
+  deletePerson
 };

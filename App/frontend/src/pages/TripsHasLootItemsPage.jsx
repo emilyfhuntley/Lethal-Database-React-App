@@ -6,14 +6,14 @@ import UpdateTripsHasLootItems from "../components/TripsHasLootItems/UpdateTrips
 function TripsHasLootItemsPage() {
   return (
     <div>
-      <h1>TripsMonsters Intersection Page</h1>
+      <h1>TripsLootItems Intersection Page</h1>
       <nav>
         <ul>
           <li>
-            <Link to="/tripshasmonsters">TripsMonsters Table</Link>
+            <Link to="/tripshaslootitems">TripsLootItems Table</Link>
           </li>
           <li>
-            <Link to="/tripshasmonsters/add">Add TripsMonsters</Link>
+            <Link to="/tripshaslootitems/add">Add TripsLootItems</Link>
           </li>
         </ul>
       </nav>
@@ -26,4 +26,4 @@ function TripsHasLootItemsPage() {
   );
 }
 
-export default TripsHasMonstersPage;
+export default TripsHasLootItemsPage;

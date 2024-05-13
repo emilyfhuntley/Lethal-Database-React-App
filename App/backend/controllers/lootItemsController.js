@@ -148,5 +148,5 @@ module.exports = {
   getLootItemByID,
   createLootItem,
   updateLootItem,
-  deleteLootItem,
+  deleteLootItem
 };

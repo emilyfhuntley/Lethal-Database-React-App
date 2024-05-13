@@ -33,6 +33,9 @@ const Navbar = () => {
           <li>
             <Link to="/tripshasmonsters">TripsHasMonsters</Link>
           </li>
+          <li>
+            <Link to="/tripshaslootitems">TripsHasLootItems</Link>
+          </li>
         </ul>
       </nav>
     </header>

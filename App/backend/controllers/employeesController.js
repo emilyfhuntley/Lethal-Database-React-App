@@ -148,5 +148,5 @@ module.exports = {
   getEmployeeByID,
   createEmployee,
   updateEmployee,
-  deleteEmployee,
+  deleteEmployee
 };
