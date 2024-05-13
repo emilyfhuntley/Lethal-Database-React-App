@@ -27,6 +27,9 @@ const Navbar = () => {
           <li>
             <Link to="/moons">Moons</Link>
           </li>
+          <li>
+            <Link to="/trips">Trips</Link>
+          </li>
         </ul>
       </nav>
     </header>

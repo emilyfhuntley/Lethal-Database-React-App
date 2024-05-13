@@ -7,6 +7,7 @@ import EmployeesPage from "./pages/EmployeesPage";
 import MonstersPage from "./pages/MonstersPage";
 import LootItemsPage from "./pages/LootItemsPage";
 import MoonsPage from "./pages/MoonsPage";
+import TripsPage from "./pages/TripsPage";
 import Navbar from "./components/navbar/NavBar";
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
         <Route path="/monsters/*" element={<MonstersPage />} />
         <Route path="/lootitems/*" element={<LootItemsPage />} />
         <Route path="/moons/*" element={<MoonsPage />} />
+        <Route path="/trips/*" element={<TripsPage />} />
       </Routes>
     </>
   );

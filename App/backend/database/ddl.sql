@@ -1,121 +1,169 @@
--- Disable foreign key checks temporarily
-SET
-    foreign_key_checks = 0;
+-- Project Group 27
+-- Members: Fadi Othman and Emily Huntley
+-- Project Title: Lethal Database
+-- Assignment: Step 2 (Draft)
+-- Idea source: The major themes of this database are inspired by the video game
+--              Lethal Company by Zeekerss, retrieved 5/8/2024 and found here: 
+--              https://store.steampowered.com/app/1966720/Lethal_Company/
 
--- Planets table
-DROP TABLE IF EXISTS `bsg_planets`;
+-- Disable commits and foreign key checks
+SET FOREIGN_KEY_CHECKS=0;
+SET AUTOCOMMIT = 0;
 
-CREATE TABLE `bsg_planets` (
-    `id` INT(11) NOT NULL AUTO_INCREMENT,
-    `name` VARCHAR(255) NOT NULL,
-    `population` BIGINT(20) DEFAULT NULL,
-    `language` VARCHAR(255) DEFAULT NULL,
-    `capital` VARCHAR(255) DEFAULT NULL,
-    PRIMARY KEY (`id`),
-    UNIQUE KEY `name` (`name`)
+-- Drop tables to avoid import errors
+DROP TABLE IF EXISTS Trips;
+DROP TABLE IF EXISTS Monsters;
+DROP TABLE IF EXISTS LootItems;
+DROP TABLE IF EXISTS Moons;
+DROP TABLE IF EXISTS Employees;
+DROP TABLE IF EXISTS TripsHasLootItems;
+DROP TABLE IF EXISTS TripsHasMonsters;
+
+-- Create Employees table
+CREATE TABLE Employees (
+    employeeID INT NOT NULL AUTO_INCREMENT,
+    firstName VARCHAR(50) NOT NULL,
+    lastName VARCHAR(50) NOT NULL,
+    rank VARCHAR(50) NOT NULL,
+    status TINYINT(1) NOT NULL,
+    PRIMARY KEY (employeeID)
 );
 
-INSERT INTO
-    `bsg_planets` (
-        `id`,
-        `name`,
-        `population`,
-        `language`,
-        `capital`
-    )
-VALUES
-    (
-        1,
-        'Gemenon',
-        2800000000,
-        'Old Gemenese',
-        'Oranu'
-    ),
-    (2, 'Leonis', 2600000000, 'Leonese', 'Luminere'),
-    (
-        3,
-        'Caprica',
-        4900000000,
-        'Caprican',
-        'Caprica City'
-    ),
-    (7, 'Sagittaron', 1700000000, NULL, 'Tawa'),
-    (16, 'Aquaria', 25000, NULL, NULL),
-    (17, 'Canceron', 6700000000, NULL, 'Hades'),
-    (18, 'Libran', 2100000, NULL, NULL),
-    (19, 'Picon', 1400000000, NULL, 'Queestown'),
-    (20, 'Scorpia', 450000000, NULL, 'Celeste'),
-    (21, 'Tauron', 2500000000, 'Tauron', 'Hypatia'),
-    (22, 'Virgon', 4300000000, NULL, 'Boskirk');
-
--- Certification table
-DROP TABLE IF EXISTS `bsg_cert`;
-
-CREATE TABLE `bsg_cert` (
-    `id` INT(11) NOT NULL AUTO_INCREMENT,
-    `title` VARCHAR(255) NOT NULL,
-    PRIMARY KEY (`id`)
+-- Create Moons table
+CREATE TABLE Moons (
+    moonID INT NOT NULL AUTO_INCREMENT, 
+    name VARCHAR(50),
+    visitCost INT NOT NULL,
+    riskLevel VARCHAR(50) NOT NULL,
+    PRIMARY KEY (moonID)
 );
 
-INSERT INTO
-    `bsg_cert` (`id`, `title`)
-VALUES
-    (1, 'Raptor'),
-    (2, 'Viper'),
-    (3, 'Mechanic'),
-    (4, 'Command');
-
--- People table
-DROP TABLE IF EXISTS `bsg_people`;
-
-CREATE TABLE `bsg_people` (
-    `id` INT(11) NOT NULL AUTO_INCREMENT,
-    `fname` VARCHAR(255) NOT NULL,
-    `lname` VARCHAR(255) DEFAULT NULL,
-    `homeworld` INT(11) DEFAULT NULL,
-    `age` INT(11) DEFAULT NULL,
-    PRIMARY KEY (`id`),
-    KEY `homeworld` (`homeworld`),
-    CONSTRAINT `bsg_people_ibfk_1` FOREIGN KEY (`homeworld`) REFERENCES `bsg_planets` (`id`) ON DELETE
-    SET
-        NULL ON UPDATE CASCADE
-) ENGINE = InnoDB AUTO_INCREMENT = 10 DEFAULT CHARSET = latin1;
-
-INSERT INTO
-    `bsg_people` (`id`, `fname`, `lname`, `homeworld`, `age`)
-VALUES
-    (1, 'William', 'Adama', 3, 61),
-    (2, 'Lee', 'Adama', 3, 30),
-    (3, 'Laura', 'Roslin', 3, NULL),
-    (4, 'Kara', 'Thrace', 3, NULL),
-    (5, 'Gaius', 'Baltar', 3, NULL),
-    (6, 'Saul', 'Tigh', NULL, 71),
-    (7, 'Karl', 'Agathon', 1, NULL),
-    (8, 'Galen', 'Tyrol', 1, 32),
-    (9, 'Callandra', 'Henderson', NULL, NULL);
-
--- Certification-People relationship table
-CREATE TABLE `bsg_cert_people` (
-    `cid` INT(11) NOT NULL DEFAULT '0',
-    `pid` INT(11) NOT NULL DEFAULT '0',
-    PRIMARY KEY (`cid`, `pid`),
-    KEY `pid` (`pid`),
-    CONSTRAINT `bsg_cert_people_ibfk_1` FOREIGN KEY (`cid`) REFERENCES `bsg_cert` (`id`),
-    CONSTRAINT `bsg_cert_people_ibfk_2` FOREIGN KEY (`pid`) REFERENCES `bsg_people` (`id`)
+-- Create Trips table
+CREATE TABLE Trips (
+    tripID INT NOT NULL AUTO_INCREMENT,
+    date DATE NOT NULL,
+    quotaMet TINYINT(1) NOT NULL,
+    weather VARCHAR(50) NOT NULL,
+    moonID INT,
+    employeeID INT,
+    PRIMARY KEY (tripID),
+    FOREIGN KEY (moonID) REFERENCES Moons(moonID),
+    FOREIGN KEY (employeeID)  REFERENCES Employees(employeeID)
 );
 
-INSERT INTO
-    `bsg_cert_people` (`cid`, `pid`)
-VALUES
-    (2, 2),
-    (4, 2),
-    (4, 3),
-    (2, 4),
-    (4, 6),
-    (1, 7),
-    (3, 8),
-    (3, 9);
+-- Create LootItems table
+CREATE TABLE LootItems (
+    lootItemID INT NOT NULL AUTO_INCREMENT, 
+    name VARCHAR(50) NOT NULL,
+    value INT NOT NULL,
+    weight INT NOT NULL,
+    action VARCHAR(50) DEFAULT NULL,
+    PRIMARY KEY (lootItemID)
+);
 
--- Re-enable foreign key checks
-SET
-    foreign_key_checks = 1;
+-- Create Monsters table
+CREATE TABLE Monsters (
+    monsterID INT NOT NULL AUTO_INCREMENT, 
+    species VARCHAR(50) NOT NULL,
+    killable TINYINT(1) NOT NULL, 
+    location VARCHAR(50) NOT NULL,
+    hostile TINYINT(1) NOT NULL,
+    PRIMARY KEY (monsterID)
+);
+
+-- Create intersection table for Trips and LootItems
+CREATE TABLE TripsHasLootItems (
+    tripLootItemID INT AUTO_INCREMENT UNIQUE NOT NULL,
+    tripID INT, 
+    lootItemID INT,
+    quantity INT NOT NULL,
+    PRIMARY KEY (tripLootItemID),
+    FOREIGN KEY (tripID) REFERENCES Trips(tripID) ON DELETE CASCADE,
+    FOREIGN KEY (lootItemID) REFERENCES LootItems(lootItemID) ON DELETE CASCADE
+);
+
+-- Create intersection table for Trips and Monsters
+CREATE TABLE TripsHasMonsters (
+    tripMonsterID INT AUTO_INCREMENT UNIQUE NOT NULL,
+    tripID INT, 
+    monsterID INT, 
+    killed TINYINT(1) NOT NULL,
+    PRIMARY KEY (tripMonsterID),
+    FOREIGN KEY (tripID) REFERENCES Trips(tripID) ON DELETE CASCADE,
+    FOREIGN KEY (monsterID) REFERENCES Monsters(monsterID) ON DELETE CASCADE
+);
+
+-- Insert sample Employees data
+INSERT INTO Employees (firstName, lastName, rank, status)
+VALUES
+('Sigurd', 'Davis', 'Boss', 1),
+('Richard', 'Smith', 'Leader', 0),
+('Desmond', 'James', 'Intern', 1),
+('Jess', 'Thompson', 'Employee', 1),
+('Ava', 'Patel', 'Employee', 1);
+
+-- Insert sample Moons data
+-- Sample data is based on the following, retrieved 5/8/2024:
+-- https://lethal-company.fandom.com/wiki/Moons
+INSERT INTO Moons (name, visitCost, riskLevel)
+VALUES
+('Experimentation', 0, 'B'),
+('Assurance', 0, 'D'),
+('Vow', 0, 'C'),
+('Dine', 600, 'S'),
+('Titan', 700, 'S+');
+
+-- Insert sample Trips data
+INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID)
+VALUES 
+('2018-09-27', 1, 'foggy', 3, 3),
+('2019-01-03', 1, 'clear', 1, 5),
+('2019-02-21', 1, 'rainy', 2, 2),
+('2020-05-27', 0, 'eclipsed', 4, 2),
+('2020-06-19', 1, 'clear', 3, 1);
+
+-- Insert sample Monsters data
+-- Sample data is based on the following, retrieved 5/8/2024:
+-- https://lethal-company.fandom.com/wiki/Bestiary 
+INSERT INTO Monsters(species, killable, location, hostile)
+VALUES
+('Bracken', 1, 'Indoor', 1),
+('Eyeless Dog', 1, 'Outdoor', 1),
+('Coil-Head', 0, 'Indoor', 1),
+('Forest Keeper', 0, 'Outdoor', 1),
+('Earth Leviathan', 0, 'Outdoor', 1),
+('Hoarding Bug', 1, 'Indoor', 0);
+
+-- Insert sample LootItems data
+-- Sample data is based on the following, retrieved 5/8/2024:
+-- https://lethal-company.fandom.com/wiki/Scrap 
+INSERT INTO LootItems (name, value, weight, action)
+VALUES 
+('Airhorn', 60, 1, 'Makes Noise'),
+('Bottles', 50, 19, NULL),
+('Stop Sign', 42, 24, 'Weapon'),
+('Hair Brush', 25, 11, NULL),
+('Shotgun', 40, 16, 'Weapon');
+
+-- Insert sample Trips/LootItems connection data
+INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity)
+VALUES 
+(1, 1, 3),
+(2, 2, 1),
+(3, 1, 2),
+(3, 2, 2),
+(4, 3, 1);
+
+-- Insert sample Trips/Monsters connection data
+INSERT INTO TripsHasMonsters (tripID, monsterID, killed)
+VALUES 
+(1, 1, 0),
+(1, 4, 0),
+(3, 2, 1),
+(3, 1, 1),
+(4, 3, 0),
+(5, 6, 1);
+
+-- Reenable commits and foreign key checks
+SET FOREIGN_KEY_CHECKS=1;
+COMMIT;

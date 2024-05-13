@@ -1,0 +1,154 @@
+// Load db config
+const db = require("../database/config");
+// Load .env variables
+require("dotenv").config();
+// Util to deep-compare two objects
+const lodash = require("lodash");
+
+// Returns all rows of trip in Trips
+const getTrips = async (req, res) => {
+  try {
+    // Select all rows from the "Trips" table
+    const query = "SELECT * FROM Trips";
+    // Execute the query using the "db" object from the configuration file
+    const [rows] = await db.query(query);
+    // Send back the rows to the client
+    res.status(200).json(rows);
+  } catch (error) {
+    console.error("Error fetching trips from the database:", error);
+    res.status(500).json({ error: "Error fetching trips" });
+  }
+};
+
+// Returns a single trip by their unique ID from Trips
+const getTripByID = async (req, res) => {
+  try {
+    const tripID = req.params.id;
+    const query = "SELECT * FROM Trips WHERE tripID = ?";
+    const [result] = await db.query(query, [tripID]);
+    // Check if trip was found
+    if (result.length === 0) {
+      return res.status(404).json({ error: "Trip not found" });
+    }
+    const trip = result[0];
+    res.json(trip);
+  } catch (error) {
+    console.error("Error fetching trip from the database:", error);
+    res.status(500).json({ error: "Error fetching trip" });
+  }
+};
+
+// Returns status of creation of new trip in Trips
+const createTrip = async (req, res) => {
+  try {
+    const { name, visitCost, riskLevel } = req.body;
+    const query =
+      "INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID) VALUES (?, ?, ?, ?, ?)";
+
+    const response = await db.query(query, [
+      date,
+      quotaMet,
+      weather,
+      moonID,
+      employeeID
+    ]);
+    res.status(201).json(response);
+  } catch (error) {
+    // Print the error for the dev
+    console.error("Error creating trip:", error);
+    // Inform the client of the error
+    res.status(500).json({ error: "Error creating trip" });
+  }
+};
+
+
+const updateTrip = async (req, res) => {
+  // Get the trip ID
+  const tripID = req.params.id;
+  // Get the trip object
+  const newTrip = req.body;
+
+  try {
+    const [data] = await db.query("SELECT * FROM Trips WHERE tripID = ?", [
+      tripID,
+    ]);
+
+    const oldTrip = data[0];
+
+    // If any attributes are not equal, perform update
+    if (!lodash.isEqual(newTrip, oldTrip)) {
+      const query =
+        "UPDATE Trips SET date=?, quotaMet=?, weather=?, moonID=?, employeeID=? WHERE tripID = ?";
+
+      const values = [
+        newTrip.date,
+        newTrip.quotaMet,
+        newTrip.weather,
+        newTrip.moonID,
+        newTrip.employeeID,
+        tripID,
+      ];
+
+      // Perform the update
+      await db.query(query, values);
+      // Inform client of success and return 
+      return res.json({ message: "Trip updated successfully." });
+    }
+
+    res.json({ message: "Trip details are the same, no update" });
+  } catch (error) {
+    console.log("Error updating Trip", error);
+    res
+      .status(500)
+      .json({ error: `Error updating the trip with id ${tripID}` });
+  }
+};
+
+// Endpoint to delete a trip from the database
+const deleteTrip= async (req, res) => {
+  console.log("Deleting trip with id:", req.params.id);
+  const tripID = req.params.id;
+
+  try {
+    // Ensure the trip exitst
+    const [isExisting] = await db.query(
+      "SELECT 1 FROM Trips WHERE tripID = ?",
+      [tripID]
+    );
+
+    // If the trip doesn't exist, return an error
+    if (isExisting.length === 0) {
+      return res.status(404).send("Trip not found");
+    }
+
+    // Delete related records from the intersection table (see FK contraints bsg_cert_people)
+    //const [response] = await db.query(
+      //"DELETE FROM bsg_cert_people WHERE pid = ?",
+      //[personID]
+    //);
+
+    //console.log(
+      //"Deleted",
+      //response.affectedRows,
+      //"rows from bsg_cert_people intersection table"
+    //);
+
+    // Delete the moon from Moons
+    await db.query("DELETE FROM Trips WHERE tripID  = ?", [tripID]);
+
+    // Return the appropriate status code
+    res.status(204).json({ message: "Trip deleted successfully" })
+  } catch (error) {
+    console.error("Error deleting trip from the database:", error);
+    res.status(500).json({ error: error.message });
+  }
+};
+
+// Export the functions as methods of an object
+module.exports = {
+  getTrips,
+  getTripByID,
+  createTrip,
+  updateTrip,
+  deleteTrip,
+};
