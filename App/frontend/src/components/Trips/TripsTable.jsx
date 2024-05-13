@@ -36,9 +36,11 @@ const TripsTable = () => {
               <th>Trip ID</th>
               <th>Date</th>
               <th>quotaMet</th>
+              <th>Employee</th>
+              <th>Moon</th>
               <th>Weather</th>
-              <th>Moon ID</th>
-              <th>Employee ID</th>
+              <th>Loot Collected</th>
+              <th>Monsters Seen</th>
               <th>Edit</th>
               <th>Delete</th>
             </tr>

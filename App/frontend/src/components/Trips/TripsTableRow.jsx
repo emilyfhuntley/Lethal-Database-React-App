@@ -28,18 +28,20 @@ const TableRow = ({ trip, fetchTrips }) => {
     fetchTrips();
   };
 
-  const tripsMapping = {
-    0: "No",
-    1: "Yes"
-  }
+  //const tripsMapping = {
+    //0: "No",
+    //1: "Yes"
+  //}
   return (
     <tr key={trip.tripID}>
       <td>{trip.tripID}</td>
       <td>{trip.date.slice(0,10)}</td>
-      <td>{tripsMapping[trip.quotaMet]}</td>
+      <td>{trip.quotaMet}</td>
+      <td>{trip.employee}</td>
+      <td>{trip.moon_name}</td>
       <td>{trip.weather}</td>
-      <td>{trip.moonID}</td>
-      <td>{trip.employeeID}</td>
+      <td>{trip.loot_items}</td>
+      <td>{trip.monsters}</td>
       <td>
         <BiEditAlt onClick={handleEdit} size={25} style={{ cursor: "pointer" }} />
       </td>

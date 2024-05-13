@@ -9,7 +9,34 @@ const lodash = require("lodash");
 const getTrips = async (req, res) => {
   try {
     // Select all rows from the "Trips" table
-    const query = "SELECT * FROM Trips";
+    const query = `SELECT Trips.tripID, 
+    Trips.date, 
+     CASE Trips.quotaMet
+     WHEN 1 THEN 'Yes'
+     WHEN 0 THEN 'No'
+ END AS quotaMet, 
+    CONCAT(Employees.firstName, ' ', Employees.lastName) AS employee, 
+    Moons.name AS moon_name, 
+    Trips.weather, 
+    GROUP_CONCAT(DISTINCT CONCAT(LootItems.name, ' (', TripsHasLootItems.quantity, ')')) AS loot_items,
+    GROUP_CONCAT(DISTINCT CONCAT(Monsters.species, 
+                                 CASE 
+                                     WHEN TripsHasMonsters.killed = 1 THEN CONCAT(' (Killed)') 
+                                     ELSE '' 
+                                 END)) AS monsters
+FROM Trips 
+INNER JOIN Employees ON Trips.employeeID = Employees.employeeID 
+INNER JOIN Moons ON Trips.moonID = Moons.moonID 
+LEFT JOIN TripsHasLootItems ON Trips.tripID = TripsHasLootItems.tripID 
+LEFT JOIN LootItems ON TripsHasLootItems.lootItemID = LootItems.lootItemID
+LEFT JOIN TripsHasMonsters ON Trips.tripID = TripsHasMonsters.tripID 
+LEFT JOIN Monsters ON TripsHasMonsters.monsterID = Monsters.monsterID
+GROUP BY Trips.tripID, 
+      Trips.date, 
+      Trips.quotaMet, 
+      employee,
+      moon_name,
+      Trips.weather;`;
     // Execute the query using the "db" object from the configuration file
     const [rows] = await db.query(query);
     // Send back the rows to the client
