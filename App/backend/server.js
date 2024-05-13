@@ -21,6 +21,7 @@ app.use("/api/monsters", require("./routes/monstersRoutes"));
 app.use("/api/lootitems", require("./routes/lootItemsRoutes"));
 app.use("/api/moons", require("./routes/moonsRoutes"));
 app.use("/api/trips", require("./routes/tripsRoutes"));
+app.use("/api/tripshasmonsters", require("./routes/tripsHasMonstersRoutes"));
 
 // Add your Connect DB Activitiy Code Below:
 
