@@ -13,7 +13,7 @@ const UpdateMonster = () => {
     species: prevMonster.species || '',
     killable: prevMonster.killable || '',
     location: prevMonster.location || '',
-    hostile: prevMonster.hostile || '',
+    hostile: prevMonster.hostile === 0 ? '0' : '1',
   });
 
   const handleInputChange = (event) => {
@@ -74,14 +74,11 @@ const UpdateMonster = () => {
           />
         </div>
         <div>
-          <label>Killable</label>
-          <input
-            type="text"
-            name="killable"
-            onChange={handleInputChange}
-            required
-            defaultValue={prevMonster.killable}
-          />
+        <label htmlFor="killable">Killable</label>
+          <select name="killable" value={formData.killable} onChange={handleInputChange}>
+          <option value="0">No</option>
+          <option value="1">Yes</option>
+          </select>
         </div>
         <div>
           <label>Location</label>
@@ -93,15 +90,14 @@ const UpdateMonster = () => {
           />
         </div>
         <div>
-          <label>Hostile</label>
-          <input
-            type="text"
-            name="hostile"
-            onChange={handleInputChange}
-            required
-            defaultValue={prevMonster.hostile}
-          />
+        <label htmlFor="hostile">Hostile</label>
+        <select name="hostile" value={formData.hostile} onChange={handleInputChange}>
+          <option value="">&nbsp;</option>
+          <option value="0">No</option>
+          <option value="1">Yes</option>
+        </select>
         </div>
+
         <button type="button" onClick={() => navigate("/monsters")}>
           Cancel
         </button>

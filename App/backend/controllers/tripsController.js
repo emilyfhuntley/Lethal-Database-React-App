@@ -41,7 +41,7 @@ const getTripByID = async (req, res) => {
 // Returns status of creation of new trip in Trips
 const createTrip = async (req, res) => {
   try {
-    const { name, visitCost, riskLevel } = req.body;
+    const { date, quotaMet, weather, moonID, employeeID } = req.body;
     const query =
       "INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID) VALUES (?, ?, ?, ?, ?)";
 
@@ -49,7 +49,7 @@ const createTrip = async (req, res) => {
       date,
       quotaMet,
       weather,
-      moonID,
+      moonID ,
       employeeID
     ]);
     res.status(201).json(response);

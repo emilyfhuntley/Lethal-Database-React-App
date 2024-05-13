@@ -28,11 +28,15 @@ const TableRow = ({ trip, fetchTrips }) => {
     fetchTrips();
   };
 
+  const tripsMapping = {
+    0: "No",
+    1: "Yes"
+  }
   return (
     <tr key={trip.tripID}>
       <td>{trip.tripID}</td>
       <td>{trip.date.slice(0,10)}</td>
-      <td>{trip.quotaMet}</td>
+      <td>{tripsMapping[trip.quotaMet]}</td>
       <td>{trip.weather}</td>
       <td>{trip.moonID}</td>
       <td>{trip.employeeID}</td>
