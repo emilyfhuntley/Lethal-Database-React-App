@@ -8,14 +8,11 @@ function MoonsPage() {
     <div>
       <h1>Moons Page</h1>
       <nav>
-        <ul>
-          <li>
-            <Link to="/moons">Moons Table</Link>
-          </li>
-          <li>
-            <Link to="/moons/add">Add Moon</Link>
-          </li>
-        </ul>
+
+      <a> <Link to="/moons">Moons Table</Link> </a> |
+
+      <a> <Link to="/moons/add">Add Moon</Link> </a> |
+
       </nav>
       <Routes>
         <Route path="/" element={<MoonsTable />} />

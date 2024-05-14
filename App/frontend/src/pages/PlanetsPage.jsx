@@ -13,7 +13,7 @@ function PlanetPage() {
             <Link to="/planets">BSG Planet Table</Link>
           </li>
           <li>
-            <Link to="/planets/add">Add BSG Planet</Link>
+            <Link to="/planets/add">Add BSG Planet</Link> 
           </li>
         </ul>
       </nav>

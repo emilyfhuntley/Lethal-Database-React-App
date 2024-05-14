@@ -8,14 +8,11 @@ function TripsHasLootItemsPage() {
     <div>
       <h1>TripsLootItems Intersection Page</h1>
       <nav>
-        <ul>
-          <li>
-            <Link to="/tripshaslootitems">TripsLootItems Table</Link>
-          </li>
-          <li>
-            <Link to="/tripshaslootitems/add">Add TripsLootItems</Link>
-          </li>
-        </ul>
+
+      <a> <Link to="/tripshaslootitems">TripsLootItems Table</Link> </a> |
+
+      <a> <Link to="/tripshaslootitems/add">Add TripsLootItems</Link> </a> |
+
       </nav>
       <Routes>
         <Route path="/" element={<TripsHasLootItemsTable />} />

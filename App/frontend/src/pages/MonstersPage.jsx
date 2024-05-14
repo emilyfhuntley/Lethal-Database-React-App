@@ -8,14 +8,11 @@ function MonstersPage() {
     <div>
       <h1>Monsters Page</h1>
       <nav>
-        <ul>
-          <li>
-            <Link to="/monsters">Monsters Table</Link>
-          </li>
-          <li>
-            <Link to="/monsters/add">Add Monster</Link>
-          </li>
-        </ul>
+
+          <a> <Link to="/monsters">Monsters Table</Link> </a> |
+
+          <a> <Link to="/monsters/add">Add Monster</Link> </a> |
+
       </nav>
       <Routes>
         <Route path="/" element={<MonstersTable />} />

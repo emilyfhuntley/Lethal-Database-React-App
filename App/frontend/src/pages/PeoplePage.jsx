@@ -8,14 +8,10 @@ function PeoplePage() {
     <div>
       <h1>BSG People Page</h1>
       <nav>
-        <ul>
-          <li>
-            <Link to="/people">BSG People Table</Link>
-          </li>
-          <li>
-            <Link to="/people/add">Add BSG Person</Link>
-          </li>
-        </ul>
+      <a> <Link to="/people">BSG People Table</Link> </a> |
+
+          <a> <Link to="/people/add">Add BSG Person</Link> </a> |
+
       </nav>
       <Routes>
         <Route path="/" element={<PeopleTable />} />

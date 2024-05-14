@@ -8,14 +8,11 @@ function TripsHasMonstersPage() {
     <div>
       <h1>TripsMonsters Intersection Page</h1>
       <nav>
-        <ul>
-          <li>
-            <Link to="/tripshasmonsters">TripsMonsters Table</Link>
-          </li>
-          <li>
-            <Link to="/tripshasmonsters/add">Add TripsMonsters</Link>
-          </li>
-        </ul>
+
+          <a> <Link to="/tripshasmonsters">TripsMonsters Table</Link> </a> |
+
+          <a> <Link to="/tripshasmonsters/add">Add TripsMonsters</Link> </a> |
+
       </nav>
       <Routes>
         <Route path="/" element={<TripsHasMonstersTable />} />

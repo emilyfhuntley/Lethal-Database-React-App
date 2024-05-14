@@ -8,14 +8,8 @@ function EmployeesPage() {
     <div>
       <h1>Employees Page</h1>
       <nav>
-        <ul>
-          <li>
-            <Link to="/employees">Employees Table</Link>
-          </li>
-          <li>
-            <Link to="/employees/add">Add Employees</Link>
-          </li>
-        </ul>
+      <a><Link to="/employees">Employees Table</Link> </a> |
+      <a><Link to="/employees/add">Add Employees</Link> </a> |
       </nav>
       <Routes>
         <Route path="/" element={<EmployeesTable />} />

@@ -8,14 +8,9 @@ function LootItemsPage() {
     <div>
       <h1>Loot Items Page</h1>
       <nav>
-        <ul>
-          <li>
-            <Link to="/lootitems">Loot Items Table</Link>
-          </li>
-          <li>
-            <Link to="/lootitems/add">Add Loot Item</Link>
-          </li>
-        </ul>
+          <a>  <Link to="/lootitems">Loot Items Table</Link> </a> |
+
+          <a><Link to="/lootitems/add">Add Loot Item</Link> </a> |
       </nav>
       <Routes>
         <Route path="/" element={<LootItemsTable />} />
