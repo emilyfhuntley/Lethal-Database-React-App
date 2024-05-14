@@ -19,20 +19,41 @@ const LootItemsDropdown = ({ onSelect }) => {
     fetchLootItems();
   }, []);
 
-  const handleChange = (event) => {
-    const selectedLootItem = lootItems.find(lootItem => lootItem.lootitemID === parseInt(event.target.value));
-    onSelect(selectedLootItem);
+  const handleChange = (event, lootItem) => {
+    const isChecked = event.target.checked;
+    const quantityInput = event.target.nextElementSibling;
+    const quantity = parseInt(quantityInput.value) || 1;
+
+    onSelect(lootItem, isChecked, quantity); // Ensure lootItemID is passed
+  };
+
+  const handleQuantityChange = (event, lootItem) => {
+    const quantity = parseInt(event.target.value) || 1;
+    const isChecked = event.target.previousElementSibling.checked;
+
+    onSelect(lootItem, isChecked, quantity); // Ensure lootItemID is passed
   };
 
   return (
-    <select onChange={handleChange}>
-      <option value="">Select an LootItem</option>
+    <div>
+      <h4>Select Loot Items</h4>
       {lootItems.map((lootItem) => (
-        <option key={lootItem.lootitemID} value={lootItem.lootitemID}>
+        <div key={lootItem.lootItemID}>
+          <input
+            type="checkbox"
+            value={lootItem.lootItemID}
+            onChange={(event) => handleChange(event, lootItem)}
+          />
           {lootItem.name}
-        </option>
+          <input
+            type="number"
+            min="1"
+            defaultValue="1"
+            onChange={(event) => handleQuantityChange(event, lootItem)}
+          />
+        </div>
       ))}
-    </select>
+    </div>
   );
 };
 

@@ -67,24 +67,44 @@ const getTripByID = async (req, res) => {
 
 // Returns status of creation of new trip in Trips
 const createTrip = async (req, res) => {
-  try {
-    const { date, quotaMet, weather, moonID, employeeID } = req.body;
-    const query =
-      "INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID) VALUES (?, ?, ?, ?, ?)";
+  const { date, quotaMet, weather, moonID, employeeID, lootItems, monsters } = req.body;
 
-    const response = await db.query(query, [
-      date,
-      quotaMet,
-      weather,
-      moonID ,
-      employeeID
-    ]);
-    res.status(201).json(response);
+  // Get a connection from the pool
+  const connection = await db.getConnection();
+
+  try {
+    // Start a transaction
+    await connection.beginTransaction();
+
+    // Insert the new trip
+    const tripQuery = "INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID) VALUES (?, ?, ?, ?, ?)";
+    const [tripResult] = await connection.query(tripQuery, [date, quotaMet, weather, moonID, employeeID]);
+
+    const tripID = tripResult.insertId;
+
+    // Insert each loot item with its quantity
+    const lootItemsQuery = "INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity) VALUES (?, ?, ?)";
+    for (const item of lootItems) {
+      await connection.query(lootItemsQuery, [tripID, item.lootItemID, item.quantity]);
+    }
+
+    const monstersQuery = "INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (?, ?, ?)";
+    for (const monster of monsters) {
+      await connection.query(monstersQuery, [tripID, monster.monsterID, monster.killed])
+    }
+
+    // Commit the transaction
+    await connection.commit();
+
+    res.status(201).json({ message: "Trip created successfully" });
   } catch (error) {
-    // Print the error for the dev
+    // Rollback the transaction in case of error
+    await connection.rollback();
     console.error("Error creating trip:", error);
-    // Inform the client of the error
     res.status(500).json({ error: "Error creating trip" });
+  } finally {
+    // Release the connection back to the pool
+    connection.release();
   }
 };
 

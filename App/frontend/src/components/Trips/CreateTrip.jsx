@@ -4,6 +4,7 @@ import axios from "axios";
 import MoonsDropdown from '../Dropdowns/moonsDropdown/';
 import EmployeesDropdown from '../Dropdowns/employeesDropdown/';
 import LootItemsDropdown from '../Dropdowns/lootItemsDropdown/';
+import MonstersDropdown from '../Dropdowns/monstersDropdown/';
 
 function CreateTrip() {
   const navigate = useNavigate();
@@ -14,19 +15,23 @@ function CreateTrip() {
     weather: "clear",
     moonID: "",
     employeeID: "",
+    lootItems: [], // Array to hold selected loot items with quantities
+    monsters: [] // Array to hold monsters and status
   });
-  
+
   const handleSubmit = async (e) => {
-    // Prevent page reload
     e.preventDefault();
-    // Create a new trip object from the formData
     const newTrip = {
       date: formData.date,
       quotaMet: formData.quotaMet,
       weather: formData.weather,
       moonID: formData.moonID,
       employeeID: formData.employeeID,
+      lootItems: formData.lootItems, // Send loot items with quantities
+      monsters: formData.monsters
     };
+
+    console.log("Submitting new trip:", newTrip); // Debugging statement
 
     try {
       const URL = import.meta.env.VITE_API_URL + "trips";
@@ -40,7 +45,6 @@ function CreateTrip() {
       alert("Error creating trip");
       console.error("Error creating trip:", error);
     }
-    // Reset the form fields
     resetFormFields();
   };
 
@@ -50,7 +54,9 @@ function CreateTrip() {
       quotaMet: "",
       weather: "clear",
       moonID: "",
-      employeeID: ""
+      employeeID: "",
+      lootItems: [],
+      monsters: []
     });
   };
 
@@ -76,13 +82,49 @@ function CreateTrip() {
     }));
   };
 
-  const handleLootItemsSelect = (selectedLootItem) => {
-    setFormData((prevData) => ({
-      ...prevData,
-      lootItemID: selectedLootItem ? selectedLootItem.lootitemID : "",
-    }));
+  const handleLootItemsSelect = (selectedLootItem, isChecked, quantity) => {
+    setFormData((prevData) => {
+      const existingItemIndex = prevData.lootItems.findIndex(item => item.lootItemID === selectedLootItem.lootItemID);
+      let lootItems;
+
+      if (isChecked) {
+        if (existingItemIndex !== -1) {
+          lootItems = prevData.lootItems.map((item, index) => 
+            index === existingItemIndex ? { ...item, quantity } : item
+          );
+        } else {
+          lootItems = [...prevData.lootItems, { lootItemID: selectedLootItem.lootItemID, quantity }];
+        }
+      } else {
+        lootItems = prevData.lootItems.filter(item => item.lootItemID !== selectedLootItem.lootItemID);
+      }
+
+      return { ...prevData, lootItems };
+    });
+  };
+
+  const handleMonstersSelect = (selectedMonster, isChecked, killed) => {
+    setFormData((prevData) => {
+      const existingMonsterIndex = prevData.monsters.findIndex(monster => monster.monsterID === selectedMonster.monsterID);
+      let monsters;
+  
+      if (isChecked) {
+        if (existingMonsterIndex !== -1) {
+          monsters = prevData.monsters.map((monster, index) => 
+            index === existingMonsterIndex ? { ...monster, killed } : monster
+          );
+        } else {
+          monsters = [...prevData.monsters, { monsterID: selectedMonster.monsterID, killed }];
+        }
+      } else {
+        monsters = prevData.monsters.filter(monster => monster.monsterID !== selectedMonster.monsterID);
+      }
+  
+      return { ...prevData, monsters };
+    });
   };
   
+
   return (
     <>
       <h2>Create Trip</h2>
@@ -91,15 +133,15 @@ function CreateTrip() {
         <input
           type="date"
           name="date"
-          defaultValue={formData.date}
+          value={formData.date}
           onChange={handleInputChange}
+          required
         />
         <label htmlFor="quotaMet">Quota Met</label>
         <select name="quotaMet" value={formData.quotaMet} onChange={handleInputChange}>
           <option value="">&nbsp;</option>
           <option value="0">No</option>
           <option value="1">Yes</option>
-          required
         </select>
 
         <label htmlFor="weather">Weather</label>
@@ -108,9 +150,8 @@ function CreateTrip() {
           <option value="rainy">rainy</option>
           <option value="stormy">stormy</option>
           <option value="foggy">foggy</option>
-          <option value="flooded ">flooded </option>
-          <option value="eclipsed ">eclipsed </option>
-          required
+          <option value="flooded">flooded</option>
+          <option value="eclipsed">eclipsed</option>
         </select>
 
         <label htmlFor="moonID">Moon</label>
@@ -119,8 +160,12 @@ function CreateTrip() {
         <label htmlFor="employeeID">Employee</label>
         <EmployeesDropdown onSelect={handleEmployeeSelect} />
 
-        <label htmlFor="lootItems">lootItems</label>
+        <label htmlFor="lootItems">Loot Items</label>
         <LootItemsDropdown onSelect={handleLootItemsSelect} />
+
+        <label htmlFor="monsters">Monsters</label>
+        <MonstersDropdown onSelect={handleMonstersSelect} />
+        
         <button type="submit">Create Trip</button>
       </form>
     </>
