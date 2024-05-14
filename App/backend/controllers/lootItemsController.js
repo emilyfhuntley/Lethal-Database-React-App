@@ -25,7 +25,7 @@ const getLootItemByID = async (req, res) => {
   try {
     const lootItemID = req.params.id;
     const query = "SELECT * FROM LootItems WHERE lootItemID = ?";
-    const [result] = await db.query(query, [employeeID]);
+    const [result] = await db.query(query, [lootItemID]);
     // Check if loot item was found
     if (result.length === 0) {
       return res.status(404).json({ error: "Loot Item not found" });
@@ -34,7 +34,7 @@ const getLootItemByID = async (req, res) => {
     res.json(lootItem);
   } catch (error) {
     console.error("Error fetching loot item from the database:", error);
-    res.status(500).json({ error: "Error fetching loot ite" });
+    res.status(500).json({ error: "Error fetching loot item" });
   }
 };
 

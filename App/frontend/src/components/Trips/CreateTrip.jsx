@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import MoonsDropdown from '../Dropdowns/moonsDropdown/';
+import EmployeesDropdown from '../Dropdowns/employeesDropdown/';
+import LootItemsDropdown from '../Dropdowns/lootItemsDropdown/';
 
 function CreateTrip() {
   const navigate = useNavigate();
@@ -8,7 +11,7 @@ function CreateTrip() {
   const [formData, setFormData] = useState({
     date: "",
     quotaMet: "",
-    weather: "",
+    weather: "clear",
     moonID: "",
     employeeID: "",
   });
@@ -16,7 +19,7 @@ function CreateTrip() {
   const handleSubmit = async (e) => {
     // Prevent page reload
     e.preventDefault();
-    // Create a new moon object from the formData
+    // Create a new trip object from the formData
     const newTrip = {
       date: formData.date,
       quotaMet: formData.quotaMet,
@@ -45,7 +48,7 @@ function CreateTrip() {
     setFormData({
       date: "",
       quotaMet: "",
-      weather: "",
+      weather: "clear",
       moonID: "",
       employeeID: ""
     });
@@ -59,6 +62,27 @@ function CreateTrip() {
     }));
   };
 
+  const handleMoonSelect = (selectedMoon) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      moonID: selectedMoon ? selectedMoon.moonID : "",
+    }));
+  };
+
+  const handleEmployeeSelect = (selectedEmployee) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      employeeID: selectedEmployee ? selectedEmployee.employeeID : "",
+    }));
+  };
+
+  const handleLootItemsSelect = (selectedLootItem) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      lootItemID: selectedLootItem ? selectedLootItem.lootitemID : "",
+    }));
+  };
+  
   return (
     <>
       <h2>Create Trip</h2>
@@ -71,26 +95,32 @@ function CreateTrip() {
           onChange={handleInputChange}
         />
         <label htmlFor="quotaMet">Quota Met</label>
-        <input
-          type="text"
-          name="quotaMet"
-          defaultValue={formData.quotaMet}
-          onChange={handleInputChange}
-        />
+        <select name="quotaMet" value={formData.quotaMet} onChange={handleInputChange}>
+          <option value="">&nbsp;</option>
+          <option value="0">No</option>
+          <option value="1">Yes</option>
+          required
+        </select>
+
         <label htmlFor="weather">Weather</label>
-        <input
-          type="text"
-          name="weather"
-          value={formData.weather}
-          onChange={handleInputChange}
-        />
+        <select name="weather" value={formData.weather} onChange={handleInputChange}>
+          <option selected value="clear">clear</option>
+          <option value="rainy">rainy</option>
+          <option value="stormy">stormy</option>
+          <option value="foggy">foggy</option>
+          <option value="flooded ">flooded </option>
+          <option value="eclipsed ">eclipsed </option>
+          required
+        </select>
+
         <label htmlFor="moonID">Moon</label>
-        <input
-          type="text"
-          name="moonID"
-          value={formData.moonID}
-          onChange={handleInputChange}
-        />
+        <MoonsDropdown onSelect={handleMoonSelect} />
+
+        <label htmlFor="employeeID">Employee</label>
+        <EmployeesDropdown onSelect={handleEmployeeSelect} />
+
+        <label htmlFor="lootItems">lootItems</label>
+        <LootItemsDropdown onSelect={handleLootItemsSelect} />
         <button type="submit">Create Trip</button>
       </form>
     </>
