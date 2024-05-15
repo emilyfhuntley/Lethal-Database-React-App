@@ -7,7 +7,6 @@ import EmployeesDropdown from '../Dropdowns/employeesDropdown/';
 import LootItemsDropdown from '../Dropdowns/lootItemsDropdown/';
 import MonstersDropdown from '../Dropdowns/monstersDropdown/';
 
-
 const UpdateTrip = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -17,29 +16,36 @@ const UpdateTrip = () => {
   const quotaMetMapping = {
     "No": 0,
     "Yes": 1
-};
+  };
 
-useEffect(() => {
-  const quotaMetMapped = quotaMetMapping[prevTrip.quotaMet];
-  setFormData({
+  // Extract first and last names from employee attribute
+  const [firstName, lastName] = prevTrip.employee ? prevTrip.employee.split(' ') : ['', ''];
+
+  const [formData, setFormData] = useState({
     date: prevTrip.date || '',
-    quotaMet: quotaMetMapped === 0 ? '0' : '1',
+    quotaMet: quotaMetMapping[prevTrip.quotaMet] === 0 ? '0' : '1',
     weather: prevTrip.weather || 'clear',
     moon_name: prevTrip.moon_name || '',
-    employeeID: prevTrip.employeeID || ''
+    employee_name: `${firstName} ${lastName}` || '',
+    employeeID: prevTrip.employeeID || '',
+    lootItems: prevTrip.lootItems || [],
+    monsters: prevTrip.monsters || []
   });
-}, [prevTrip]); 
 
-const [formData, setFormData] = useState({
-  date: prevTrip.date || '',
-  quotaMet: '',
-  weather: prevTrip.weather || 'clear',
-  moon_name: prevTrip.moon_name || '',
-  employeeID: prevTrip.employeeID || '',
-  lootItems: prevTrip.lootItems || [],
-  monsters: prevTrip.monsters || []
-});
-
+  useEffect(() => {
+    console.log('Previous trip data:', prevTrip);
+    console.log('Initialized form data:', formData);
+    const quotaMetMapped = quotaMetMapping[prevTrip.quotaMet];
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      date: prevTrip.date || '',
+      quotaMet: quotaMetMapped === 0 ? '0' : '1',
+      weather: prevTrip.weather || 'clear',
+      moon_name: prevTrip.moon_name || '',
+      employeeID: prevTrip.employeeID || '',
+      employee_name: `${firstName} ${lastName}` || ''
+    }));
+  }, [prevTrip, quotaMetMapping, firstName, lastName]);
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -49,7 +55,7 @@ const [formData, setFormData] = useState({
     }));
   };
 
-  function isUpdate(){
+  function isUpdate() {
     // Check if formData is equal to prevTrip
     if (JSON.stringify(formData) === JSON.stringify({
       date: prevTrip.date || '',
@@ -61,14 +67,14 @@ const [formData, setFormData] = useState({
       alert("No changes made.");
       return false;
     }
-    return true
+    return true;
   }
 
   const handleSubmit = async (event) => {
     // Stop default form behavior which is to reload the page
     event.preventDefault();
     // Check if formData is equal to prevMoon
-    if (isUpdate()){
+    if (isUpdate()) {
       try {
         const URL = import.meta.env.VITE_API_URL + "trips/" + id;
         const response = await axios.put(URL, formData);
@@ -92,6 +98,14 @@ const [formData, setFormData] = useState({
     }));
   };
 
+  const handleEmployeeSelect = (selectedEmployee) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      employee_name: `${selectedEmployee.firstName} ${selectedEmployee.lastName}`,
+      employeeID: selectedEmployee ? selectedEmployee.employeeID : "",
+    }));
+  };
+
   return (
     <div>
       <h2>Update Trip</h2>
@@ -103,7 +117,7 @@ const [formData, setFormData] = useState({
             name="date"
             onChange={handleInputChange}
             required
-            Value={prevTrip.date}
+            value={formData.date} // use value instead of Value
           />
         </div>
 
@@ -122,22 +136,19 @@ const [formData, setFormData] = useState({
             type="text"
             name="weather"
             onChange={handleInputChange}
-            defaultValue={prevTrip.weather}
+            value={formData.weather} // use value instead of defaultValue
           />
         </div>
+
         <div>
           <label htmlFor="moonID">Moon</label>
           <MoonsDropdown onSelect={handleMoonSelect} defaultValue={formData.moon_name} />
         </div>
         <div>
-          <label>Employee ID</label>
-          <input
-            type="text"
-            name="employeeID"
-            onChange={handleInputChange}
-            defaultValue={prevTrip.employeeID}
-          />
+          <label htmlFor="employeeID">Employee</label>
+          <EmployeesDropdown onSelect={handleEmployeeSelect} defaultValue={formData.employee_name} />
         </div>
+
         <button type="button" onClick={() => navigate("/trips")}>
           Cancel
         </button>
