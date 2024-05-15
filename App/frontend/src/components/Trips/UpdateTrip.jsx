@@ -1,7 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useLocation } from "react-router-dom";
+import MoonsDropdown from '../Dropdowns/moonsDropdown/';
+import EmployeesDropdown from '../Dropdowns/employeesDropdown/';
+import LootItemsDropdown from '../Dropdowns/lootItemsDropdown/';
+import MonstersDropdown from '../Dropdowns/monstersDropdown/';
+
 
 const UpdateTrip = () => {
   const { id } = useParams();
@@ -9,13 +14,32 @@ const UpdateTrip = () => {
   const location = useLocation();
   const prevTrip = location.state.trip;
 
-  const [formData, setFormData] = useState({
+  const quotaMetMapping = {
+    "No": 0,
+    "Yes": 1
+};
+
+useEffect(() => {
+  const quotaMetMapped = quotaMetMapping[prevTrip.quotaMet];
+  setFormData({
     date: prevTrip.date || '',
-    quotaMet: prevTrip.quotaMet || '',
-    weather: prevTrip.weather || '',
-    moonID: prevTrip.moonID || '',
+    quotaMet: quotaMetMapped === 0 ? '0' : '1',
+    weather: prevTrip.weather || 'clear',
+    moon_name: prevTrip.moon_name || '',
     employeeID: prevTrip.employeeID || ''
   });
+}, [prevTrip]); 
+
+const [formData, setFormData] = useState({
+  date: prevTrip.date || '',
+  quotaMet: '',
+  weather: prevTrip.weather || 'clear',
+  moon_name: prevTrip.moon_name || '',
+  employeeID: prevTrip.employeeID || '',
+  lootItems: prevTrip.lootItems || [],
+  monsters: prevTrip.monsters || []
+});
+
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -26,7 +50,7 @@ const UpdateTrip = () => {
   };
 
   function isUpdate(){
-    // Check if formData is equal to prevMoon
+    // Check if formData is equal to prevTrip
     if (JSON.stringify(formData) === JSON.stringify({
       date: prevTrip.date || '',
       quotaMet: prevTrip.quotaMet || '',
@@ -61,6 +85,13 @@ const UpdateTrip = () => {
     }
   };
 
+  const handleMoonSelect = (selectedMoon) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      moonID: selectedMoon ? selectedMoon.moonID : "",
+    }));
+  };
+
   return (
     <div>
       <h2>Update Trip</h2>
@@ -72,19 +103,19 @@ const UpdateTrip = () => {
             name="date"
             onChange={handleInputChange}
             required
-            defaultValue={prevTrip.date}
+            Value={prevTrip.date}
           />
         </div>
+
         <div>
-          <label>Quota Met</label>
-          <input
-            type="text"
-            name="quotaMet"
-            onChange={handleInputChange}
-            required
-            defaultValue={prevTrip.quotaMet}
-          />
+          <label htmlFor="quotaMet">Quota Met</label>
+          <select name="quotaMet" value={formData.quotaMet} onChange={handleInputChange}>
+            <option value="">&nbsp;</option>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
         </div>
+
         <div>
           <label>Weather</label>
           <input
@@ -95,13 +126,8 @@ const UpdateTrip = () => {
           />
         </div>
         <div>
-          <label>Moon ID</label>
-          <input
-            type="text"
-            name="moonID"
-            onChange={handleInputChange}
-            defaultValue={prevTrip.moonID}
-          />
+          <label htmlFor="moonID">Moon</label>
+          <MoonsDropdown onSelect={handleMoonSelect} defaultValue={formData.moon_name} />
         </div>
         <div>
           <label>Employee ID</label>
@@ -122,4 +148,3 @@ const UpdateTrip = () => {
 };
 
 export default UpdateTrip;
-

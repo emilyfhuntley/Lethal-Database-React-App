@@ -78,7 +78,10 @@ const createTrip = async (req, res) => {
 
     // Insert the new trip
     const tripQuery = "INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID) VALUES (?, ?, ?, ?, ?)";
+
     const [tripResult] = await connection.query(tripQuery, [date, quotaMet, weather, moonID, employeeID]);
+
+    
 
     const tripID = tripResult.insertId;
 

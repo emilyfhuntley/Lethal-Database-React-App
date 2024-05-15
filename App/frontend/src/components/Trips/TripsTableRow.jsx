@@ -28,10 +28,10 @@ const TableRow = ({ trip, fetchTrips }) => {
     fetchTrips();
   };
 
-  //const tripsMapping = {
-    //0: "No",
-    //1: "Yes"
-  //}
+  const tripsMapping = {
+    0: "No",
+    1: "Yes"
+  }
   return (
     <tr key={trip.tripID}>
       <td>{trip.tripID}</td>

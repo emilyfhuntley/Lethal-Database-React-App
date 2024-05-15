@@ -48,7 +48,7 @@ const createEmployee = async (req, res) => {
   try {
     const { firstName, lastName, rank, status } = req.body;
     const statusMapped = statusMapping[status] || status;
-    console.log("Mapped Status:", statusMapped);
+ 
     const query =
       "INSERT INTO Employees (firstName, lastName, rank, status) VALUES (?, ?, ?, ?)";
 

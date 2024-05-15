@@ -24,14 +24,14 @@ const LootItemsDropdown = ({ onSelect }) => {
     const quantityInput = event.target.nextElementSibling;
     const quantity = parseInt(quantityInput.value) || 1;
 
-    onSelect(lootItem, isChecked, quantity); // Ensure lootItemID is passed
+    onSelect(lootItem, isChecked, quantity);
   };
 
   const handleQuantityChange = (event, lootItem) => {
     const quantity = parseInt(event.target.value) || 1;
     const isChecked = event.target.previousElementSibling.checked;
 
-    onSelect(lootItem, isChecked, quantity); // Ensure lootItemID is passed
+    onSelect(lootItem, isChecked, quantity);
   };
 
   return (
