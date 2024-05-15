@@ -3,7 +3,7 @@ import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./TripsTableRow";
 import axios from "axios";
 
-const TripsTable = () => {
+const TripsTable = ({ searchText }) => {
   const [trips, setTrips] = useState([]);
 
   const fetchTrips = async () => {
@@ -21,13 +21,19 @@ const TripsTable = () => {
     fetchTrips();
   }, []);
 
+  const filteredTrips = trips.filter((trip) =>
+    trip.employee.toLowerCase().includes(searchText)
+  );
+  
+  const displayTrips = searchText ? filteredTrips : trips;
+
   return (
     <div>
       <h2>Trips Table</h2>
       {trips.length === 0 ? (
         <div>
           <RiCreativeCommonsZeroFill size={70} color="#ccc" />
-          <p>No trips in Trips found.</p>
+          <p>No trips found.</p>
         </div>
       ) : (
         <table>
@@ -46,9 +52,15 @@ const TripsTable = () => {
             </tr>
           </thead>
           <tbody>
-            {trips.map((trip) => (
-              <TableRow key={trip.id} trip={trip} fetchTrips={fetchTrips} />
-            ))}
+            {displayTrips.length === 0 ? (
+              <tr>
+                <td colSpan="10">No trips match the search criteria.</td>
+              </tr>
+            ) : (
+              displayTrips.map((trip) => (
+                <TableRow key={trip.id} trip={trip} fetchTrips={fetchTrips} />
+              ))
+            )}
           </tbody>
         </table>
       )}
