@@ -36,7 +36,7 @@ const LootItemsTable = () => {
               <th>Loot Item ID</th>
               <th>Name</th>
               <th>Value</th>
-              <th>Weight</th>
+              <th>Weight (lbs)</th>
               <th>Action</th>
               <th>Edit</th>
               <th>Delete</th>

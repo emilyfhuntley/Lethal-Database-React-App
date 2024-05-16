@@ -34,8 +34,8 @@ const TripsHasMonstersTable = () => {
           <thead>
             <tr>
               <th>TripsHasMonsters ID</th>
-              <th>Trip ID</th>
-              <th>Monster ID</th>
+              <th>Trip</th>
+              <th>Monster Species</th>
               <th>Killed</th>
               <th>Edit</th>
               <th>Delete</th>

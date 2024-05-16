@@ -9,7 +9,17 @@ const lodash = require("lodash");
 const getTripsHasLootItems = async (req, res) => {
   try {
     // Select all rows from the "Monsters" table
-    const query = "SELECT * FROM TripsHasLootItems";
+    const query = `SELECT 
+    TripsHasLootItems.tripLootItemID,
+    CONCAT(Moons.name, ', ',Trips.date) AS Trip,
+    LootItems.name AS Loot_Name,
+    TripsHasLootItems.quantity
+FROM Trips
+INNER JOIN TripsHasLootItems ON Trips.tripID = TripsHasLootItems.tripID
+INNER JOIN LootItems ON TripsHasLootItems.lootItemID = LootItems.lootItemID
+INNER JOIN Moons ON Trips.moonID = Moons.moonID
+ORDER BY TripsHasLootItems.tripLootItemID;`
+;
     // Execute the query using the "db" object from the configuration file
     const [rows] = await db.query(query);
     // Send back the rows to the client

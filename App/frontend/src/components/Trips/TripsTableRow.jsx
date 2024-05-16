@@ -9,7 +9,7 @@ const TableRow = ({ trip, fetchTrips }) => {
   const navigate = useNavigate();
   // Redirect to edit person page
   const handleEdit = () => {
-    // We can access the id (and query the person) with useParams() in the UpdateMoon component
+    // We can access the id (and query the person) with useParams() in the UpdateTrip component
     navigate("/trips/edit/" + trip.tripID, { state: { trip } });
   };
 

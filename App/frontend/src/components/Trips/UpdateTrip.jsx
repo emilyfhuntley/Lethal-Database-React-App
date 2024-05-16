@@ -18,7 +18,6 @@ const UpdateTrip = () => {
     "Yes": 1
   };
 
-  // Extract first and last names from employee attribute
   const [firstName, lastName] = prevTrip.employee ? prevTrip.employee.split(' ') : ['', ''];
 
   const [formData, setFormData] = useState({
@@ -32,21 +31,6 @@ const UpdateTrip = () => {
     monsters: prevTrip.monsters || []
   });
 
-  useEffect(() => {
-    console.log('Previous trip data:', prevTrip);
-    console.log('Initialized form data:', formData);
-    const quotaMetMapped = quotaMetMapping[prevTrip.quotaMet];
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      date: prevTrip.date || '',
-      quotaMet: quotaMetMapped === 0 ? '0' : '1',
-      weather: prevTrip.weather || 'clear',
-      moon_name: prevTrip.moon_name || '',
-      employeeID: prevTrip.employeeID || '',
-      employee_name: `${firstName} ${lastName}` || ''
-    }));
-  }, [prevTrip, quotaMetMapping, firstName, lastName]);
-
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setFormData((prevFormData) => ({
@@ -55,39 +39,19 @@ const UpdateTrip = () => {
     }));
   };
 
-  function isUpdate() {
-    // Check if formData is equal to prevTrip
-    if (JSON.stringify(formData) === JSON.stringify({
-      date: prevTrip.date || '',
-      quotaMet: prevTrip.quotaMet || '',
-      weather: prevTrip.weather || '',
-      moonID: prevTrip.moonID || '',
-      employeeID: prevTrip.employeeID || ''
-    })) {
-      alert("No changes made.");
-      return false;
-    }
-    return true;
-  }
-
   const handleSubmit = async (event) => {
-    // Stop default form behavior which is to reload the page
     event.preventDefault();
-    // Check if formData is equal to prevMoon
-    if (isUpdate()) {
-      try {
-        const URL = import.meta.env.VITE_API_URL + "trips/" + id;
-        const response = await axios.put(URL, formData);
-        if (response.status !== 200) {
-          alert("Error updating trip");
-        } else {
-          alert(response.data.message);
-          // Redirect to trips page
-          navigate("/trips");
-        }
-      } catch (err) {
-        console.log("Error updating trip:", err);
+    try {
+      const URL = import.meta.env.VITE_API_URL + "trips/" + id;
+      const response = await axios.put(URL, formData);
+      if (response.status === 200) {
+        alert(response.data.message);
+        navigate("/trips");
+      } else {
+        alert("Error updating trip");
       }
+    } catch (err) {
+      console.log("Error updating trip:", err);
     }
   };
 
@@ -101,9 +65,30 @@ const UpdateTrip = () => {
   const handleEmployeeSelect = (selectedEmployee) => {
     setFormData((prevData) => ({
       ...prevData,
-      employee_name: `${selectedEmployee.firstName} ${selectedEmployee.lastName}`,
+      employee_name: selectedEmployee ? `${selectedEmployee.firstName} ${selectedEmployee.lastName}` : '',
       employeeID: selectedEmployee ? selectedEmployee.employeeID : "",
     }));
+  };
+
+  const handleLootItemsSelect = (selectedLootItem, isChecked, quantity) => {
+    setFormData((prevData) => {
+      const existingItemIndex = prevData.lootItems.findIndex(item => item.lootItemID === selectedLootItem.lootItemID);
+      let lootItems;
+
+      if (isChecked) {
+        if (existingItemIndex !== -1) {
+          lootItems = prevData.lootItems.map((item, index) => 
+            index === existingItemIndex ? { ...item, quantity } : item
+          );
+        } else {
+          lootItems = [...prevData.lootItems, { lootItemID: selectedLootItem.lootItemID, quantity }];
+        }
+      } else {
+        lootItems = prevData.lootItems.filter(item => item.lootItemID !== selectedLootItem.lootItemID);
+      }
+
+      return { ...prevData, lootItems };
+    });
   };
 
   return (
@@ -116,15 +101,13 @@ const UpdateTrip = () => {
             type="date"
             name="date"
             onChange={handleInputChange}
-            required
-            value={formData.date} // use value instead of Value
+            value={formData.date}
           />
         </div>
 
         <div>
           <label htmlFor="quotaMet">Quota Met</label>
           <select name="quotaMet" value={formData.quotaMet} onChange={handleInputChange}>
-            <option value="">&nbsp;</option>
             <option value="0">No</option>
             <option value="1">Yes</option>
           </select>
@@ -136,7 +119,7 @@ const UpdateTrip = () => {
             type="text"
             name="weather"
             onChange={handleInputChange}
-            value={formData.weather} // use value instead of defaultValue
+            value={formData.weather}
           />
         </div>
 
@@ -144,9 +127,15 @@ const UpdateTrip = () => {
           <label htmlFor="moonID">Moon</label>
           <MoonsDropdown onSelect={handleMoonSelect} defaultValue={formData.moon_name} />
         </div>
+
         <div>
           <label htmlFor="employeeID">Employee</label>
           <EmployeesDropdown onSelect={handleEmployeeSelect} defaultValue={formData.employee_name} />
+        </div>
+
+        <div>
+        <label htmlFor="lootItems">Loot Items</label>
+        <LootItemsDropdown onSelect={handleLootItemsSelect} />
         </div>
 
         <button type="button" onClick={() => navigate("/trips")}>

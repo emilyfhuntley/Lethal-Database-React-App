@@ -31,23 +31,7 @@ app.use("/api/tripshaslootitems", require("./routes/tripsHasLootItemsRoutes"));
 const db = require('./database/config.js');
 
 // define a new GET request with express:
-app.get('/api/diagnostic', async (req, res) => {
- try {
-    // Await your database queries here
-    await db.query('DROP TABLE IF EXISTS diagnostic;');
-    await db.query('CREATE TABLE diagnostic(id INT PRIMARY KEY AUTO_INCREMENT, text VARCHAR(255) NOT NULL);');
-    await db.query('INSERT INTO diagnostic (text) VALUES ("MySQL is working!")');
-    const results = await db.query('SELECT text FROM diagnostic where id=1;');
 
-    // res.json() automatically stringifies the JavaScript object to JSON
-    res.json(results);
-
-  } catch (error) {
-    // Handle Errors
-    console.error('Database operation failed:', error);
-    res.status(500).send('Server error');
-  }
-});
 
 // End Connect DB Activity Code.
 

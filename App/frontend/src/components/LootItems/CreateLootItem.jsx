@@ -64,6 +64,7 @@ function CreateLootItem() {
         <input
           type="text"
           name="name"
+          required
           defaultValue={formData.name}
           onChange={handleInputChange}
         />
@@ -71,6 +72,7 @@ function CreateLootItem() {
         <input
           type="number"
           name="value"
+          required
           defaultValue={formData.value}
           onChange={handleInputChange}
         />
@@ -78,11 +80,16 @@ function CreateLootItem() {
         <input
           type="number"
           name="weight"
+          required
           value={formData.weight}
           onChange={handleInputChange}
         />
         <label htmlFor="action">Action</label>
-        <input type="text" name="action" value={formData.action} onChange={handleInputChange} />
+        <input 
+          type="text" 
+          name="action" 
+          value={formData.action} 
+          onChange={handleInputChange} />
         <button type="submit">Create Loot Item</button>
       </form>
     </>

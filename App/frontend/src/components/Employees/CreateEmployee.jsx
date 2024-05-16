@@ -64,6 +64,7 @@ function CreateEmployee() {
         <input
           type="text"
           name="firstName"
+          required
           defaultValue={formData.firstName}
           onChange={handleInputChange}
         />
@@ -71,11 +72,12 @@ function CreateEmployee() {
         <input
           type="text"
           name="lastName"
+          required
           defaultValue={formData.lastName}
           onChange={handleInputChange}
         />
         <label htmlFor="rank">Rank</label>
-        <select name="rank" value={formData.rank} onChange={handleInputChange}>
+        <select name="rank" required value={formData.rank} onChange={handleInputChange}>
           <option value="">&nbsp;</option>
           <option value="Intern">Intern</option>
           <option value="Part-Timer">Part-Timer</option>
@@ -85,7 +87,7 @@ function CreateEmployee() {
         </select>
 
         <label htmlFor="status">Status</label>
-        <select name="status" value={formData.status} onChange={handleInputChange}>
+        <select name="status" required value={formData.status} onChange={handleInputChange}>
           <option value="">&nbsp;</option>
           <option value="0">Dead</option>
           <option value="1">Alive</option>

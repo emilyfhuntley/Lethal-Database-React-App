@@ -145,7 +145,9 @@ function CreateTrip() {
         </select>
 
         <label htmlFor="weather">Weather</label>
-        <select name="weather" value={formData.weather} onChange={handleInputChange}>
+        <select name="weather" 
+          value={formData.weather} 
+          onChange={handleInputChange}>
           <option selected value="clear">clear</option>
           <option value="rainy">rainy</option>
           <option value="stormy">stormy</option>

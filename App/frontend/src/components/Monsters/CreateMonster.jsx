@@ -64,11 +64,15 @@ function CreateMonster() {
         <input
           type="text"
           name="species"
+          required
           defaultValue={formData.species}
           onChange={handleInputChange}
         />
         <label htmlFor="killable">Killable</label>
-        <select name="killable" value={formData.killable} onChange={handleInputChange}>
+        <select name="killable" 
+          required 
+          value={formData.killable} 
+          onChange={handleInputChange}>
           <option value="">&nbsp;</option>
           <option value="0">No</option>
           <option value="1">Yes</option>
@@ -78,11 +82,15 @@ function CreateMonster() {
         <input
           type="text"
           name="location"
+          required
           value={formData.rank}
           onChange={handleInputChange}
         />
         <label htmlFor="hostile">Hostile</label>
-        <select name="hostile" value={formData.hostile} onChange={handleInputChange}>
+        <select name="hostile" 
+          required
+          value={formData.hostile} 
+          onChange={handleInputChange}>
           <option value="">&nbsp;</option>
           <option value="0">No</option>
           <option value="1">Yes</option>
