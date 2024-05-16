@@ -137,30 +137,39 @@ const updateTrip = async (req, res) => {
         tripID,
       ];
 
-      const lootItemsQuery = "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?";
+      //const lootItems = newTrip.lootItems;
+     // Retrieve tripLootItemID for each loot item from the database
+     const [lootItemsData] = await db.query("SELECT tripLootItemID, lootItemID, quantity FROM TripsHasLootItems WHERE tripID = ?", [tripID]);
+     console.log('lootItemsData:', lootItemsData);
+     const lootItems = newTrip.lootItems.map(item => {
+       const dbItem = lootItemsData.find(dbItem => dbItem.lootItemID === item.lootItemID);
+       return {
+         ...item,
+         tripLootItemID: dbItem ? dbItem.tripLootItemID : null // Assign tripLootItemID if found
+       };
+     });
       
-      const lootItems = newTrip.lootItems;
       console.log('lootItems:', lootItems);
       console.log('newTrip:', newTrip);
       for (const item of lootItems) {
         const lootItemsQuery = "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?";
         
         const lootItemsValues = [
-          item.tripLootItemID,       
+          tripID,
           item.lootItemID,
           item.quantity,  
-          tripID
+          item.tripLootItemID
         ];
 
         console.log('LootItemsValues:', lootItemsValues);
-        
+        console.log('tripLootItemID:', lootItemsValues[3]);
         // Perform the update for each loot item
         await db.query(lootItemsQuery, lootItemsValues);
       }
       console.log('LootItemsValues:', lootItems)
       // Perform the update
       await db.query(tripsQuery, tripsValues);
-      await db.query(lootItemsQuery, lootItemsValues);
+      //await db.query(lootItemsQuery, lootItemsValues);
       // Inform client of success and return 
       return res.json({ message: "Trip updated successfully." });
     }
