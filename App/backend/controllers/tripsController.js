@@ -127,21 +127,40 @@ const updateTrip = async (req, res) => {
     if (!lodash.isEqual(newTrip, oldTrip)) {
       const tripsQuery =
         "UPDATE Trips SET date=?, quotaMet=?, weather=?, moonID=?, employeeID=? WHERE tripID = ?";
-
-
-      const values = [
+        console.log('newTrip:', newTrip);
+      const tripsValues = [
         newTrip.date,
         newTrip.quotaMet,
         newTrip.weather,
         newTrip.moonID,
         newTrip.employeeID,
-        
-
         tripID,
       ];
 
+      const lootItemsQuery = "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?";
+      
+      const lootItems = newTrip.lootItems;
+      console.log('lootItems:', lootItems);
+      console.log('newTrip:', newTrip);
+      for (const item of lootItems) {
+        const lootItemsQuery = "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?";
+        
+        const lootItemsValues = [
+          item.tripLootItemID,       
+          item.lootItemID,
+          item.quantity,  
+          tripID
+        ];
+
+        console.log('LootItemsValues:', lootItemsValues);
+        
+        // Perform the update for each loot item
+        await db.query(lootItemsQuery, lootItemsValues);
+      }
+      console.log('LootItemsValues:', lootItems)
       // Perform the update
-      await db.query(tripsQuery, values);
+      await db.query(tripsQuery, tripsValues);
+      await db.query(lootItemsQuery, lootItemsValues);
       // Inform client of success and return 
       return res.json({ message: "Trip updated successfully." });
     }
