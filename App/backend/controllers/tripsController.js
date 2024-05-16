@@ -69,48 +69,46 @@ const getTripByID = async (req, res) => {
 const createTrip = async (req, res) => {
   const { date, quotaMet, weather, moonID, employeeID, lootItems, monsters } = req.body;
 
-  // Get a connection from the pool
-  const connection = await db.getConnection();
-
   try {
-    // Start a transaction
-    await connection.beginTransaction();
-
     // Insert the new trip
     const tripQuery = "INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID) VALUES (?, ?, ?, ?, ?)";
 
-    const [tripResult] = await connection.query(tripQuery, [date, quotaMet, weather, moonID, employeeID]);
+    const [tripResponse] = await db.query(tripQuery, [
+        date, 
+        quotaMet, 
+        weather, 
+        moonID, 
+        employeeID
+      ]);
 
-    
-
-    const tripID = tripResult.insertId;
+    const tripID = tripResponse.insertId;
 
     // Insert each loot item with its quantity
     const lootItemsQuery = "INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity) VALUES (?, ?, ?)";
     for (const item of lootItems) {
-      await connection.query(lootItemsQuery, [tripID, item.lootItemID, item.quantity]);
+      await db.query(lootItemsQuery, 
+        [tripID, 
+          item.lootItemID, 
+          item.quantity
+        ]);
     }
 
     const monstersQuery = "INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (?, ?, ?)";
     for (const monster of monsters) {
-      await connection.query(monstersQuery, [tripID, monster.monsterID, monster.killed])
+      await db.query(monstersQuery, [
+        tripID, 
+        monster.monsterID, 
+        monster.killed])
     }
 
-    // Commit the transaction
-    await connection.commit();
-
-    res.status(201).json({ message: "Trip created successfully" });
+    res.status(201).json(tripResponse);
   } catch (error) {
-    // Rollback the transaction in case of error
-    await connection.rollback();
+    // Print the error for the dev
     console.error("Error creating trip:", error);
+    // Inform the client of the error
     res.status(500).json({ error: "Error creating trip" });
-  } finally {
-    // Release the connection back to the pool
-    connection.release();
   }
 };
-
 
 const updateTrip = async (req, res) => {
   // Get the trip ID
@@ -127,8 +125,9 @@ const updateTrip = async (req, res) => {
 
     // If any attributes are not equal, perform update
     if (!lodash.isEqual(newTrip, oldTrip)) {
-      const query =
+      const tripsQuery =
         "UPDATE Trips SET date=?, quotaMet=?, weather=?, moonID=?, employeeID=? WHERE tripID = ?";
+
 
       const values = [
         newTrip.date,
@@ -136,11 +135,13 @@ const updateTrip = async (req, res) => {
         newTrip.weather,
         newTrip.moonID,
         newTrip.employeeID,
+        
+
         tripID,
       ];
 
       // Perform the update
-      await db.query(query, values);
+      await db.query(tripsQuery, values);
       // Inform client of success and return 
       return res.json({ message: "Trip updated successfully." });
     }
