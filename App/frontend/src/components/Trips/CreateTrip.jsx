@@ -27,11 +27,11 @@ function CreateTrip() {
       weather: formData.weather,
       moonID: formData.moonID,
       employeeID: formData.employeeID,
-      lootItems: formData.lootItems, // Send loot items with quantities
+      lootItems: formData.lootItems,
       monsters: formData.monsters
     };
 
-    console.log("Submitting new trip:", newTrip); // Debugging statement
+    console.log("Submitting new trip:", newTrip);
 
     try {
       const URL = import.meta.env.VITE_API_URL + "trips";

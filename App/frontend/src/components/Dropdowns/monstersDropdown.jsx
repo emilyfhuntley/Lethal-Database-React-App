@@ -19,18 +19,18 @@ const MonstersDropdown = ({ onSelect }) => {
     fetchMonsters();
   }, []);
 
-  const handleChange = (event, monster) => {
+  const handleMonsterChange = (event, monster) => {
     const isChecked = event.target.checked;
     const killedInput = event.target.nextElementSibling;
     const killed = killedInput.checked;
-
+    console.log(`Monster Change - MonsterID: ${monster.monsterID}, isChecked: ${isChecked}, Killed: ${killed}`);
     onSelect(monster, isChecked, killed);
   };
 
   const handleKilledChange = (event, monster) => {
     const killed = event.target.checked;
     const isChecked = event.target.previousElementSibling.checked;
-
+    console.log(`Killed Change - MonsterID: ${monster.monsterID}, isChecked: ${isChecked}, Killed: ${killed}`);
     onSelect(monster, isChecked, killed);
   };
 
@@ -42,7 +42,7 @@ const MonstersDropdown = ({ onSelect }) => {
           <input
             type="checkbox"
             value={monster.monsterID}
-            onChange={(event) => handleChange(event, monster)}
+            onChange={(event) => handleMonsterChange(event, monster)}
           />
           {monster.species}
           <input

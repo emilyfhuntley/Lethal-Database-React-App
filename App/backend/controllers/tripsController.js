@@ -148,11 +148,22 @@ const updateTrip = async (req, res) => {
          tripLootItemID: dbItem ? dbItem.tripLootItemID : null // Assign tripLootItemID if found
        };
      });
+
+     // Retrieve tripMonsterID for each monster from the database
+     const [monstersData] = await db.query("SELECT tripMonsterID, monsterID, killed FROM TripsHasMonsters WHERE tripID = ?", [tripID]);
+     console.log('monstersData:', monstersData);
+     const monsters = newTrip.monsters.map(monster => {
+       const dbMonster = monstersData.find(dbMonster => dbMonster.monsterID === monster.monsterID);
+       return {
+         ...monster,
+         tripMonsterID: dbMonster ? dbMonster.tripMonsterID : null // Assign tripMonsterID if found
+       };
+     });
       
       console.log('lootItems:', lootItems);
       console.log('newTrip:', newTrip);
       for (const item of lootItems) {
-        const lootItemsQuery = "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?";
+        //const lootItemsQuery = "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?";
         
         const lootItemsValues = [
           tripID,
@@ -164,7 +175,36 @@ const updateTrip = async (req, res) => {
         console.log('LootItemsValues:', lootItemsValues);
         console.log('tripLootItemID:', lootItemsValues[3]);
         // Perform the update for each loot item
-        await db.query(lootItemsQuery, lootItemsValues);
+        if (lootItemsValues[3] != null) {
+          const lootItemsQuery = "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?";
+          await db.query(lootItemsQuery, lootItemsValues);
+        } else {
+          const lootItemsQuery = "INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity) VALUES (?, ?, ?)";
+          await db.query(lootItemsQuery, lootItemsValues);
+        }
+        
+      }
+      for (const monster of monsters) {
+        //const lootItemsQuery = "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?";
+        
+        const monstersValues = [
+          tripID,
+          monster.monsterID,
+          monster.killed,  
+          monster.tripMonsterID
+        ];
+
+        console.log('monstersValues:', monstersValues);
+        console.log('tripMonsterID:', monstersValues[3]);
+        // Perform the update for each loot item
+        if (monstersValues[3] != null) {
+          const monstersQuery = "UPDATE TripsHasMonsters SET tripID=?, monsterID=?, killed=? WHERE tripMonsterID = ?";
+          await db.query(monstersQuery, monstersValues);
+        } else {
+          const monstersQuery = "INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (?, ?, ?)";
+          await db.query(monstersQuery, monstersValues);
+        }
+        
       }
       console.log('LootItemsValues:', lootItems)
       // Perform the update

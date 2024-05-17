@@ -28,7 +28,7 @@ const UpdateTrip = () => {
     employee_name: `${firstName} ${lastName}` || '',
     employeeID: prevTrip.employeeID || '',
     lootItems: prevTrip.lootItems || [],
-    monsters: prevTrip.monsters || []
+    monsters: Array.isArray(prevTrip.monsters) ? prevTrip.monsters : []
   });
 
   const handleInputChange = (event) => {
@@ -91,6 +91,34 @@ const UpdateTrip = () => {
     });
   };
 
+  const handleMonstersSelect = (selectedMonster, isChecked, killed) => {
+    console.log('handleMonstersSelect called');
+    console.log('Selected Monster:', selectedMonster);
+    console.log('Is Checked:', isChecked);
+    console.log('Killed:', killed);
+    
+    setFormData((prevData) => {
+      console.log('monsters:', prevData.monsters)
+      const existingMonsterIndex = prevData.monsters.findIndex(monster => monster.monsterID === selectedMonster.monsterID);
+      let monsters;
+  
+      if (isChecked) {
+        if (existingMonsterIndex !== -1) {
+          monsters = prevData.monsters.map((monster, index) => 
+            index === existingMonsterIndex ? { ...monster, killed } : monster
+          );
+        } else {
+          monsters = [...prevData.monsters, { monsterID: selectedMonster.monsterID, killed }];
+        }
+      } else {
+        monsters = prevData.monsters.filter(monster => monster.monsterID !== selectedMonster.monsterID);
+      }
+
+      console.log('Updated Monsters:', monsters);
+      return { ...prevData, monsters };
+    });
+  };
+
   return (
     <div>
       <h2>Update Trip</h2>
@@ -136,6 +164,11 @@ const UpdateTrip = () => {
         <div>
         <label htmlFor="lootItems">Loot Items</label>
         <LootItemsDropdown onSelect={handleLootItemsSelect} />
+        </div>
+
+        <div>
+        <label htmlFor="monsters">Monsters</label>
+        <MonstersDropdown onSelect={handleMonstersSelect} />
         </div>
 
         <button type="button" onClick={() => navigate("/trips")}>
