@@ -1,0 +1,204 @@
+const db = require("../database/config");
+require("dotenv").config();
+
+const resetDatabase = async (req, res) => {
+  try {
+    console.log("Starting database reset");
+
+    // Disable foreign key checks
+    await db.query("SET FOREIGN_KEY_CHECKS=0;");
+    await db.query("SET AUTOCOMMIT = 0;");
+
+    //  Drop tables to avoid import errors
+    await db.query("DROP TABLE IF EXISTS Trips;");
+    await db.query("DROP TABLE IF EXISTS Monsters");
+    await db.query("DROP TABLE IF EXISTS LootItems");
+    await db.query("DROP TABLE IF EXISTS Moons");
+    await db.query("DROP TABLE IF EXISTS Employees");
+    await db.query("DROP TABLE IF EXISTS TripsHasLootItems");
+    await db.query("DROP TABLE IF EXISTS TripsHasMonsters");
+
+    // Create Employees table
+    await db.query(`
+    CREATE TABLE Employees (
+        employeeID INT NOT NULL AUTO_INCREMENT,
+        firstName VARCHAR(50) NOT NULL,
+        lastName VARCHAR(50) NOT NULL,
+        rank VARCHAR(50) NOT NULL,
+        status TINYINT(1) NOT NULL,
+        PRIMARY KEY (employeeID)
+    )
+    `);
+
+    // Create Moons table
+    await db.query(`
+    CREATE TABLE Moons (
+        moonID INT NOT NULL AUTO_INCREMENT, 
+        name VARCHAR(50),
+        visitCost INT NOT NULL,
+        riskLevel VARCHAR(50) NOT NULL,
+        PRIMARY KEY (moonID)
+    )
+    `);
+
+    // Create Trips table
+    await db.query(`
+    CREATE TABLE Trips (
+        tripID INT NOT NULL AUTO_INCREMENT,
+        date DATE NOT NULL,
+        quotaMet TINYINT(1) NOT NULL,
+        weather VARCHAR(50) NOT NULL,
+        moonID INT,
+        employeeID INT,
+        PRIMARY KEY (tripID),
+        FOREIGN KEY (moonID) REFERENCES Moons(moonID),
+        FOREIGN KEY (employeeID)  REFERENCES Employees(employeeID)
+    )
+    `);
+
+    // Create LootItems table
+    await db.query(`
+    CREATE TABLE LootItems (
+        lootItemID INT NOT NULL AUTO_INCREMENT, 
+        name VARCHAR(50) NOT NULL,
+        value INT NOT NULL,
+        weight INT NOT NULL,
+        action VARCHAR(50) DEFAULT NULL,
+        PRIMARY KEY (lootItemID)
+    )
+    `);
+
+    // Create Monsters table
+    await db.query(`
+    CREATE TABLE Monsters (
+        monsterID INT NOT NULL AUTO_INCREMENT, 
+        species VARCHAR(50) NOT NULL,
+        killable TINYINT(1) NOT NULL, 
+        location VARCHAR(50) NOT NULL,
+        hostile TINYINT(1) NOT NULL,
+        PRIMARY KEY (monsterID)
+    )
+    `);
+
+    // Create TripsHasLootItems table
+    await db.query(`
+    CREATE TABLE TripsHasLootItems (
+        tripLootItemID INT AUTO_INCREMENT UNIQUE NOT NULL,
+        tripID INT, 
+        lootItemID INT,
+        quantity INT NOT NULL,
+        PRIMARY KEY (tripLootItemID),
+        FOREIGN KEY (tripID) REFERENCES Trips(tripID) ON DELETE CASCADE,
+        FOREIGN KEY (lootItemID) REFERENCES LootItems(lootItemID) ON DELETE CASCADE
+    )
+    `);
+
+    // Create TripsHasMonsters table
+    await db.query(`
+    CREATE TABLE TripsHasMonsters (
+        tripMonsterID INT AUTO_INCREMENT UNIQUE NOT NULL,
+        tripID INT, 
+        monsterID INT, 
+        killed TINYINT(1) NOT NULL,
+        PRIMARY KEY (tripMonsterID),
+        FOREIGN KEY (tripID) REFERENCES Trips(tripID) ON DELETE CASCADE,
+        FOREIGN KEY (monsterID) REFERENCES Monsters(monsterID) ON DELETE CASCADE
+    )
+    `);
+
+    // Insert sample data into Employees
+    await db.query(`
+    INSERT INTO Employees (firstName, lastName, rank, status)
+    VALUES
+    ('Sigurd', 'Davis', 'Boss', 1),
+    ('Richard', 'Smith', 'Leader', 0),
+    ('Desmond', 'James', 'Intern', 1),
+    ('Jess', 'Thompson', 'Employee', 1),
+    ('Ava', 'Patel', 'Employee', 1);
+    `);
+
+    // Insert sample data into Moons
+    await db.query(`
+    INSERT INTO Moons (name, visitCost, riskLevel)
+    VALUES
+    ('Experimentation', 0, 'B'),
+    ('Assurance', 0, 'D'),
+    ('Vow', 0, 'C'),
+    ('Dine', 600, 'S'),
+    ('Titan', 700, 'S+');
+    `);
+
+    // Insert sample data into Trips
+    await db.query(`
+    INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID)
+    VALUES 
+    ('2018-09-27', 1, 'foggy', 3, 3),
+    ('2019-01-03', 1, 'clear', 1, 5),
+    ('2019-02-21', 1, 'rainy', 2, 2),
+    ('2020-05-27', 0, 'eclipsed', 4, 2),
+    ('2020-06-19', 1, 'clear', 3, 1);
+    
+    `);
+
+    // Insert sample data into Monsters
+    await db.query(`
+    INSERT INTO Monsters(species, killable, location, hostile)
+    VALUES
+    ('Bracken', 1, 'Indoor', 1),
+    ('Eyeless Dog', 1, 'Outdoor', 1),
+    ('Coil-Head', 0, 'Indoor', 1),
+    ('Forest Keeper', 0, 'Outdoor', 1),
+    ('Earth Leviathan', 0, 'Outdoor', 1),
+    ('Hoarding Bug', 1, 'Indoor', 0);
+    `);
+
+    // Insert sample data into LootItems
+    await db.query(`
+    INSERT INTO LootItems (name, value, weight, action)
+    VALUES 
+    ('Airhorn', 60, 1, 'Makes Noise'),
+    ('Bottles', 50, 19, NULL),
+    ('Stop Sign', 42, 24, 'Weapon'),
+    ('Hair Brush', 25, 11, NULL),
+    ('Shotgun', 40, 16, 'Weapon');
+    `);
+
+    // Insert sample data into TripsHasLootItems
+    await db.query(`
+    INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity)
+    VALUES 
+    (1, 1, 3),
+    (2, 2, 1),
+    (3, 1, 2),
+    (3, 2, 2),
+    (4, 3, 1);
+    
+    `);
+
+    // Insert sample data into TripsHasMonsters
+    await db.query(`
+    INSERT INTO TripsHasMonsters (tripID, monsterID, killed)
+    VALUES 
+    (1, 1, 0),
+    (1, 4, 0),
+    (3, 2, 1),
+    (3, 1, 1),
+    (4, 3, 0),
+    (5, 6, 1);
+    `);
+
+    // Re-enable foreign key checks
+    await db.query("SET FOREIGN_KEY_CHECKS=1");
+
+    // Commit the transaction
+    await db.query("COMMIT");
+
+    console.log("Database reset successfully");
+    res.status(200).json({ message: "Database reset successfully" });
+  } catch (error) {
+    console.error("Error resetting database:", error);
+    res.status(500).json({ error: "Error resetting database", details: error.message });
+  }
+};
+
+module.exports = { resetDatabase };

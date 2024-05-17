@@ -24,6 +24,7 @@ app.use("/api/moons", require("./routes/moonsRoutes"));
 app.use("/api/trips", require("./routes/tripsRoutes"));
 app.use("/api/tripshasmonsters", require("./routes/tripsHasMonstersRoutes"));
 app.use("/api/tripshaslootitems", require("./routes/tripsHasLootItemsRoutes"));
+app.use("/api/resetdatabase", require("./routes/resetRoutes"));
 
 // Add your Connect DB Activitiy Code Below:
 
