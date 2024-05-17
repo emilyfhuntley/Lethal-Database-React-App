@@ -10,7 +10,7 @@ function SearchBar({ inputText, setInputText }) {
 
   return (
     <div className="main">
-      <h1>Employee Search</h1>
+      <h2>Employee Search</h2>
       <div className="search">
         <TextField
           id="outlined-basic"

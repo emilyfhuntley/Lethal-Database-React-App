@@ -2,55 +2,90 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
 const MonstersDropdown = ({ onSelect }) => {
+  // declare state variable for monsters and setMonsters to update state variable. Initialize as an empty array.
   const [monsters, setMonsters] = useState([]);
 
   const fetchMonsters = async () => {
     try {
       const URL = import.meta.env.VITE_API_URL + 'monsters';
       const response = await axios.get(URL);
-      setMonsters(response.data);
+      // Initialize each monster with a checked property using map to add checked and killed attributes
+      const monstersWithChecked = response.data.map(monster => ({ ...monster, checked: false, killed: false }));
+      // Update state of monsters with new monsters array with additional properties added above
+      setMonsters(monstersWithChecked);
+      // Error handling if unable to fetch monsters from the server
     } catch (error) {
       console.error('Error fetching monsters:', error);
       alert('Error fetching monsters from the server.');
     }
   };
 
+  // effect hook to fetch monsters with additional attributes for checked and killed
   useEffect(() => {
     fetchMonsters();
   }, []);
 
+  // event handler for selecting a monster checkbox to update state of checkbox if checked or not
   const handleMonsterChange = (event, monster) => {
+    // store boolean value of the current state of the checkbox - true = checkbox checked, false = checkbox not checked
     const isChecked = event.target.checked;
-    const killedInput = event.target.nextElementSibling;
-    const killed = killedInput.checked;
-    console.log(`Monster Change - MonsterID: ${monster.monsterID}, isChecked: ${isChecked}, Killed: ${killed}`);
-    onSelect(monster, isChecked, killed);
+    // iterate through each monster in state and create a new monster object if monsterID matches the monster checkbox selected
+    // and update the checked property created previously. A ternary operator is used to only update the checkbox status for the selected
+    // monsterID/checkbox only.
+    const updatedMonsters = monsters.map(item =>
+      item.monsterID === monster.monsterID ? { ...item, checked: isChecked } : item
+    );
+    // update monster state to include monsters that were checked by the user
+    setMonsters(updatedMonsters);
+
+    // call the onSelect callback with the monster, isChecked state, and current killed status (which is initially false/unchecked in this handler)
+    onSelect(monster, isChecked, monster.killed);
   };
 
+  // event handler for selecting the killed checkbox after a monster is selected
   const handleKilledChange = (event, monster) => {
+    // store boolean value of the current state of the checkbox as done in the previous handler
     const killed = event.target.checked;
-    const isChecked = event.target.previousElementSibling.checked;
-    console.log(`Killed Change - MonsterID: ${monster.monsterID}, isChecked: ${isChecked}, Killed: ${killed}`);
+    // iterate through each monster in state and create a new monster object as done in the previous handler. Updates
+    // the killed status for the selected monster. A ternary operator is used to only update the killed status for the selected
+    // monsterID/checkbox only.
+    const updatedMonsters = monsters.map(item =>
+      item.monsterID === monster.monsterID ? { ...item, killed } : item
+    );
+    // update monster state to include killed status of monster that was checked by the user
+    setMonsters(updatedMonsters);
+    
+    // passes status of monster checkbox to checked to onSelect callback function below
+    const isChecked = monster.checked;
+
+    // call the onSelect callback with the monster, isChecked state, and new killed status
     onSelect(monster, isChecked, killed);
   };
 
   return (
     <div>
       <h4>Select Monsters</h4>
+      {/*Iterate through each monster and display a checkbox for each monster for user to select */} 
       {monsters.map((monster) => (
         <div key={monster.monsterID}>
           <input
             type="checkbox"
             value={monster.monsterID}
+            checked={monster.checked}
             onChange={(event) => handleMonsterChange(event, monster)}
           />
+          {/*Display killed checkbox only when the associated monster has been selected.  */} 
           {monster.species}
-          <input
-            type="checkbox"
-            defaultChecked={false}
-            onChange={(event) => handleKilledChange(event, monster)}
-          />
-          Killed
+          {monster.checked && (
+            <label>
+              , Killed:
+              <input
+                type="checkbox"
+                checked={monster.killed}
+                onChange={(event) => handleKilledChange(event, monster)}
+              />
+            </label>
+          )}
         </div>
       ))}
     </div>
