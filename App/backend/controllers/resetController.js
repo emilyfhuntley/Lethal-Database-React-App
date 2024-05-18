@@ -52,7 +52,7 @@ const resetDatabase = async (req, res) => {
         employeeID INT,
         PRIMARY KEY (tripID),
         FOREIGN KEY (moonID) REFERENCES Moons(moonID),
-        FOREIGN KEY (employeeID)  REFERENCES Employees(employeeID)
+        FOREIGN KEY (employeeID)  REFERENCES Employees(employeeID) ON DELETE SET NULL
     )
     `);
 

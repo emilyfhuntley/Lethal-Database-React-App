@@ -9,7 +9,7 @@ const EmployeesDropdown = ({ onSelect, defaultValue }) => {
   // declare state variable for employeeID and setSelectedEmployeeID to update state variable.
   const [selectedEmployeeID, setSelectedEmployeeID] = useState("");
 
-  // effect hook to fetch employees 
+  // effect hook to fetch employees, rerenders when there is a change to the defaultValue prop 
   useEffect(() => {
     fetchEmployees();
   }, [defaultValue]);
