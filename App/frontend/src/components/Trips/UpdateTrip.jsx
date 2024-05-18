@@ -21,7 +21,7 @@ const UpdateTrip = () => {
   const [firstName, lastName] = prevTrip.employee ? prevTrip.employee.split(' ') : ['', ''];
 
   const [formData, setFormData] = useState({
-    date: prevTrip.date || '',
+    date: prevTrip.date.slice(0,10) || '',
     quotaMet: quotaMetMapping[prevTrip.quotaMet] === 0 ? '0' : '1',
     weather: prevTrip.weather || 'clear',
     moon_name: prevTrip.moon_name || '',

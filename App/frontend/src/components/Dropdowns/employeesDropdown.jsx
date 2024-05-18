@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
+// defaultValue is the employee used by default when updating a trip
 const EmployeesDropdown = ({ onSelect, defaultValue }) => {
+  // declare state variable for employees and setEmployees to update state variable. Initialize as an empty array.
   const [employees, setEmployees] = useState([]);
+
+  // declare state variable for employeeID and setSelectedEmployeeID to update state variable.
   const [selectedEmployeeID, setSelectedEmployeeID] = useState("");
 
+  // effect hook to fetch employees 
   useEffect(() => {
-    console.log('Component mounted, defaultValue:', defaultValue);
     fetchEmployees();
   }, [defaultValue]);
 
@@ -15,7 +19,6 @@ const EmployeesDropdown = ({ onSelect, defaultValue }) => {
       const URL = import.meta.env.VITE_API_URL + 'employees';
       const response = await axios.get(URL);
       setEmployees(response.data);
-      console.log('Fetched employees:', response.data);
 
       // Map defaultValue (employee name) to employeeID
       if (defaultValue) {
