@@ -89,7 +89,7 @@ const resetDatabase = async (req, res) => {
         quantity INT NOT NULL,
         PRIMARY KEY (tripLootItemID),
         FOREIGN KEY (tripID) REFERENCES Trips(tripID) ON DELETE CASCADE,
-        FOREIGN KEY (lootItemID) REFERENCES LootItems(lootItemID) ON DELETE CASCADE
+        FOREIGN KEY (lootItemID) REFERENCES LootItems(lootItemID) ON DELETE SET NULL
     )
     `);
 

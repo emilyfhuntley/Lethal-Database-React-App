@@ -143,12 +143,16 @@ const updateTrip = async (req, res) => {
       const tripsQuery =
         "UPDATE Trips SET date=?, quotaMet=?, weather=?, moonID=?, employeeID=? WHERE tripID = ?";
         console.log('newTrip:', newTrip);
+      
+      // Homeoworld is NULL-able FK in bsg_people, has to be valid INT FK ID or NULL
+      const employee = newTrip.employeeID === "" ? null : newTrip.employeeID;
+        
       const tripsValues = [
         newTrip.date,
         newTrip.quotaMet,
         newTrip.weather,
         newTrip.moonID,
-        newTrip.employeeID,
+        employee,
         tripID
       ];
 
@@ -203,16 +207,20 @@ const updateTrip = async (req, res) => {
 
         // Perform the update for each loot item
         // Handles the case of updating an existing entry in TripsHasLootItems - tripLootItemID is not null as set in lootItems previously
-        if (lootItemsValues[3] != null) {
-          const lootItemsQuery = "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?";
-          await db.query(lootItemsQuery, lootItemsValues);
-        }
+        //if (lootItemsValues[3] != null) {
+          //const lootItemsQuery = "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?";
+          //await db.query(lootItemsQuery, lootItemsValues);
+        //}
         // If the tripID and lootItemID combination was not previously added to TripsHasLootItems, create this entry in this table 
-        else {
-          const lootItemsQuery = "INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity) VALUES (?, ?, ?)";
-          await db.query(lootItemsQuery, lootItemsValues);
-        }
+        //else {
+          //const lootItemsQuery = "INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity) VALUES (?, ?, ?)";
+          //await db.query(lootItemsQuery, lootItemsValues);
+        //}
+      //}
+      const lootItemsQuery = lootItemsValues[3] ? "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?" : "INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity) VALUES (?, ?, ?)";
+      await db.query(lootItemsQuery, lootItemsValues);
       }
+
 
 
      // Retrieve tripMonsterID for each monster from the TripsHasMonsters table. This is needed since this ID is not passed into the backend from the user selecting monsters on the front end.
@@ -264,7 +272,7 @@ const updateTrip = async (req, res) => {
         // Perform the update for each monster
         // Handles the case of updating an existing entry in TripsHasMonsters - tripMonserID is not null as set in monsters previously
         if (monstersValues[3] != null) {
-          const monstersQuery = "UPDATE TripsHasMonsters SET tripID=?, monsterID=?, killed=? WHERE tripMonsterID = ?";
+         const monstersQuery = "UPDATE TripsHasMonsters SET tripID=?, monsterID=?, killed=? WHERE tripMonsterID = ?";
           await db.query(monstersQuery, monstersValues);
         } 
         // If the tripID and monsterID combination was not previously added to TripsHasMonsters, create this entry in this table 
@@ -272,8 +280,11 @@ const updateTrip = async (req, res) => {
           const monstersQuery = "INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (?, ?, ?)";
           await db.query(monstersQuery, monstersValues);
         }
-        
       }
+        //const monstersQuery = monstersValues[3] ? "UPDATE TripsHasMonsters SET tripID=?, monsterID=?, killed=? WHERE tripMonsterID = ?" : "INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (?, ?, ?)";
+        //await db.query(monstersQuery, monstersValues);
+      //}
+
       console.log('LootItemsValues:', lootItems)
       // Perform the update
       await db.query(tripsQuery, tripsValues);

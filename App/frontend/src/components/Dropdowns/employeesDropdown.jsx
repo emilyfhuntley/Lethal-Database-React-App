@@ -3,10 +3,10 @@ import axios from 'axios';
 
 // defaultValue is the employee used by default when updating a trip
 const EmployeesDropdown = ({ onSelect, defaultValue }) => {
-  // declare state variable for employees and setEmployees to update state variable. Initialize as an empty array.
+  // declare state variable for employees and setEmployees to update state variable. Initialize as an empty array. Holds the list of employees fetched from the backend.
   const [employees, setEmployees] = useState([]);
 
-  // declare state variable for employeeID and setSelectedEmployeeID to update state variable.
+  // declare state variable for employeeID and setSelectedEmployeeID to update state variable. Holds the ID of the selected employee.
   const [selectedEmployeeID, setSelectedEmployeeID] = useState("");
 
   // effect hook to fetch employees, rerenders when there is a change to the defaultValue prop 
@@ -14,35 +14,37 @@ const EmployeesDropdown = ({ onSelect, defaultValue }) => {
     fetchEmployees();
   }, [defaultValue]);
 
+  // retrieve all employees stored in Employees table
   const fetchEmployees = async () => {
     try {
       const URL = import.meta.env.VITE_API_URL + 'employees';
       const response = await axios.get(URL);
+      console.log('employees:',response.data);
+      // Update employees state variable with employees fetched from Employees table
       setEmployees(response.data);
 
       // Map defaultValue (employee name) to employeeID
+      // If an employee was already filled previously (meaning the trips form is being updated or the user selected an employee from the dropdown), map that employee to defaultEmployee
       if (defaultValue) {
-        console.log('Default value:', defaultValue);
         const defaultEmployee = response.data.find(employee => `${employee.firstName} ${employee.lastName}` === defaultValue);
+        // if a default employee is present, set the employeeID to that employee
         if (defaultEmployee) {
-          console.log('Default employee found:', defaultEmployee);
+          // console.log('Default employee found:', defaultEmployee);
+          // Update employeeID state variable to employeeID found from defaultEmployee
           setSelectedEmployeeID(defaultEmployee.employeeID);
+          // handler for selecting an employee
           onSelect(defaultEmployee);
-        } else {
-          console.log('Default employee not found');
-        }
-      } else {
-        console.log('No default value provided');
-      }
+        } 
+      } 
     } catch (error) {
       console.error('Error fetching employees:', error);
       alert('Error fetching employees from the server.');
     }
   };
 
+  // Handler for when the employee dropdown value changes
   const handleChange = (event) => {
     const employeeID = event.target.value;
-    console.log('Employee selected:', employeeID);
     setSelectedEmployeeID(employeeID);
     const selectedEmployee = employees.find(employee => employee.employeeID === parseInt(employeeID));
     onSelect(selectedEmployee);

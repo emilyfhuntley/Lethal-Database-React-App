@@ -73,7 +73,7 @@ function CreateTrip() {
   const handleMoonSelect = (selectedMoon) => {
     setFormData((prevData) => ({
       ...prevData,
-      moonID: selectedMoon ? selectedMoon.moonID : "", // if a moon has been selected, set moonID for FormData state
+      moonID: selectedMoon ? selectedMoon.moonID : "" // if a moon has been selected, set moonID for FormData state
     }));
   };
 
@@ -81,7 +81,7 @@ function CreateTrip() {
   const handleEmployeeSelect = (selectedEmployee) => {
     setFormData((prevData) => ({
       ...prevData,
-      employeeID: selectedEmployee ? selectedEmployee.employeeID : "", // if an employee has been selected, set employeeID for FormData state
+      employeeID: selectedEmployee ? selectedEmployee.employeeID : "" // if an employee has been selected, set employeeID for FormData state
     }));
   };
 

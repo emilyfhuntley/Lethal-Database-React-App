@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const LootItemsDropdown = ({ onSelect }) => {
+const LootItemsDropdown = ({ onSelect, defaultValue }) => {
   // // declare state variable for lootItems and setLootItems to update state variable. Initialize as an empty array.
   const [lootItems, setLootItems] = useState([]);
 
@@ -9,11 +9,24 @@ const LootItemsDropdown = ({ onSelect }) => {
     try {
       const URL = import.meta.env.VITE_API_URL + 'lootitems';
       const response = await axios.get(URL);
+      console.log(response.data);
+      if (defaultValue) {
+      const lootItemsWithChecked = response.data.map(item => {
+        const defaultItem = defaultValue.find(lootItem => lootItem.name === item.name);
+        return { 
+          ...item, 
+          checked: !!defaultItem, 
+        };
+      });
+      console.log('lootItemsWithChecked:', lootItemsWithChecked);
+      setLootItems(lootItemsWithChecked);
+    }
+    else {
       // Initialize each loot item with a checked property using map to add checked attribute
       const lootItemsWithChecked = response.data.map(item => ({ ...item, checked: false }));
-      // Update state of lootItems with new lootItems array with additional property for checked added above
+      console.log('lootItemsWithChecked:', lootItemsWithChecked);
       setLootItems(lootItemsWithChecked);
-      // Error handling if unable to fetch lootItems from the server
+    }
     } catch (error) {
       console.error('Error fetching lootItems:', error);
       alert('Error fetching lootItems from the server.');
@@ -36,11 +49,20 @@ const LootItemsDropdown = ({ onSelect }) => {
       item.lootItemID === lootItem.lootItemID ? { ...item, checked: isChecked } : item
     );
     // update lootItem state to include lootItem that was checked by the user
+    console.log('updatedLootItemsHandleChange:',updatedLootItems);
     setLootItems(updatedLootItems);
 
     // Ternary operator used to set the initial value of quantity. If the lootItem is checked, default quantity to 1. If not checked, it will default to 0.
     const quantity = isChecked ? 1 : 0; 
 
+    //console.log(updatedLootItems);
+    //console.log(selectedLootItems);
+
+    //for (const item in updatedLootItems) {
+      //console.log('item:', item.value);
+    //}
+
+    console.log(defaultValue);
     // call the onSelect callback with the lootItem, isChecked state, and current quantity
     onSelect(lootItem, isChecked, quantity);
   };
@@ -61,6 +83,7 @@ const LootItemsDropdown = ({ onSelect }) => {
     // passes status of lootItem checkbox to checked to onSelect callback function below
     const isChecked = lootItem.checked;
 
+    console.log('finalLootItem:', lootItem);
     // call the onSelect callback with the lootItem, isChecked state, and new quantity value
     onSelect(lootItem, isChecked, quantity);
   };
