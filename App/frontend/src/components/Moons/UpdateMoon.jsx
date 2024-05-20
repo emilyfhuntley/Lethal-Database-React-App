@@ -74,7 +74,7 @@ const UpdateMoon = () => {
         <div>
           <label>Visit Cost</label>
           <input
-            type="text"
+            type="number"
             name="visitCost"
             onChange={handleInputChange}
             required
@@ -83,12 +83,21 @@ const UpdateMoon = () => {
         </div>
         <div>
           <label>Risk Level</label>
-          <input
+          <select
             type="text"
             name="riskLevel"
             onChange={handleInputChange}
             defaultValue={prevMoon.riskLevel}
-          />
+            required
+          >
+            <option value="">&nbsp;</option>
+            <option value="D">D</option>
+            <option value="C">C</option>
+            <option value="B">B</option>
+            <option value="A">A</option>
+            <option value="S+">S+</option>
+            <option value="S++">S++</option>
+          </select>
         </div>
         <button type="button" onClick={() => navigate("/moons")}>
           Cancel

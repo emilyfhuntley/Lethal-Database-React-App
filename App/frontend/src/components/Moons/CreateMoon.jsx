@@ -63,21 +63,32 @@ function CreateMoon() {
           name="name"
           defaultValue={formData.name}
           onChange={handleInputChange}
+          required
         />
         <label htmlFor="visitCost">Visit Cost</label>
         <input
-          type="text"
+          type="number"
           name="visitCost"
-          defaultValue={formData.visitCost}
+          min="0"
+          defaultValue={formData.visitCost || 0} // Use 0 if formData.visitCost is undefined or null
           onChange={handleInputChange}
+          required
         />
         <label htmlFor="riskLevel">Risk Level</label>
-        <input
-          type="text"
+        <select
           name="riskLevel"
           value={formData.riskLevel}
           onChange={handleInputChange}
-        />
+          required
+        >
+        <option value="">&nbsp;</option>
+        <option value="D">D</option>
+        <option value="C">C</option>
+        <option value="B">B</option>
+        <option value="A">A</option>
+        <option value="S+">S+</option>
+        <option value="S++">S++</option>
+      </select>
         <button type="submit">Create Moon</button>
       </form>
     </>
