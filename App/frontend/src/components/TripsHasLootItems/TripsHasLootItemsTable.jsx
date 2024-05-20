@@ -34,8 +34,8 @@ const TripsHasLootItemsTable = () => {
           <thead>
             <tr>
               <th>Trip Loot Item ID</th>
-              <th>Trip</th>
-              <th>Loot Name</th>
+              <th>Trip ID</th>
+              <th>Loot ID</th>
               <th>Quantity</th>
               <th>Edit</th>
               <th>Delete</th>

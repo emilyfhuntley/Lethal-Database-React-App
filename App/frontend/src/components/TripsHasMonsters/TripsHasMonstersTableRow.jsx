@@ -31,8 +31,8 @@ const TableRow = ({ tripshasmonsters, fetchTripsHasMonsters}) => {
   return (
     <tr key={tripshasmonsters.tripMonsterID}>
       <td>{tripshasmonsters.tripMonsterID}</td>
-      <td>{tripshasmonsters.trip}</td>
-      <td>{tripshasmonsters.Monster_Species}</td>
+      <td>{tripshasmonsters.tripID}</td>
+      <td>{tripshasmonsters.monsterID}</td>
       <td>{tripshasmonsters.killed}</td>
       <td>
         <BiEditAlt onClick={handleEdit} size={25} style={{ cursor: "pointer" }} />

@@ -2,44 +2,48 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
 const LootItemsDropdown = ({ onSelect, defaultValue }) => {
-  // // declare state variable for lootItems and setLootItems to update state variable. Initialize as an empty array.
+  // declare state variable for lootItems and setLootItems to update state variable. Initialize as an empty array.
   const [lootItems, setLootItems] = useState([]);
 
-  const fetchLootItems = async () => {
-    try {
-      const URL = import.meta.env.VITE_API_URL + 'lootitems';
-      const response = await axios.get(URL);
-      console.log(response.data);
-      if (defaultValue) {
-      const lootItemsWithChecked = response.data.map(item => {
-        const defaultItem = defaultValue.find(lootItem => lootItem.name === item.name);
-        return { 
-          ...item, 
-          checked: !!defaultItem, 
-        };
-      });
-      console.log('lootItemsWithChecked:', lootItemsWithChecked);
-      setLootItems(lootItemsWithChecked);
-    }
-    else {
-      // Initialize each loot item with a checked property using map to add checked attribute
-      const lootItemsWithChecked = response.data.map(item => ({ ...item, checked: false }));
-      console.log('lootItemsWithChecked:', lootItemsWithChecked);
-      setLootItems(lootItemsWithChecked);
-    }
-    } catch (error) {
-      console.error('Error fetching lootItems:', error);
-      alert('Error fetching lootItems from the server.');
-    }
-  };
-
-  // effect hook to fetch lootItems with additional attribute for checked
+  // effect hook to fetch lootItems with additional attribute for checked and quantity
   useEffect(() => {
+    const fetchLootItems = async () => {
+      // fetch data from Loot Items table
+      try {
+        const URL = import.meta.env.VITE_API_URL + 'lootitems';
+        const response = await axios.get(URL);
+        // If the form was filled out previously, this will fill in the previously selected loot items and its quantity
+        if (defaultValue) {
+          // iterate through array of previous items and update previously selected loot items objects and add checked properties (checkbox selected) and quantity from defaultItem 
+          const lootItemsWithChecked = response.data.map(item => {
+            const defaultItem = defaultValue.find(lootItem => lootItem.name === item.name);
+            return { 
+              ...item, 
+              checked: !!defaultItem,
+              quantity: defaultItem ? defaultItem.quantity : 0,
+            };
+          });
+          // Update state variable array 
+          setLootItems(lootItemsWithChecked);
+        } 
+        // handles the case of not having preselected loot items (creating a trip or updating a trip that had no loot items selected previously)
+        else {
+          // initialize the checked property as false and quantity as 0
+          const lootItemsWithChecked = response.data.map(item => ({ ...item, checked: false, quantity: 0 }));
+          // Update state variable array 
+          setLootItems(lootItemsWithChecked);
+        }
+      } catch (error) {
+        console.error('Error fetching loot items:', error);
+        alert('Error fetching loot items from the server.');
+      }
+    };
+
     fetchLootItems();
-  }, []);
+  }, [defaultValue]);
 
   // event handler for selecting a lootItem checkbox to update state of checkbox if checked or not
-  const handleChange = (event, lootItem) => {
+  const handleLootItemChange = (event, lootItem) => {
     // store boolean value of the current state of the checkbox - true = checkbox checked, false = checkbox not checked
     const isChecked = event.target.checked;
     // iterate through each lootItem in state and create a new lootItem object if lootItemID matches the lootItem checkbox selected
@@ -49,41 +53,33 @@ const LootItemsDropdown = ({ onSelect, defaultValue }) => {
       item.lootItemID === lootItem.lootItemID ? { ...item, checked: isChecked } : item
     );
     // update lootItem state to include lootItem that was checked by the user
-    console.log('updatedLootItemsHandleChange:',updatedLootItems);
     setLootItems(updatedLootItems);
 
     // Ternary operator used to set the initial value of quantity. If the lootItem is checked, default quantity to 1. If not checked, it will default to 0.
-    const quantity = isChecked ? 1 : 0; 
+    const quantity = isChecked ? 1 : 0;
 
-    //console.log(updatedLootItems);
-    //console.log(selectedLootItems);
-
-    //for (const item in updatedLootItems) {
-      //console.log('item:', item.value);
-    //}
-
-    console.log(defaultValue);
     // call the onSelect callback with the lootItem, isChecked state, and current quantity
     onSelect(lootItem, isChecked, quantity);
   };
 
-    // event handler for entering the quantity value after a lootItem is selected
+  // event handler for entering the quantity value after a lootItem is selected
   const handleQuantityChange = (event, lootItem) => {
     // reads numeric value entered by user for quantity input field and assigns to quantity variable
-    const quantity = event.target.value;
+    const quantity = parseInt(event.target.value) || 1;
+    
     // iterate through each lootItem in state and create a new lootItem object as done in the previous handler. Updates
     // the quantity status for the selected lootItem. A ternary operator is used to only update the quantity status for the selected
     // lootItemID/checkbox only.
     const updatedLootItems = lootItems.map(item =>
       item.lootItemID === lootItem.lootItemID ? { ...item, quantity } : item
     );
+    
     // update lootItem state to include quantity of lootItem that was entered by the user
     setLootItems(updatedLootItems);
 
     // passes status of lootItem checkbox to checked to onSelect callback function below
     const isChecked = lootItem.checked;
 
-    console.log('finalizedLootItem:', lootItem);
     // call the onSelect callback with the lootItem, isChecked state, and new quantity value
     onSelect(lootItem, isChecked, quantity);
   };
@@ -98,7 +94,7 @@ const LootItemsDropdown = ({ onSelect, defaultValue }) => {
             type="checkbox"
             value={lootItem.lootItemID}
             checked={lootItem.checked}
-            onChange={(event) => handleChange(event, lootItem)}
+            onChange={(event) => handleLootItemChange(event, lootItem)}
           />
           {/*Display quantity input field only when the associated lootItem has been selected.  */} 
           {lootItem.name}
@@ -108,7 +104,7 @@ const LootItemsDropdown = ({ onSelect, defaultValue }) => {
               <input
                 type="number"
                 min="1"
-                defaultValue="1"
+                value={lootItem.quantity}
                 onChange={(event) => handleQuantityChange(event, lootItem)}
               />
             </label>

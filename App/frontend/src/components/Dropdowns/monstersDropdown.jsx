@@ -1,31 +1,49 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const MonstersDropdown = ({ onSelect }) => {
+const MonstersDropdown = ({ onSelect, defaultValue }) => {
   // declare state variable for monsters and setMonsters to update state variable. Initialize as an empty array.
   const [monsters, setMonsters] = useState([]);
 
-  const fetchMonsters = async () => {
-    try {
-      const URL = import.meta.env.VITE_API_URL + 'monsters';
-      const response = await axios.get(URL);
-      // Initialize each monster with a checked property using map to add checked and killed attributes
-      const monstersWithChecked = response.data.map(monster => ({ ...monster, checked: false, killed: false }));
-      // Update state of monsters with new monsters array with additional properties added above
-      setMonsters(monstersWithChecked);
-      // Error handling if unable to fetch monsters from the server
-    } catch (error) {
-      console.error('Error fetching monsters:', error);
-      alert('Error fetching monsters from the server.');
-    }
-  };
-
-  // effect hook to fetch monsters with additional attributes for checked and killed
+  // effect hook to fetch monsters with additional attribute for checked and killed status
   useEffect(() => {
-    fetchMonsters();
-  }, []);
+    const fetchMonsters = async () => {
+      // fetch data from Monsters table
+      try {
+        const URL = import.meta.env.VITE_API_URL + 'monsters';
+        const response = await axios.get(URL);
+        
+        // If the form was filled out previously, this will fill in the previously selected monsters and its killed status
+        if (defaultValue) {
+          // iterate through array of previous monsters and update previously selected monster objects and add checked properties (checkbox selected) and killed status from defaultMonster 
+          const monstersWithChecked = response.data.map(item => {
+            const defaultMonster = defaultValue.find(monster => monster.species === item.species);
+            return { 
+              ...item, 
+              checked: !!defaultMonster,
+              killed: defaultMonster ? defaultMonster.killed : false
+            };
+          });
+          // Update state variable array 
+          setMonsters(monstersWithChecked);
+        } 
+        // handles the case of not having preselected monsters (creating a trip or updating a trip that had no monsters selected previously)
+        else {
+          const monstersWithChecked = response.data.map(item => ({ ...item, checked: false, killed: false }));
+          // Update state variable array 
+          setMonsters(monstersWithChecked);
+        }
+      } catch (error) {
+        console.error('Error fetching monsters:', error);
+        alert('Error fetching monsters from the server.');
+      }
+    };
 
-  // event handler for selecting a monster checkbox to update state of checkbox if checked or not
+    fetchMonsters();
+  }, [defaultValue]);
+
+
+ // event handler for selecting a monster checkbox to update state of checkbox if checked or not
   const handleMonsterChange = (event, monster) => {
     // store boolean value of the current state of the checkbox - true = checkbox checked, false = checkbox not checked
     const isChecked = event.target.checked;
