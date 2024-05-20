@@ -76,8 +76,9 @@ const UpdateLootItem = () => {
         <div>
           <label>Value</label>
           <input
-            type="text"
+            type="number"
             name="value"
+            min="0"
             onChange={handleInputChange}
             required
             defaultValue={prevLootItem.value}
@@ -86,10 +87,12 @@ const UpdateLootItem = () => {
         <div>
           <label>Weight</label>
           <input
-            type="text"
+            type="number"
             name="weight"
+            min="0"
             onChange={handleInputChange}
             defaultValue={prevLootItem.weight}
+            required
           />
         </div>
         <div>
@@ -98,7 +101,6 @@ const UpdateLootItem = () => {
             type="text"
             name="action"
             onChange={handleInputChange}
-            required
             defaultValue={prevLootItem.action}
           />
         </div>

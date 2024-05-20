@@ -72,6 +72,7 @@ function CreateLootItem() {
         <input
           type="number"
           name="value"
+          min="0"
           required
           defaultValue={formData.value}
           onChange={handleInputChange}
@@ -80,6 +81,7 @@ function CreateLootItem() {
         <input
           type="number"
           name="weight"
+          min="0"
           required
           value={formData.weight}
           onChange={handleInputChange}

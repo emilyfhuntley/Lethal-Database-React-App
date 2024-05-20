@@ -85,7 +85,7 @@ const UpdateEmployee = () => {
         </div>
         <div>
         <label htmlFor="rank">Rank</label>
-          <select name="rank" value={formData.rank} onChange={handleInputChange}>
+          <select name="rank" value={formData.rank} onChange={handleInputChange}required>
             <option value="">&nbsp;</option>
             <option value="Intern">Intern</option>
             <option value="Part-Timer">Part-Timer</option>
@@ -96,7 +96,7 @@ const UpdateEmployee = () => {
         </div>
         <div>
         <label htmlFor="status">Status</label>
-        <select name="status" value={formData.status} onChange={handleInputChange}>
+        <select name="status" value={formData.status} onChange={handleInputChange} required>
           <option value="">&nbsp;</option>
           <option value="0">Dead</option>
           <option value="1">Alive</option>
