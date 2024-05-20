@@ -76,6 +76,7 @@ const UpdateMoon = () => {
           <input
             type="number"
             name="visitCost"
+            min="0"
             onChange={handleInputChange}
             required
             defaultValue={prevMoon.visitCost}
