@@ -22,14 +22,14 @@ const UpdateTrip = () => {
   // Split employee into firstName and lastName attributes
   const [firstName, lastName] = prevTrip.employee.split(' ');
 
-    // Initialize lootItemsObject and monstersObject outside the if blocks
-    let lootItemsObject = [];
-    let monstersObject = [];
-    let lootItemsStringArray = "";
-    let monstersStringArray = "";
+  // Initialize lootItemsObject and monstersObject outside the if blocks
+  let lootItemsObject = [];
+  let monstersObject = [];
+  let lootItemsStringArray = "";
+  let monstersStringArray = "";
 
   // Convert string of loot items and quantity from trip to array of loot item and quantity combination separated
-  if (prevTrip.loot_items != null)  {
+  if (prevTrip.loot_items != null) {
     const lootItemsStringArray = prevTrip.loot_items.includes(",") ? prevTrip.loot_items.split(',').map(item => item.trim()) : [prevTrip.loot_items.trim()];
     // Transform each string into an object with name and quantity properties
     // Iterate through each string in lootItemsStringArray, split loot item name and quantity from each other into separate arrays
@@ -37,32 +37,33 @@ const UpdateTrip = () => {
       const [name, quantity] = item.split(' (');
       // Convert separated arrays into object
       return { 
+        lootItemID: null, // To be filled later with actual IDs
         name, 
-        quantity: parseInt(quantity), // parseInt will ignore the extra ')' after the quantity integer value and convert string quantity to integer
-        lootItemID: null // To be filled later with actual IDs}; 
+        quantity: parseInt(quantity) // parseInt will ignore the extra ')' after the quantity integer value and convert string quantity to integer
       };
     });
   }
-    // Convert string of monsters and killed status from trip to array of monsters and killed status combination separated
-      console.log('prevTrip.monsters:',prevTrip.monsters);
-      if (prevTrip.monsters != null)  {
-      const monstersStringArray = prevTrip.monsters.includes(",") ? prevTrip.monsters.split(',').map(item => item.trim()) : [prevTrip.monsters.trim()];
-      // Transform each string into an object with name and quantity properties
-    
-      // Iterate through each string in lootItemsStringArray, split loot item name and quantity from each other into separate arrays
-      monstersObject = monstersStringArray.map(item => {
+
+  // Convert string of monsters and killed status from trip to array of monsters and killed status combination separated
+  console.log('prevTrip.monsters:', prevTrip.monsters);
+  if (prevTrip.monsters != null) {
+    const monstersStringArray = prevTrip.monsters.includes(",") ? prevTrip.monsters.split(',').map(item => item.trim()) : [prevTrip.monsters.trim()];
+    // Transform each string into an object with name and quantity properties
+
+    // Iterate through each string in lootItemsStringArray, split loot item name and quantity from each other into separate arrays
+    monstersObject = monstersStringArray.map(item => {
       const [species, killed] = item.split(' (');
       // Convert separated arrays into object
       return { 
         species, 
-        killed };
-      });
+        killed
+      };
+    });
   }
 
-
-
+  const [lootItemsData, setLootItemsData] = useState([]);
   const [formData, setFormData] = useState({
-    date: prevTrip.date.slice(0,10) || '',
+    date: prevTrip.date.slice(0, 10) || '',
     quotaMet: quotaMetMapping[prevTrip.quotaMet] === 0 ? '0' : '1',
     weather: prevTrip.weather || 'clear',
     moon_name: prevTrip.moon_name || '',
@@ -72,13 +73,50 @@ const UpdateTrip = () => {
     monsters: monstersObject || []
   });
 
+  // Fetch loot items data
+  useEffect(() => {
+    const fetchLootItemsData = async () => {
+      try {
+        const URL = import.meta.env.VITE_API_URL + 'lootitems';
+        const response = await axios.get(URL);
+        console.log('Fetched loot items data:', response.data);
+        setLootItemsData(response.data);
+      } catch (error) {
+        console.error('Error fetching loot items data:', error);
+      }
+    };
+
+    fetchLootItemsData();
+  }, []);
+
+  // Set initial loot items and monsters once lootItemsData is fetched
+  useEffect(() => {
+    if (lootItemsData.length > 0) {
+      // Iterate through array of created loot item objects and add lootItemID to each loot item object
+      const mappedLootItemsObject = lootItemsObject.map(defaultItem => {
+        const matchedItem = lootItemsData.find(item => item.name === defaultItem.name);
+        console.log('Matched item:', matchedItem);
+        return {
+          ...defaultItem,
+          lootItemID: matchedItem ? matchedItem.lootItemID : null,
+        };
+      });
+
+      setFormData(prevFormData => ({
+        ...prevFormData,
+        lootItems: mappedLootItemsObject,
+        monsters: monstersObject
+      }));
+
+      console.log('Initial formData:', formData);
+    }
+  }, [lootItemsData]);
+
   useEffect(() => {
     console.log('prevTrip:', prevTrip);
     console.log('prevTrip.loot_items:', prevTrip.loot_items);
-    console.log('Initial formData:', formData);
-  }, []);
-  
-
+    console.log('Updated formData:', formData);
+  }, [formData]);
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -121,7 +159,7 @@ const UpdateTrip = () => {
     }));
   };
 
-  // Handler for selecting loot items to add to a trip.  Adds loot item and quantity to be passed to backend.
+  // Handler for selecting loot items to add to a trip. Adds loot item and quantity to be passed to backend.
   const handleLootItemsSelect = (selectedLootItem, isChecked, quantity) => {
     setFormData((prevData) => {
       // Find the index of the selected loot item in the current lootItems array
@@ -139,6 +177,7 @@ const UpdateTrip = () => {
           lootItems = prevData.lootItems.map((item, index) => 
             index === existingItemIndex ? { ...item, quantity } : item
           );
+          console.log('Look I ran');
         } else {
           // If the lootItem is not already in the lootItems array, add additional lootItem object to array and pass lootItemID and quantity to it
           lootItems = [...prevData.lootItems, { lootItemID: selectedLootItem.lootItemID, name: selectedLootItem.name, quantity }];
@@ -154,9 +193,9 @@ const UpdateTrip = () => {
       return { ...prevData, lootItems };
     });
   };
-    // Handler for selecting monsters to add to a trip.  Adds monsters and killed status to be passed to backend.
+
+  // Handler for selecting monsters to add to a trip. Adds monsters and killed status to be passed to backend.
   const handleMonstersSelect = (selectedMonster, isChecked, killed) => {
-    
     setFormData((prevData) => {
       console.log('monsters:', prevData.monsters)
       const existingMonsterIndex = prevData.monsters.findIndex(monster => monster.monsterID === selectedMonster.monsterID);
@@ -165,13 +204,13 @@ const UpdateTrip = () => {
       if (isChecked) {
          // If the monster is already in the array (findIndex did not return -1), update its killed status
         if (existingMonsterIndex !== -1) {
-                    // Iterate through each monster in prevData.monsters and create a new monsters array. For each monster, check if array index matches existingItemIndex.  
-          // If a match is found, create a copy of the monster and add the kiled status attribute to it. Otherwise, leave item the same with no modifications.
+          // Iterate through each monster in prevData.monsters and create a new monsters array. For each monster, check if array index matches existingItemIndex.  
+          // If a match is found, create a copy of the monster and add the killed status attribute to it. Otherwise, leave item the same with no modifications.
           monsters = prevData.monsters.map((monster, index) => 
             index === existingMonsterIndex ? { ...monster, killed } : monster
           );
         } 
-        // if the monster is not already in the monsters array, add additional monster object to array and pass mosterID and killed status to it
+        // if the monster is not already in the monsters array, add additional monster object to array and pass monsterID and killed status to it
         else {
           monsters = [...prevData.monsters, { monsterID: selectedMonster.monsterID, killed }];
         }
@@ -229,13 +268,13 @@ const UpdateTrip = () => {
         </div>
 
         <div>
-        <label htmlFor="lootItems">Loot Items</label>
-        <LootItemsDropdown onSelect={handleLootItemsSelect} defaultValue={formData.lootItems}/>
+          <label htmlFor="lootItems">Loot Items</label>
+          <LootItemsDropdown onSelect={handleLootItemsSelect} defaultValue={formData.lootItems}/>
         </div>
 
         <div>
-        <label htmlFor="monsters">Monsters</label>
-        <MonstersDropdown onSelect={handleMonstersSelect} />
+          <label htmlFor="monsters">Monsters</label>
+          <MonstersDropdown onSelect={handleMonstersSelect} />
         </div>
 
         <button type="button" onClick={() => navigate("/trips")}>

@@ -70,7 +70,7 @@ const LootItemsDropdown = ({ onSelect, defaultValue }) => {
     // event handler for entering the quantity value after a lootItem is selected
   const handleQuantityChange = (event, lootItem) => {
     // reads numeric value entered by user for quantity input field and assigns to quantity variable
-    const quantity = parseInt(event.target.value) || 1;
+    const quantity = event.target.value;
     // iterate through each lootItem in state and create a new lootItem object as done in the previous handler. Updates
     // the quantity status for the selected lootItem. A ternary operator is used to only update the quantity status for the selected
     // lootItemID/checkbox only.
@@ -83,7 +83,7 @@ const LootItemsDropdown = ({ onSelect, defaultValue }) => {
     // passes status of lootItem checkbox to checked to onSelect callback function below
     const isChecked = lootItem.checked;
 
-    console.log('finalLootItem:', lootItem);
+    console.log('finalizedLootItem:', lootItem);
     // call the onSelect callback with the lootItem, isChecked state, and new quantity value
     onSelect(lootItem, isChecked, quantity);
   };
