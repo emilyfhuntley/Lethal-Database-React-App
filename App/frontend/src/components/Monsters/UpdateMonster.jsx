@@ -75,7 +75,8 @@ const UpdateMonster = () => {
         </div>
         <div>
         <label htmlFor="killable">Killable</label>
-          <select name="killable" value={formData.killable} onChange={handleInputChange}>
+          <select name="killable" value={formData.killable} onChange={handleInputChange} required>
+          <option value="">&nbsp;</option>
           <option value="0">No</option>
           <option value="1">Yes</option>
           </select>
@@ -87,11 +88,12 @@ const UpdateMonster = () => {
             name="location"
             onChange={handleInputChange}
             defaultValue={prevMonster.location}
+            requiredgit add
           />
         </div>
         <div>
         <label htmlFor="hostile">Hostile</label>
-        <select name="hostile" value={formData.hostile} onChange={handleInputChange}>
+        <select name="hostile" value={formData.hostile} onChange={handleInputChange} required>
           <option value="">&nbsp;</option>
           <option value="0">No</option>
           <option value="1">Yes</option>
