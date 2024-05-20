@@ -29,8 +29,8 @@ const UpdateTrip = () => {
     moon_name: prevTrip.moon_name || '',
     employee_name: `${firstName} ${lastName}` || '',
     employeeID: prevTrip.employeeID || '',
-    lootItems: [],
-    monsters: []
+    lootItems: [] || '',
+    monsters: [] || ''
   });
   
   useEffect(() => {
@@ -74,40 +74,40 @@ const UpdateTrip = () => {
     };
   
 
-        // Function fetches data from tables to form monsters list selection menu
-        const fetchTripMonsters = async () => {
-          try {
-            // Fetch data from TripsHasMonsters table and store respnonse in tripMonsters
-            const tripMonstersURL = import.meta.env.VITE_API_URL + 'tripshasmonsters/';
-            const tripMonstersResponse = await axios.get(tripMonstersURL);
-            const tripMonsters = tripMonstersResponse.data;
+    // Function fetches data from tables to form monsters list selection menu
+    const fetchTripMonsters = async () => {
+      try {
+        // Fetch data from TripsHasMonsters table and store respnonse in tripMonsters
+        const tripMonstersURL = import.meta.env.VITE_API_URL + 'tripshasmonsters/';
+        const tripMonstersResponse = await axios.get(tripMonstersURL);
+        const tripMonsters = tripMonstersResponse.data;
       
-            // Fetch data from Monsters table and store response in monsters
-            const monstersURL = import.meta.env.VITE_API_URL + 'monsters';
-            const monstersResponse = await axios.get(monstersURL);
-            const monsters = monstersResponse.data;
+        // Fetch data from Monsters table and store response in monsters
+        const monstersURL = import.meta.env.VITE_API_URL + 'monsters';
+        const monstersResponse = await axios.get(monstersURL);
+        const monsters = monstersResponse.data;
       
-            // Data from TripsHasMonsters currently displays all entries in this table from every trip. This filters that data to only show the rows that have a matching tripID
-            const filteredTripMonsters = tripMonsters.filter(item => item.tripID === parseInt(id));
+        // Data from TripsHasMonsters currently displays all entries in this table from every trip. This filters that data to only show the rows that have a matching tripID
+         const filteredTripMonsters = tripMonsters.filter(item => item.tripID === parseInt(id));
       
-            // Data from the filtered TripsHasMonsters table and monsters table needs to be merged so that killed status from TripsHasMonsters table can be added into the respective monsters objects
-            const combinedMonsters = filteredTripMonsters.map(tripMonster => {
-              const monster = monsters.find(item => item.monsterID === tripMonster.monsterID);
-                return {
-                  ...monster,
-                  killed: tripMonster.killed
-                };
-              })
-            // Set the combined data to formData
-            setFormData(prevFormData => ({
-              ...prevFormData,
-              monsters: combinedMonsters,
-            }));
+        // Data from the filtered TripsHasMonsters table and monsters table needs to be merged so that killed status from TripsHasMonsters table can be added into the respective monsters objects
+        const combinedMonsters = filteredTripMonsters.map(tripMonster => {
+          const monster = monsters.find(item => item.monsterID === tripMonster.monsterID);
+            return {
+              ...monster,
+              killed: tripMonster.killed
+            };
+          })
+        // Set the combined data to formData
+        setFormData(prevFormData => ({
+          ...prevFormData,
+          monsters: combinedMonsters,
+        }));
       
-          } catch (error) {
-            console.error('Error fetching monsters data:', error);
-          }
-        };
+      } catch (error) {
+        console.error('Error fetching monsters data:', error);
+      }
+    };
 
 
     fetchTripLootItems();

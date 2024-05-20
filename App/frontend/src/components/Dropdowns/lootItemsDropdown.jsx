@@ -65,7 +65,7 @@ const LootItemsDropdown = ({ onSelect, defaultValue }) => {
   // event handler for entering the quantity value after a lootItem is selected
   const handleQuantityChange = (event, lootItem) => {
     // reads numeric value entered by user for quantity input field and assigns to quantity variable
-    const quantity = parseInt(event.target.value) || 1;
+    const quantity = parseInt(event.target.value) || '';
     
     // iterate through each lootItem in state and create a new lootItem object as done in the previous handler. Updates
     // the quantity status for the selected lootItem. A ternary operator is used to only update the quantity status for the selected
@@ -104,6 +104,7 @@ const LootItemsDropdown = ({ onSelect, defaultValue }) => {
               <input
                 type="number"
                 min="1"
+                required
                 value={lootItem.quantity}
                 onChange={(event) => handleQuantityChange(event, lootItem)}
               />
