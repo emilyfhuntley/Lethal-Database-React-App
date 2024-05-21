@@ -45,6 +45,7 @@ const EmployeesDropdown = ({ onSelect, defaultValue }) => {
   // Handler for when the employee dropdown value changes
   const handleChange = (event) => {
     const employeeID = event.target.value;
+    console.log('event.target.value:',event.target.value );
     setSelectedEmployeeID(employeeID);
     const selectedEmployee = employees.find(employee => employee.employeeID === parseInt(employeeID));
     onSelect(selectedEmployee);
@@ -52,7 +53,8 @@ const EmployeesDropdown = ({ onSelect, defaultValue }) => {
 
   return (
     <select onChange={handleChange} value={selectedEmployeeID}>
-      <option value="">Select an Employee</option>
+      <option value={null}>Select an Employee</option>
+      <option value={null}></option>
       {employees.map((employee) => (
         <option key={employee.employeeID} value={employee.employeeID}>
           {`${employee.firstName} ${employee.lastName}`}

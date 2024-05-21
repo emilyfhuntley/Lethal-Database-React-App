@@ -76,8 +76,8 @@ const createTrip = async (req, res) => {
     const tripQuery = "INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID) VALUES (?, ?, ?, ?, ?)";
 
     // Disable Foreign Key Checks temporarily to allow for NULL employee to be set
-    await db.query("SET FOREIGN_KEY_CHECKS=0;");
-
+    //await db.query("SET FOREIGN_KEY_CHECKS=0;");
+    console.log('employeeID:', employeeID);
     // Insert the new trip into database, store response in tripResponse
     const [tripResponse] = await db.query(tripQuery, [
         date, 
@@ -86,9 +86,9 @@ const createTrip = async (req, res) => {
         moonID, 
         employeeID
       ]);
-      
+
     // Re-enable foreign key checks
-    await db.query("SET FOREIGN_KEY_CHECKS=1");
+    //await db.query("SET FOREIGN_KEY_CHECKS=1");
 
     // Extract trip ID from newly created trip response
     const tripID = tripResponse.insertId;

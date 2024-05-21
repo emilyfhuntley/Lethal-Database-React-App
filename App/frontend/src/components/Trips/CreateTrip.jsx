@@ -81,7 +81,7 @@ function CreateTrip() {
   const handleEmployeeSelect = (selectedEmployee) => {
     setFormData((prevData) => ({
       ...prevData,
-      employeeID: selectedEmployee ? selectedEmployee.employeeID : "" // if an employee has been selected, set employeeID for FormData state
+      employeeID: selectedEmployee ? selectedEmployee.employeeID : null // if an employee has been selected, set employeeID for FormData state
     }));
   };
 
