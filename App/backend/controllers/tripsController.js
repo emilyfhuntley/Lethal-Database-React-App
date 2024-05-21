@@ -27,7 +27,7 @@ const getTrips = async (req, res) => {
                                      ELSE '' 
                                  END)) AS monsters
 FROM Trips 
-INNER JOIN Employees ON Trips.employeeID = Employees.employeeID 
+LEFT JOIN Employees ON Trips.employeeID = Employees.employeeID 
 INNER JOIN Moons ON Trips.moonID = Moons.moonID 
 LEFT JOIN TripsHasLootItems ON Trips.tripID = TripsHasLootItems.tripID 
 LEFT JOIN LootItems ON TripsHasLootItems.lootItemID = LootItems.lootItemID
@@ -75,7 +75,10 @@ const createTrip = async (req, res) => {
     // Query for insterting new trips
     const tripQuery = "INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID) VALUES (?, ?, ?, ?, ?)";
 
-    // Insert the new trip, store response 
+    // Disable Foreign Key Checks temporarily to allow for NULL employee to be set
+    await db.query("SET FOREIGN_KEY_CHECKS=0;");
+
+    // Insert the new trip into database, store response in tripResponse
     const [tripResponse] = await db.query(tripQuery, [
         date, 
         quotaMet, 
@@ -83,6 +86,9 @@ const createTrip = async (req, res) => {
         moonID, 
         employeeID
       ]);
+      
+    // Re-enable foreign key checks
+    await db.query("SET FOREIGN_KEY_CHECKS=1");
 
     // Extract trip ID from newly created trip response
     const tripID = tripResponse.insertId;

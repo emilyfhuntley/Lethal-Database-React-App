@@ -17,6 +17,7 @@ const TableRow = ({ trip, fetchTrips }) => {
     try {
       const URL = import.meta.env.VITE_API_URL + "trips/" + trip.tripID;
       const response = await axios.delete(URL);
+
       // Ensure that the person was deleted successfully
       if (response.status === 204) {
         alert("Trip deleted successfully");
@@ -32,6 +33,9 @@ const TableRow = ({ trip, fetchTrips }) => {
     0: "No",
     1: "Yes"
   }
+  
+  console.log('trip:',trip);
+  console.log('employeeeees:',trip.employee);
   return (
     <tr key={trip.tripID}>
       <td>{trip.tripID}</td>

@@ -7,7 +7,7 @@ const resetDatabase = async (req, res) => {
 
     // Disable foreign key checks
     await db.query("SET FOREIGN_KEY_CHECKS=0;");
-    await db.query("SET AUTOCOMMIT = 0;");
+    await db.query("START TRANSACTION;");
 
     //  Drop tables to avoid import errors
     await db.query("DROP TABLE IF EXISTS Trips;");

@@ -22,7 +22,7 @@ const TripsTable = ({ searchText }) => {
   }, []);
 
   const filteredTrips = trips.filter((trip) =>
-    trip.employee.toLowerCase().includes(searchText)
+    trip.employee ? trip.employee.toLowerCase().includes(searchText.toLowerCase()) : false
   );
   
   const displayTrips = searchText ? filteredTrips : trips;
