@@ -29,7 +29,7 @@ const TableRow = ({ lootItem, fetchLootItems }) => {
   };
 
   return (
-    <tr key={lootItem.lootItemID}>
+    <tr key={lootItem.lootItemID}> {/*Display values from lootItems object in state variable passed in from LootItems Table  */}
       <td>{lootItem.lootItemID}</td>
       <td>{lootItem.name}</td>
       <td>{lootItem.value}</td>

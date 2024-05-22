@@ -26,12 +26,12 @@ const MoonsTable = () => {
   return (
     <div>
       <h2>Moons Table</h2>
-      {moons.length === 0 ? (
+      {moons.length === 0 ? ( // if no moons found in database, display message stating data wasn't found
         <div>
           <RiCreativeCommonsZeroFill size={70} color="#ccc" />
           <p>No moon in Moons found.</p>
         </div>
-      ) : (
+      ) : ( // if at least one moon from database was found
         <table>
           <thead>
             {/*Create table headers for data to display on moons page */}

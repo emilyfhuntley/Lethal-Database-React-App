@@ -4,8 +4,10 @@ import TableRow from "./MonstersTableRow";
 import axios from "axios";
 
 const MonstersTable = () => {
+  // set state variable for monsters and its set function
   const [monsters, setMonsters] = useState([]);
 
+  // Retreive data from Monsters table
   const fetchMonsters = async () => {
     try {
       const URL = import.meta.env.VITE_API_URL + "monsters";
@@ -24,14 +26,15 @@ const MonstersTable = () => {
   return (
     <div>
       <h2>Monsters Table</h2>
-      {monsters.length === 0 ? (
+      {monsters.length === 0 ? ( // if no monsters found in database, display message stating data wasn't found
         <div>
           <RiCreativeCommonsZeroFill size={70} color="#ccc" />
           <p>No monsters in Monsters found.</p>
         </div>
-      ) : (
+      ) : ( // if at least one monster from database was found
         <table>
           <thead>
+            {/*Create table headers for data to display on monsters page */}
             <tr>
               <th>Monster ID</th>
               <th>Species</th>
@@ -43,6 +46,7 @@ const MonstersTable = () => {
             </tr>
           </thead>
           <tbody>
+            {/*Iterate though each monster in the monster state variable and pass current iteration of monster and fetchMonsters function*/}
             {monsters.map((monster) => (
               <TableRow key={monster.id} monster={monster} fetchMonsters={fetchMonsters} />
             ))}
