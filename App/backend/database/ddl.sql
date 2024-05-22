@@ -45,10 +45,10 @@ CREATE TABLE Trips (
     quotaMet TINYINT(1) NOT NULL,
     weather VARCHAR(50) NOT NULL,
     moonID INT,
-    employeeID INT,
+    employeeID INT NULL,
     PRIMARY KEY (tripID),
     FOREIGN KEY (moonID) REFERENCES Moons(moonID),
-    FOREIGN KEY (employeeID)  REFERENCES Employees(employeeID)
+    FOREIGN KEY (employeeID)  REFERENCES Employees(employeeID) ON DELETE SET NULL
 );
 
 -- Create LootItems table
