@@ -29,7 +29,7 @@ const LootItemsDropdown = ({ onSelect, defaultValue }) => {
         // handles the case of not having preselected loot items (creating a trip or updating a trip that had no loot items selected previously)
         else {
           // initialize the checked property as false and quantity as 0
-          const lootItemsWithChecked = response.data.map(item => ({ ...item, checked: false, quantity: 0 }));
+          const lootItemsWithChecked = response.data.map(item => ({ ...item, checked: false, quantity: 1 }));
           // Update state variable array 
           setLootItems(lootItemsWithChecked);
         }

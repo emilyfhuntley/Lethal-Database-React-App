@@ -85,7 +85,6 @@ function CreateTrip() {
     }));
   };
 
-
   // Handler for selecting loot items to add to a trip.  Adds loot item and quantity to be passed to backend.
   const handleLootItemsSelect = (selectedLootItem, isChecked, quantity) => {
     setFormData((prevData) => {

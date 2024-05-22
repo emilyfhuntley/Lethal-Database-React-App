@@ -53,15 +53,15 @@ const EmployeesDropdown = ({ onSelect, defaultValue }) => {
 
   return (
     <select onChange={handleChange} value={selectedEmployeeID}>
-      <option value={null}>Select an Employee</option>
-      <option value={null}></option>
+      <option value="">Select an Employee</option>
+      <option value={null}>N/A</option>
       {employees.map((employee) => (
         <option key={employee.employeeID} value={employee.employeeID}>
           {`${employee.firstName} ${employee.lastName}`}
         </option>
       ))}
+
     </select>
   );
 };
-
 export default EmployeesDropdown;
