@@ -13,11 +13,13 @@ const TableRow = ({ moon, fetchMoons }) => {
     navigate("/moons/edit/" + moon.moonID, { state: { moon } });
   };
 
+  // Function handles deletion of a moon row in the table by passing the moonID to the backend
   const deleteRow = async () => {
     try {
       const URL = import.meta.env.VITE_API_URL + "moons/" + moon.moonID;
       const response = await axios.delete(URL);
-      // Ensure that the person was deleted successfully
+      
+      // Ensure that the moon was deleted successfully
       if (response.status === 204) {
         alert("Moon deleted successfully");
       }

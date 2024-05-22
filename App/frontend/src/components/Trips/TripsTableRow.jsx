@@ -13,12 +13,13 @@ const TableRow = ({ trip, fetchTrips }) => {
     navigate("/trips/edit/" + trip.tripID, { state: { trip } });
   };
 
+  // Function handles deletion of a trip row in the table by passing the tripID to the backend
   const deleteRow = async () => {
     try {
       const URL = import.meta.env.VITE_API_URL + "trips/" + trip.tripID;
       const response = await axios.delete(URL);
 
-      // Ensure that the person was deleted successfully
+      // Ensure that the trip was deleted successfully
       if (response.status === 204) {
         alert("Trip deleted successfully");
       }
@@ -28,20 +29,15 @@ const TableRow = ({ trip, fetchTrips }) => {
     }
     fetchTrips();
   };
-
-  const tripsMapping = {
-    0: "No",
-    1: "Yes"
-  }
   
-  console.log('trip:',trip);
-  console.log('employeeeees:',trip.employee);
+  console.log('trip:',trip); // debugging statement, to be removed later
+  console.log('employeeeees:',trip.employee); // debugging statement, to be removed later
   return (
     <tr key={trip.tripID}>
       <td>{trip.tripID}</td>
-      <td>{trip.date.slice(0,10)}</td>
+      <td>{trip.date.slice(0,10)}</td> {/*Slice date to remove time from date to display*/}
       <td>{trip.quotaMet}</td>
-      <td>{trip.employee}</td>
+      <td>{trip.employee || "N/A"}</td>
       <td>{trip.moon_name}</td>
       <td>{trip.weather}</td>
       <td>{trip.loot_items}</td>

@@ -4,8 +4,10 @@ import TableRow from "./MoonsTableRow";
 import axios from "axios";
 
 const MoonsTable = () => {
+  // set state variable for moons and its set function
   const [moons, setMoons] = useState([]);
 
+  // Retreive data from Moons table
   const fetchMoons = async () => {
     try {
       const URL = import.meta.env.VITE_API_URL + "moons";
@@ -32,6 +34,7 @@ const MoonsTable = () => {
       ) : (
         <table>
           <thead>
+            {/*Create table headers for data to display on moons page */}
             <tr>
               <th>Moon ID</th>
               <th>Name</th>
@@ -42,6 +45,7 @@ const MoonsTable = () => {
             </tr>
           </thead>
           <tbody>
+            {/*Iterate though each moon in the moons state variable and pass current iteration of moon and fetchMoons function*/}
             {moons.map((moon) => (
               <TableRow key={moon.id} moon={moon} fetchMoons={fetchMoons} />
             ))}

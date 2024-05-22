@@ -28,6 +28,7 @@ function CreateEmployee() {
       const response = await axios.post(URL, newEmployee);
       if (response.status === 201) {
         navigate("/employees");
+        alert("Successfully created employee");
       } else {
         alert("Error creating employee");
       }

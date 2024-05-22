@@ -14,23 +14,26 @@ const UpdateTrip = () => {
   const location = useLocation();
   const prevTrip = location.state.trip;
 
+  // Special mapping needed since the user selects "No" or "Yes" on the form, and this needs to be mapped to TINYINT values used in backend
   const quotaMetMapping = {
     "No": 0,
     "Yes": 1
   };
 
-  // Split employee into firstName and lastName attributes
-  const [firstName, lastName] = prevTrip.employee.split(' ');
+  // Split employee into firstName and lastName attributes since it's passed in as 'firstName lastName'
+  console.log('prevTrip.employee:',prevTrip.employee); // debugging statement, delete later
+  // Need to check if prevTrip.employee is NULL when updating a trip that previously had employee as NULL. If not NULL, split employee into first and last name, otherwise set to empty string 
+  const [firstName, lastName] = prevTrip.employee ? prevTrip.employee.split(' ') : ['', ''];
 
   const [formData, setFormData] = useState({
-    date: prevTrip.date.slice(0, 10) || '',
-    quotaMet: quotaMetMapping[prevTrip.quotaMet] === 0 ? '0' : '1',
-    weather: prevTrip.weather || 'clear',
+    date: prevTrip.date.slice(0, 10) || '', // remove timestamp info from date 
+    quotaMet: quotaMetMapping[prevTrip.quotaMet] === 0 ? '0' : '1', // use quotaMet mapping to convert Yes/No from frotend into 1/0 for backend
+    weather: prevTrip.weather || 'clear', // defaults to clear if no value found from previous data to prevent no weather passing into backend 
     moon_name: prevTrip.moon_name || '',
-    employee_name: `${firstName} ${lastName}` || '',
-    employeeID: prevTrip.employeeID || '',
-    lootItems: [] || '',
-    monsters: [] || ''
+    employee_name: `${firstName} ${lastName}` || '', // stores employee firstName lastName combination as a template literal
+    employeeID: prevTrip.employeeID || '', // stores employee ID of selected employee 
+    lootItems: [] || '', // array to hold the selected loot items. Initialized as an empty array that will be updated in the effect hook
+    monsters: [] || '' // array to hold the selected monsters. Initialized as an empty array that will be updated in the effect hook
   });
   
   useEffect(() => {
@@ -62,7 +65,7 @@ const UpdateTrip = () => {
             };
         })
         console.log(combinedLootItems);
-        // Set the combined data to formData
+        // Update the form data state with latest lootItems array
         setFormData(prevFormData => ({
           ...prevFormData,
           lootItems: combinedLootItems,
@@ -109,17 +112,18 @@ const UpdateTrip = () => {
       }
     };
 
-
     fetchTripLootItems();
     fetchTripMonsters();
-  }, [id]);
+  }, [id]); //Effect hook rerenders when trip id is changed
 
+  // Effect hook that rerenders when formData state changes. Used for debugging purposes only
   useEffect(() => {
     console.log('prevTrip:', prevTrip);
     console.log('Initial formData:', formData);
   }, [formData]);
 
 
+  // Handler for when the input fields for date, quotaMet and weather is updated
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setFormData((prevFormData) => ({
@@ -128,27 +132,50 @@ const UpdateTrip = () => {
     }));
   };
 
+    // Checks if updated form data is same as previous form data and doesn't perform any updates if so
+    function isUpdate(){
+      // Check if formData is equal to prevMoon
+      if (JSON.stringify(formData) === JSON.stringify({
+        date: prevTrip.date.slice(0, 10) || '',
+        quotaMet: quotaMetMapping[prevTrip.quotaMet] === 0 ? '0' : '1',
+        weather: prevTrip.weather || 'clear',
+        moon_name: prevTrip.moon_name || '',
+        employee_name: `${firstName} ${lastName}` || '',
+        employeeID: prevTrip.employeeID || '',
+        lootItems: [] || '',
+        monsters: [] || ''
+      })) {
+        alert("No changes made.");
+        return false;
+      }
+      return true
+    }
+
+  // Handler for when the trips form is submitted
   const handleSubmit = async (event) => {
     event.preventDefault();
-    try {
-      const URL = import.meta.env.VITE_API_URL + "trips/" + id;
-      const response = await axios.put(URL, formData);
-      if (response.status === 200) {
-        alert(response.data.message);
-        navigate("/trips");
-      } else {
-        alert("Error updating trip");
-      }
-    } catch (err) {
-      console.log("Error updating trip:", err);
+    if (isUpdate()){
+      try {
+        const URL = import.meta.env.VITE_API_URL + "trips/" + id;
+        const response = await axios.put(URL, formData);
+        if (response.status !== 200) {
+          alert("Error updating trip");
+        } else {
+          alert(response.data.message);
+          // Redirect to trips page
+          navigate("/trips");
+        }
+      } catch (err) {
+        console.log("Error updating trip:", err);
     }
+  }
   };
 
   // Handler for selecting a moon from the dropdown list. Adds the selected moonID to the formData to be passed to backend.
   const handleMoonSelect = (selectedMoon) => {
     setFormData((prevData) => ({
       ...prevData,
-      moonID: selectedMoon ? selectedMoon.moonID : "" // if a moon has been selected, set moonID for FormData state
+      moonID: selectedMoon ? selectedMoon.moonID : "" // if a moon has been selected, set moonID for FormData state, otherwise set as empty string
     }));
   };
 

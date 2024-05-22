@@ -28,6 +28,7 @@ function CreateMonster() {
       const response = await axios.post(URL, newMonster);
       if (response.status === 201) {
         navigate("/monsters");
+        alert("Successfully created monster");
       } else {
         alert("Error creating monster");
       }

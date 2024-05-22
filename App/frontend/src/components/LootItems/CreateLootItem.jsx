@@ -28,6 +28,7 @@ function CreateLootItem() {
       const response = await axios.post(URL, newLootItem);
       if (response.status === 201) {
         navigate("/lootitems");
+        alert("Successfully created loot item");
       } else {
         alert("Error creating loot item");
       }

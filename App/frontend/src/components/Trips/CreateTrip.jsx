@@ -10,10 +10,11 @@ import MonstersDropdown from '../Dropdowns/monstersDropdown/';
 function CreateTrip() {
   const navigate = useNavigate();
 
+  // formData state variable that holds data to send to backend when form is submitted
   const [formData, setFormData] = useState({
     date: "",
     quotaMet: "",
-    weather: "clear",
+    weather: "clear", // default weather to clear to prevent submitting blank values
     moonID: "",
     employeeID: "",
     lootItems: [], // Array to hold selected loot items with quantities
@@ -21,7 +22,9 @@ function CreateTrip() {
   });
 
   const handleSubmit = async (e) => {
+    // Prevent page reload
     e.preventDefault();
+    // Create a new trip object from the formData
     const newTrip = {
       date: formData.date,
       quotaMet: formData.quotaMet,
@@ -32,13 +35,14 @@ function CreateTrip() {
       monsters: formData.monsters
     };
 
-    console.log("Submitting new trip:", newTrip);
+    console.log("Submitting new trip:", newTrip); // debugging statement, to be removed later
 
     try {
       const URL = import.meta.env.VITE_API_URL + "trips";
       const response = await axios.post(URL, newTrip);
       if (response.status === 201) {
         navigate("/trips");
+        alert("Successfully created trip");
       } else {
         alert("Error creating trip");
       }
@@ -46,9 +50,11 @@ function CreateTrip() {
       alert("Error creating trip");
       console.error("Error creating trip:", error);
     }
+    // Reset the form fields
     resetFormFields();
   };
 
+  // reset form state variable when form is reset
   const resetFormFields = () => {
     setFormData({
       date: "",
@@ -61,6 +67,7 @@ function CreateTrip() {
     });
   };
 
+  // Handler for when the input fields for data, quotaMet and weather is updated
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
@@ -182,16 +189,20 @@ function CreateTrip() {
         </select>
 
         <label htmlFor="moonID">Moon</label>
-        <MoonsDropdown onSelect={handleMoonSelect} />
+        <MoonsDropdown onSelect={handleMoonSelect} /> {/*Use MoonsDropdown component to display moons stored in Moons table in dropdown list */}
 
         <label htmlFor="employeeID">Employee</label>
-        <EmployeesDropdown onSelect={handleEmployeeSelect} />
+        <EmployeesDropdown onSelect={handleEmployeeSelect} /> {/*Use EmployeesDropdown component to display employees stored in Employees table in dropdown list */}
+
+        <break><p></p></break> {/*Temporary to add separate between labels on form */}
 
         <label htmlFor="lootItems">Loot Items</label>
-        <LootItemsDropdown onSelect={handleLootItemsSelect} />
+        <LootItemsDropdown onSelect={handleLootItemsSelect} /> {/*Use LootItemsDropdown component to display loot items as a list of selection options  */}
+
+        <break><p></p></break>{/*Temporary to add separate between labels on form */}
 
         <label htmlFor="monsters">Monsters</label>
-        <MonstersDropdown onSelect={handleMonstersSelect} />
+        <MonstersDropdown onSelect={handleMonstersSelect} /> {/*Use MonstersDropdown component to display monsters as a list of selection options  */}
         
         <button type="submit">Create Trip</button>
       </form>
