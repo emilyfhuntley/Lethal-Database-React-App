@@ -1,3 +1,8 @@
+//Citation for the following tripsController.js file:
+//Date: 05/12/2024
+//Based on and adapted from the OSU CS340 React Starter App code provided:
+//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
+
 // Iterating over list of javascript objects https://www.geeksforgeeks.org/how-to-iterate-over-a-javascript-object/
 // Load db config
 const db = require("../database/config");
@@ -163,24 +168,23 @@ const updateTrip = async (req, res) => {
       ];
 
      // Retrieve tripLootItemID for each loot item from the TripsHasLootItems table. This is needed since this ID is not passed into the backend from the user selecting loot items on the front end.
-     // Retreive all TripsHasLootItems entries for the tripID being updated and store into the list lootItemsData
-     const [lootItemsData] = await db.query("SELECT tripLootItemID, lootItemID, quantity FROM TripsHasLootItems WHERE tripID = ?", [tripID]);
-     // console.log('lootItemsData:', lootItemsData);
+     // Retreive all TripsHasLootItems entries for the tripID being updated and store into the list tripLootItemsData
+     const [tripLootItemsData] = await db.query("SELECT tripLootItemID, lootItemID, quantity FROM TripsHasLootItems WHERE tripID = ?", [tripID]);
+     // console.log('tripLootItemsData:', tripLootItemsData);
      
-      // Iterate through each item in newTrip.lootItems and create a new lootItems array. For each item, check if there is a matching entry in lootItemsData based on lootItemID.
-      // If a match is found, add the tripLootItemID from lootItemsData to the item. Otherwise, set tripLootItemID to null.
-      // A ternary operator is used to assign tripLootItemID if a corresponding entry exists in lootItemsData or to null otherwise if it doesn't exist.
+      // Iterate through each item in newTrip.lootItems and create a new lootItems array. For each item, check if there is a matching entry in tripLootItemsData based on lootItemID.
+      // If a match is found, add the tripLootItemID from tripLootItemsData to the item. Otherwise, set tripLootItemID to null.
+      // A ternary operator is used to assign tripLootItemID if a corresponding entry exists in tripLootItemsData or to null otherwise if it doesn't exist.
      const lootItems = newTrip.lootItems.map(item => {
-      // The find method here is used to search if there exists an object already with the same lootItemID in the lootItemsData array pulled from TripsHasLootItems compared to the trips array passed in from the user form. 
-      // dbItem is either the matching object in TripsHasLootItems or it is undefined.
-       const dbItem = lootItemsData.find(dbItem => dbItem.lootItemID === item.lootItemID);
-       console.log('dbItem:', dbItem);
+      // The find method here is used to search if there exists an object already with the same lootItemID in the tripLootItemsData array pulled from TripsHasLootItems compared to the trips array passed in from the user form. 
+      // findLootItem is either the matching object in TripsHasLootItems or it is undefined.
+       const findLootItem = tripLootItemsData.find(findLootItem => findLootItem.lootItemID === item.lootItemID);
+       console.log('findLootItem:', findLootItem);
        return {
          ...item, // copy of original item object
-         tripLootItemID: dbItem ? dbItem.tripLootItemID : null, // Assign tripLootItemID if found, otherwise set to null as additional attribute for item object
+         tripLootItemID: findLootItem ? findLootItem.tripLootItemID : null, // Assign tripLootItemID if found, otherwise set to null as additional attribute for item object
        };
      });
-
 
       console.log('lootItems:', lootItems);
       console.log('oldTrip:', oldTrip);
@@ -189,9 +193,9 @@ const updateTrip = async (req, res) => {
       // Identify loot items to delete
       // Store the lootItemIDs passed by the user when filling out the update form. If the user unchecked an item, that means it won't be included in this list.
       const newLootItemIDs = newTrip.lootItems.map(item => item.lootItemID);
-      // Creates a new array that looks through all the objects in lootItemsData array and then filters out objects that have matching lootItemID in the neweLootItemIDs array.
+      // Creates a new array that looks through all the objects in tripLootItemsData array and then filters out objects that have matching lootItemID in the neweLootItemIDs array.
       // IDs included in this array will be deleted from TripsHasLootItems if it's currently present for that trip. 
-      const lootItemsToDelete = lootItemsData.filter(dbItem => !newLootItemIDs.includes(dbItem.lootItemID));
+      const lootItemsToDelete = tripLootItemsData.filter(findLootItem => !newLootItemIDs.includes(findLootItem.lootItemID));
 
       // Delete unselected loot items by iterating through the array containing the lootItems objects and their IDs of lootItems to delete
       for (const item of lootItemsToDelete) {
@@ -223,6 +227,8 @@ const updateTrip = async (req, res) => {
           //await db.query(lootItemsQuery, lootItemsValues);
         //}
       //}
+
+      // If the loot item already exists in the intersection table TripsHasLootItems, run the update query. If it doesn't run the insert query. 
       const lootItemsQuery = lootItemsValues[3] ? "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?" : "INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity) VALUES (?, ?, ?)";
       await db.query(lootItemsQuery, lootItemsValues);
       }
@@ -230,29 +236,29 @@ const updateTrip = async (req, res) => {
 
 
      // Retrieve tripMonsterID for each monster from the TripsHasMonsters table. This is needed since this ID is not passed into the backend from the user selecting monsters on the front end.
-     // Retreive all TripsHasMonsters entries for the tripID being updated and store into the list monstersData
-     const [monstersData] = await db.query("SELECT tripMonsterID, monsterID, killed FROM TripsHasMonsters WHERE tripID = ?", [tripID]);
-     //console.log('monstersData:', monstersData);
+     // Retreive all TripsHasMonsters entries for the tripID being updated and store into the list tripMonstersData
+     const [tripMonstersData] = await db.query("SELECT tripMonsterID, monsterID, killed FROM TripsHasMonsters WHERE tripID = ?", [tripID]);
+     //console.log('tripMonstersData:', tripMonstersData);
      
-      // Iterate through each monster in newTrip.monsters and create a new monsters array. For each item, check if there is a matching entry in monstersData based on monsterID.
-      // If a match is found, add the tripMonsterID from monstersData to monster. Otherwise, set tripMonsterID to null.
-      // A ternary operator is used to assign tripMonsterID if a corresponding entry exists in monstersData or to null otherwise if it doesn't exist.
+      // Iterate through each monster in newTrip.monsters and create a new monsters array. For each item, check if there is a matching entry in tripMonstersData based on monsterID.
+      // If a match is found, add the tripMonsterID from tripMonstersData to monster. Otherwise, set tripMonsterID to null.
+      // A ternary operator is used to assign tripMonsterID if a corresponding entry exists in tripMonstersData or to null otherwise if it doesn't exist.
      const monsters = newTrip.monsters.map(monster => {
-      // The find method here is used to search if there exists an object already with the same monsterID in the monstersData array pulled from TripsHasMonsters compared to the trips array passed in from the user form. 
-      // dbMonster is either the matching object in TripsHasMonsters or it is undefined.
-       const dbMonster = monstersData.find(dbMonster => dbMonster.monsterID === monster.monsterID);
+      // The find method here is used to search if there exists an object already with the same monsterID in the tripMonstersData array pulled from TripsHasMonsters compared to the trips array passed in from the user form. 
+      // findMonster is either the matching object in TripsHasMonsters or it is undefined.
+       const findMonster = tripMonstersData.find(findMonster => findMonster.monsterID === monster.monsterID);
        return {
          ...monster,
-         tripMonsterID: dbMonster ? dbMonster.tripMonsterID : null // Assign tripMonsterID if found, otherwise set to null as additional attribute for monster object
+         tripMonsterID: findMonster ? findMonster.tripMonsterID : null // Assign tripMonsterID if found, otherwise set to null as additional attribute for monster object
        };
      });
       
       // Identify monsters to delete
       // Store the monsterIDs passed by the user when filling out the update form. If the user unchecked a monster, that means it won't be included in this list.
       const newMonsterIDs = newTrip.monsters.map(item => item.monsterID);
-      // Creates a new array that looks through all the objects in monstersData array and then filters out objects that have matching monsterID in the newMonsterIDs array.
+      // Creates a new array that looks through all the objects in tripMonstersData array and then filters out objects that have matching monsterID in the newMonsterIDs array.
       // IDs included in this array will be deleted from TripsHasMonsters if it's currently present for that trip. 
-      const monstersToDelete = monstersData.filter(dbMonster => !newMonsterIDs.includes(dbMonster.monsterID));
+      const monstersToDelete = tripMonstersData.filter(findMonster => !newMonsterIDs.includes(findMonster.monsterID));
 
       // Delete unselected monsters by iterating through the array containing the monsters objects and their IDs of monsters to delete
       for (const monster of monstersToDelete) {
@@ -277,19 +283,22 @@ const updateTrip = async (req, res) => {
         //console.log('tripMonsterID:', monstersValues[3]);
         // Perform the update for each monster
         // Handles the case of updating an existing entry in TripsHasMonsters - tripMonserID is not null as set in monsters previously
-        if (monstersValues[3] != null) {
-         const monstersQuery = "UPDATE TripsHasMonsters SET tripID=?, monsterID=?, killed=? WHERE tripMonsterID = ?";
-          await db.query(monstersQuery, monstersValues);
-        } 
+        //if (monstersValues[3] != null) {
+         //const monstersQuery = "UPDATE TripsHasMonsters SET tripID=?, monsterID=?, killed=? WHERE tripMonsterID = ?";
+          //await db.query(monstersQuery, monstersValues);
+        //} 
         // If the tripID and monsterID combination was not previously added to TripsHasMonsters, create this entry in this table 
-        else {
-          const monstersQuery = "INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (?, ?, ?)";
-          await db.query(monstersQuery, monstersValues);
-        }
-      }
-        //const monstersQuery = monstersValues[3] ? "UPDATE TripsHasMonsters SET tripID=?, monsterID=?, killed=? WHERE tripMonsterID = ?" : "INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (?, ?, ?)";
-        //await db.query(monstersQuery, monstersValues);
+        //else {
+          //const monstersQuery = "INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (?, ?, ?)";
+          //await db.query(monstersQuery, monstersValues);
+        //}
       //}
+
+      
+      // If the loot item already exists in the intersection table TripsHasLootItems, run the update query. If it doesn't run the insert query. 
+        const monstersQuery = monstersValues[3] ? "UPDATE TripsHasMonsters SET tripID=?, monsterID=?, killed=? WHERE tripMonsterID = ?" : "INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (?, ?, ?)";
+        await db.query(monstersQuery, monstersValues);
+      }
 
       console.log('LootItemsValues:', lootItems)
       // Perform the update

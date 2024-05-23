@@ -1,9 +1,11 @@
+
+
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-// defaultValue is the employee used by default when updating a trip
-const EmployeesDropdown = ({ onSelect, defaultValue }) => {
-  // declare state variable for employees and setEmployees to update state variable. Initialize as an empty array. Holds the list of employees fetched from the backend.
+// defaultValue is the employee used by default when updating a trip if previously selected
+const EmployeesDropdown = ({ onChange, defaultValue }) => {
+  // declare state variable for employees and setEmployees to update state variable. Holds the list of employees fetched from the backend.
   const [employees, setEmployees] = useState([]);
 
   // declare state variable for employeeID and setSelectedEmployeeID to update state variable. Holds the ID of the selected employee.
@@ -33,7 +35,7 @@ const EmployeesDropdown = ({ onSelect, defaultValue }) => {
           // Update employeeID state variable to employeeID found from defaultEmployee
           setSelectedEmployeeID(defaultEmployee.employeeID);
           // handler for selecting an employee
-          onSelect(defaultEmployee);
+          onChange(defaultEmployee);
         } 
       } 
     } catch (error) {
@@ -45,10 +47,10 @@ const EmployeesDropdown = ({ onSelect, defaultValue }) => {
   // Handler for when the employee dropdown value changes
   const handleChange = (event) => {
     const employeeID = event.target.value;
-    console.log('event.target.value:',event.target.value );
+    console.log('event.target.value:',event.target.value ); // debugging statement, to be deleted later
     setSelectedEmployeeID(employeeID);
     const selectedEmployee = employees.find(employee => employee.employeeID === parseInt(employeeID));
-    onSelect(selectedEmployee);
+    onChange(selectedEmployee);
   };
 
   return (

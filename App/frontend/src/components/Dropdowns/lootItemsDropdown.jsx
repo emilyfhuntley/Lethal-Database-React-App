@@ -1,7 +1,17 @@
+//Citation for the following LootItemsDropdown file and function:
+//Date: 05/17/2024
+// Using .map() and an arrow function to return a modified lootItem object from the lootItems array with an additional attribute/property for being checked in 'lootItemsWithChecked' was inspired by: 
+//Source URL: https://stackoverflow.com/a/71558196
+
+//Date: 05/17/2024
+// Implementation and handling of checkboxes was partially inspired by:  
+//Source URL: https://dev.to/collegewap/how-to-work-with-checkboxes-in-react-44bc
+//Source URL: https://www.freecodecamp.org/news/how-to-work-with-multiple-checkboxes-in-react/
+
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const LootItemsDropdown = ({ onSelect, defaultValue }) => {
+const LootItemsDropdown = ({ onChange, defaultValue }) => {
   // declare state variable for lootItems and setLootItems to update state variable. Initialize as an empty array.
   const [lootItems, setLootItems] = useState([]);
 
@@ -16,11 +26,11 @@ const LootItemsDropdown = ({ onSelect, defaultValue }) => {
         if (defaultValue) {
           // iterate through array of previous items and update previously selected loot items objects and add checked properties (checkbox selected) and quantity from defaultItem 
           const lootItemsWithChecked = response.data.map(item => {
-            const defaultItem = defaultValue.find(lootItem => lootItem.name === item.name);
+            const defaultItem = defaultValue.find(lootItem => lootItem.lootItemID === item.lootItemID);
             return { 
               ...item, 
-              checked: !!defaultItem,
-              quantity: defaultItem ? defaultItem.quantity : 0,
+              checked: defaultItem ? true : false, // if defaultItem is true, set checked property to true. Set false otherwise
+              quantity: defaultItem ? defaultItem.quantity : 0, // if defaultItem is true, set quantity property to current quantity value. Set to 0 otherwise
             };
           });
           // Update state variable array 
@@ -28,7 +38,7 @@ const LootItemsDropdown = ({ onSelect, defaultValue }) => {
         } 
         // handles the case of not having preselected loot items (creating a trip or updating a trip that had no loot items selected previously)
         else {
-          // initialize the checked property as false and quantity as 0
+          // initialize the checked property as false and quantity as 1
           const lootItemsWithChecked = response.data.map(item => ({ ...item, checked: false, quantity: 1 }));
           // Update state variable array 
           setLootItems(lootItemsWithChecked);
@@ -58,8 +68,8 @@ const LootItemsDropdown = ({ onSelect, defaultValue }) => {
     // Ternary operator used to set the initial value of quantity. If the lootItem is checked, default quantity to 1. If not checked, it will default to 0.
     const quantity = isChecked ? 1 : 0;
 
-    // call the onSelect callback with the lootItem, isChecked state, and current quantity
-    onSelect(lootItem, isChecked, quantity);
+    // call the onChange callback with the lootItem, isChecked state, and current quantity
+    onChange(lootItem, isChecked, quantity);
   };
 
   // event handler for entering the quantity value after a lootItem is selected
@@ -77,11 +87,11 @@ const LootItemsDropdown = ({ onSelect, defaultValue }) => {
     // update lootItem state to include quantity of lootItem that was entered by the user
     setLootItems(updatedLootItems);
 
-    // passes status of lootItem checkbox to checked to onSelect callback function below
+    // passes status of lootItem checkbox to checked to onChange callback function below
     const isChecked = lootItem.checked;
 
-    // call the onSelect callback with the lootItem, isChecked state, and new quantity value
-    onSelect(lootItem, isChecked, quantity);
+    // call the onChange callback with the lootItem, isChecked state, and new quantity value
+    onChange(lootItem, isChecked, quantity);
   };
 
   return (

@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const MoonsDropdown = ({ onSelect, defaultValue }) => {
+// defaultValue is the moon used by default when updating a trip if previously selected
+const MoonsDropdown = ({ onChange, defaultValue }) => {
+
+  // declare state variable for moons and setMoons to update state variable. Holds the list of moons fetched from the backend.
   const [moons, setMoons] = useState([]);
+
+  // declare state variable for moonID and setSelectedMoonID to update state variable. Holds the ID of the selected moon.
   const [selectedMoonID, setSelectedMoonID] = useState("");
 
   const fetchMoons = async () => {
@@ -16,7 +21,7 @@ const MoonsDropdown = ({ onSelect, defaultValue }) => {
       const defaultMoon = response.data.find(moon => moon.name === defaultValue);
       if (defaultMoon) {
         setSelectedMoonID(defaultMoon.moonID);
-        onSelect(defaultMoon);
+        onChange(defaultMoon);
       }
     } catch (error) {
       console.error('Error fetching moons:', error);
@@ -24,16 +29,17 @@ const MoonsDropdown = ({ onSelect, defaultValue }) => {
     }
   };
 
+  // effect hook to fetch moons
   useEffect(() => {
     fetchMoons();
   }, []);
 
   const handleChange = (event) => {
-    const moonID = event.target.value;
-    console.log('Moon selected:', moonID);
+    const moonID = event.target.value; // set moonID to selected value from dropdown event value
+    console.log('Moon selected:', moonID); // debugging statement, to be removed later
     setSelectedMoonID(moonID);
     const selectedMoon = moons.find(moon => moon.moonID === parseInt(moonID));
-    onSelect(selectedMoon);
+    onChange(selectedMoon);
   };
 
   return (

@@ -1,3 +1,8 @@
+//Citation for the following server.js file:
+//Date: 05/12/2024
+//Based on and adapted from the OSU CS340 React Starter App code provided:
+//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
+
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
@@ -15,8 +20,6 @@ app.use(cors({ credentials: true, origin: "*" }));
 app.use(express.json());
 
 // API Routes for backend CRUD:
-app.use("/api/people", require("./routes/peopleRoutes"));
-app.use("/api/planets", require("./routes/planetRoutes"));
 app.use("/api/employees", require("./routes/employeesRoutes"));
 app.use("/api/monsters", require("./routes/monstersRoutes"));
 app.use("/api/lootitems", require("./routes/lootItemsRoutes"));

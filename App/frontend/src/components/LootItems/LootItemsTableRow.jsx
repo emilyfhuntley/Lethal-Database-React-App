@@ -1,3 +1,8 @@
+//Citation for the following LootItemsTableRow file and TableRow function:
+//Date: 05/12/2024
+//Based on and adapted from the OSU CS340 React Starter App code provided:
+//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
+
 import axios from "axios";
 import { BsTrash } from "react-icons/bs";
 import { BiEditAlt } from "react-icons/bi";
@@ -17,7 +22,7 @@ const TableRow = ({ lootItem, fetchLootItems }) => {
     try {
       const URL = import.meta.env.VITE_API_URL + "lootitems/" + lootItem.lootItemID;
       const response = await axios.delete(URL);
-      // Ensure that the person was deleted successfully
+      // Ensure that the loot item was deleted successfully
       if (response.status === 204) {
         alert("Loot Item deleted successfully");
       }
@@ -29,7 +34,7 @@ const TableRow = ({ lootItem, fetchLootItems }) => {
   };
 
   return (
-    <tr key={lootItem.lootItemID}>
+    <tr key={lootItem.lootItemID}> {/*Display values from lootItems object in state variable passed in from LootItemsTable  */}
       <td>{lootItem.lootItemID}</td>
       <td>{lootItem.name}</td>
       <td>{lootItem.value}</td>

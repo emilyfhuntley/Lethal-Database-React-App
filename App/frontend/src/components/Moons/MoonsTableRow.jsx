@@ -1,3 +1,8 @@
+//Citation for the following MoonsTableRow file and TableRow function:
+//Date: 05/12/2024
+//Based on and adapted from the OSU CS340 React Starter App code provided:
+//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
+
 import axios from "axios";
 import { BsTrash } from "react-icons/bs";
 import { BiEditAlt } from "react-icons/bi";
@@ -13,11 +18,13 @@ const TableRow = ({ moon, fetchMoons }) => {
     navigate("/moons/edit/" + moon.moonID, { state: { moon } });
   };
 
+  // Function handles deletion of a moon row in the table by passing the moonID to the backend
   const deleteRow = async () => {
     try {
       const URL = import.meta.env.VITE_API_URL + "moons/" + moon.moonID;
       const response = await axios.delete(URL);
-      // Ensure that the person was deleted successfully
+      
+      // Ensure that the moon was deleted successfully
       if (response.status === 204) {
         alert("Moon deleted successfully");
       }
@@ -29,7 +36,7 @@ const TableRow = ({ moon, fetchMoons }) => {
   };
 
   return (
-    <tr key={moon.moonID}>
+    <tr key={moon.moonID}> {/*Display values from moon object in state variable passed in from MoonsTable  */}
       <td>{moon.moonID}</td>
       <td>{moon.name}</td>
       <td>{moon.visitCost}</td>

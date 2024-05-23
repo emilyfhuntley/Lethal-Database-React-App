@@ -1,11 +1,19 @@
+//Citation for the following TripsTable file and function:
+//Date: 05/12/2024
+//Based on and adapted from the OSU CS340 React Starter App code provided:
+//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
+
 import { useState, useEffect } from "react";
 import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./TripsTableRow";
 import axios from "axios";
 
+// import searchText as a prop for search bar
 const TripsTable = ({ searchText }) => {
-  const [trips, setTrips] = useState([]);
 
+  const [trips, setTrips] = useState([]); // set state variable for trips and its set function
+
+  // Retreive data from Trips table
   const fetchTrips = async () => {
     try {
       const URL = import.meta.env.VITE_API_URL + "trips";
@@ -17,14 +25,17 @@ const TripsTable = ({ searchText }) => {
     }
   };
 
+
   useEffect(() => {
     fetchTrips();
   }, []);
 
+  // search the trips table, employee column for text that matches the employee name. Converts employee name and search text to lower case to avoid capitalization errors. 
   const filteredTrips = trips.filter((trip) =>
     trip.employee ? trip.employee.toLowerCase().includes(searchText.toLowerCase()) : false
   );
   
+  // If the user entered any search text into the search bar, this will be set to only show filtered trips. Otherwise, display trips normally if no text entered in search bar.
   const displayTrips = searchText ? filteredTrips : trips;
 
   return (
@@ -38,6 +49,7 @@ const TripsTable = ({ searchText }) => {
       ) : (
         <table>
           <thead>
+            {/*Create table headers for data to display on trips page */}
             <tr>
               <th>Trip ID</th>
               <th>Date</th>
@@ -52,9 +64,10 @@ const TripsTable = ({ searchText }) => {
             </tr>
           </thead>
           <tbody>
+            {/*Search bar handling.  */}
             {displayTrips.length === 0 ? (
               <tr>
-                <td colSpan="10">No trips match the search criteria.</td>
+                <td colSpan="10">The employee searched for was not found in the Trips table.</td>
               </tr>
             ) : (
               displayTrips.map((trip) => (

@@ -1,3 +1,8 @@
+//Citation for the following MonstersTableRow file and TableRow function:
+//Date: 05/12/2024
+//Based on and adapted from the OSU CS340 React Starter App code provided:
+//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
+
 import axios from "axios";
 import { BsTrash } from "react-icons/bs";
 import { BiEditAlt } from "react-icons/bi";
@@ -28,18 +33,19 @@ const TableRow = ({ monster, fetchMonsters}) => {
     fetchMonsters();
   };
 
+  // Since user enters in "yes" and "no" values from dropdown on user form, and killable and hostile fields are TINYINT in backend database, map "yes" and "no" to 1 and 0
   const monstersMapping = {
     0: "No",
     1: "Yes"
   }
 
   return (
-    <tr key={monster.monsterID}>
+    <tr key={monster.monsterID}> {/*Display values from monster object in state variable passed in from Monsters Table  */}
       <td>{monster.monsterID}</td>
       <td>{monster.species}</td>
-      <td>{monstersMapping[monster.killable]}</td>
+      <td>{monstersMapping[monster.killable]}</td> {/*Map "yes" or "no" value to 1 or 0 per mapping defined */}
       <td>{monster.location}</td>
-      <td>{monstersMapping[monster.hostile]}</td>
+      <td>{monstersMapping[monster.hostile]}</td> {/*Map "yes" or "no" value to 1 or 0 per mapping defined */}
       <td>
         <BiEditAlt onClick={handleEdit} size={25} style={{ cursor: "pointer" }} />
       </td>

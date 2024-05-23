@@ -1,3 +1,8 @@
+//Citation for the following CreateMoon file and function:
+//Date: 05/12/2024
+//Based on and adapted from the OSU CS340 React Starter App code provided:
+//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -5,6 +10,7 @@ import axios from "axios";
 function CreateMoon() {
   const navigate = useNavigate();
 
+  // formData state variable that holds data to send to backend when form is submitted
   const [formData, setFormData] = useState({
     name: "",
     visitCost: "",
@@ -26,6 +32,7 @@ function CreateMoon() {
       const response = await axios.post(URL, newMoon);
       if (response.status === 201) {
         navigate("/moons");
+        alert("Successfully created moon");
       } else {
         alert("Error creating moon");
       }
@@ -37,6 +44,7 @@ function CreateMoon() {
     resetFormFields();
   };
 
+  // reset form state variable when form is reset
   const resetFormFields = () => {
     setFormData({
       name: "",
@@ -45,6 +53,7 @@ function CreateMoon() {
     });
   };
 
+  // Handler for when the input fields for name, visit cost and risk level are updated
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
@@ -55,8 +64,9 @@ function CreateMoon() {
 
   return (
     <>
-      <h2>Create Moon</h2>
+      <h2>Create Moon</h2> 
       <form onSubmit={handleSubmit}>
+        {/*Moon Name Input field on form */}
         <label htmlFor="name">Name</label>
         <input
           type="text"
@@ -65,6 +75,7 @@ function CreateMoon() {
           onChange={handleInputChange}
           required
         />
+        {/*Visit Cost Input field on form */}
         <label htmlFor="visitCost">Visit Cost</label>
         <input
           type="number"
@@ -74,6 +85,7 @@ function CreateMoon() {
           onChange={handleInputChange}
           required
         />
+        {/*Risk Level dropdown field on form */}
         <label htmlFor="riskLevel">Risk Level</label>
         <select
           name="riskLevel"

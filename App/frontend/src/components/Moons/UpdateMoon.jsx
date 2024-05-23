@@ -1,3 +1,8 @@
+//Citation for the following UpdateMoon file and function:
+//Date: 05/12/2024
+//Based on and adapted from the OSU CS340 React Starter App code provided:
+//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
+
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -9,12 +14,14 @@ const UpdateMoon = () => {
   const location = useLocation();
   const prevMoon = location.state.moon;
 
+  // holds state variable for form data and its set function. Data in this state variable is sent to the backend when form is submitted
   const [formData, setFormData] = useState({
     name: prevMoon.name || '',
     visitCost: prevMoon.visitCost || '',
     riskLevel: prevMoon.riskLevel || ''
   });
 
+  // Handler for when the input fields for name, visit cost and risk level are updated
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setFormData((prevFormData) => ({
@@ -23,6 +30,7 @@ const UpdateMoon = () => {
     }));
   };
 
+  // Checks if updated form data is same as previous form data and doesn't perform any updates if so
   function isUpdate(){
     // Check if formData is equal to prevMoon
     if (JSON.stringify(formData) === JSON.stringify({
@@ -36,6 +44,7 @@ const UpdateMoon = () => {
     return true
   }
 
+  // Handler for when the moons form is submitted
   const handleSubmit = async (event) => {
     // Stop default form behavior which is to reload the page
     event.preventDefault();
