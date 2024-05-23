@@ -19,7 +19,7 @@ function CreateTrip() {
   const [formData, setFormData] = useState({
     date: "",
     quotaMet: "",
-    weather: "clear", // default weather to clear to prevent submitting blank values
+    weather: "clear", // default weather to clear to prevent submitting null values
     moonID: "",
     employeeID: "",
     lootItems: [], // Array to hold selected loot items with quantities
@@ -166,6 +166,8 @@ function CreateTrip() {
     <>
       <h2>Create Trip</h2>
       <form onSubmit={handleSubmit}>
+
+        {/*Trip date Input field on form */}
         <label htmlFor="name">Date</label>
         <input
           type="date"
@@ -174,6 +176,8 @@ function CreateTrip() {
           onChange={handleInputChange}
           required
         />
+
+        {/*Quota Met dropdown field on form */}
         <label htmlFor="quotaMet">Quota Met</label>
         <select name="quotaMet" value={formData.quotaMet} onChange={handleInputChange}>
           <option value="">&nbsp;</option>
@@ -181,6 +185,7 @@ function CreateTrip() {
           <option value="1">Yes</option>
         </select>
 
+        {/*Weather dropdown field on form */}
         <label htmlFor="weather">Weather</label>
         <select name="weather" 
           value={formData.weather} 
@@ -194,20 +199,20 @@ function CreateTrip() {
         </select>
 
         <label htmlFor="moonID">Moon</label>
-        <MoonsDropdown onSelect={handleMoonSelect} /> {/*Use MoonsDropdown component to display moons stored in Moons table in dropdown list */}
+        <MoonsDropdown onChange={handleMoonSelect} /> {/*Use MoonsDropdown component to display moons stored in Moons table in dropdown list */}
 
         <label htmlFor="employeeID">Employee</label>
-        <EmployeesDropdown onSelect={handleEmployeeSelect} /> {/*Use EmployeesDropdown component to display employees stored in Employees table in dropdown list */}
+        <EmployeesDropdown onChange={handleEmployeeSelect} /> {/*Use EmployeesDropdown component to display employees stored in Employees table in dropdown list */}
 
         <break><p></p></break> {/*Temporary to add separate between labels on form */}
 
         <label htmlFor="lootItems">Loot Items</label>
-        <LootItemsDropdown onSelect={handleLootItemsSelect} /> {/*Use LootItemsDropdown component to display loot items as a list of selection options  */}
+        <LootItemsDropdown onChange={handleLootItemsSelect} /> {/*Use LootItemsDropdown component to display loot items as a list of selection options  */}
 
         <break><p></p></break>{/*Temporary to add separate between labels on form */}
 
         <label htmlFor="monsters">Monsters</label>
-        <MonstersDropdown onSelect={handleMonstersSelect} /> {/*Use MonstersDropdown component to display monsters as a list of selection options  */}
+        <MonstersDropdown onChange={handleMonstersSelect} /> {/*Use MonstersDropdown component to display monsters as a list of selection options  */}
         
         <button type="submit">Create Trip</button>
       </form>

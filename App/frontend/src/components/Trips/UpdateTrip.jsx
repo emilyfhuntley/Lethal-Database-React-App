@@ -3,6 +3,12 @@
 //Based on and adapted from the OSU CS340 React Starter App code provided:
 //Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
 
+// Date: 05/18/2024
+// Use of .map() and .filter() functions in this file were inspired and adapted from:
+// Source URL: https://medium.com/poka-techblog/simplify-your-javascript-use-map-reduce-and-filter-bd02c593cc2d 
+
+
+
 // Converting array to object https://dev.to/afewminutesofcode/how-to-convert-an-array-into-an-object-in-javascript-25a4
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
@@ -61,9 +67,9 @@ const UpdateTrip = () => {
         console.log(filteredTripLootItems);
         // Data from the filtered TripsHasLootItems table and LootItems table needs to be merged so that quantity from TripsHasLootItems table can be added into the respective lootItems objects
         const combinedLootItems = filteredTripLootItems.map(tripLootItem => {
-          console.log('tripLootItem:', tripLootItem);
+          console.log('tripLootItem:', tripLootItem); // debugging statement, to be deleted later
           const lootItem = lootItems.find(item => item.lootItemID === tripLootItem.lootItemID);
-          console.log('lootItem:',lootItem);
+          console.log('lootItem:',lootItem); // debugging statement, to be deleted later
             return {
               ...lootItem,
               quantity: tripLootItem.quantity
@@ -221,7 +227,7 @@ const UpdateTrip = () => {
         lootItems = prevData.lootItems.filter(item => item.lootItemID !== selectedLootItem.lootItemID);
       }
 
-      console.log('Finalized lootItems:', lootItems);
+      console.log('Finalized lootItems:', lootItems); // debugging log, to be deleted later
 
       // Return updated state
       return { ...prevData, lootItems };
@@ -263,6 +269,8 @@ const UpdateTrip = () => {
     <div>
       <h2>Update Trip</h2>
       <form onSubmit={handleSubmit}>
+
+        {/*Trip date Input field on form */}
         <div>
           <label>Date</label>
           <input
@@ -273,6 +281,7 @@ const UpdateTrip = () => {
           />
         </div>
 
+        {/*Quota Met dropdown field on form */}
         <div>
           <label htmlFor="quotaMet">Quota Met</label>
           <select name="quotaMet" value={formData.quotaMet} onChange={handleInputChange}>
@@ -281,34 +290,39 @@ const UpdateTrip = () => {
           </select>
         </div>
 
+        {/*Weather dropdown field on form */}
         <div>
-          <label>Weather</label>
-          <input
-            type="text"
-            name="weather"
-            onChange={handleInputChange}
-            value={formData.weather}
-          />
+        <label htmlFor="weather">Weather</label>
+        <select name="weather" 
+          value={formData.weather} 
+          onChange={handleInputChange}>
+          <option selected value="clear">clear</option>
+          <option value="rainy">rainy</option>
+          <option value="stormy">stormy</option>
+          <option value="foggy">foggy</option>
+          <option value="flooded">flooded</option>
+          <option value="eclipsed">eclipsed</option>
+        </select>
         </div>
 
         <div>
           <label htmlFor="moonID">Moon</label>
-          <MoonsDropdown onSelect={handleMoonSelect} defaultValue={formData.moon_name} />
+          <MoonsDropdown onChange={handleMoonSelect} defaultValue={formData.moon_name} /> {/*Use MoonsDropdown component to display moons stored in Moons table in dropdown list */}
         </div>
 
         <div>
           <label htmlFor="employeeID">Employee</label>
-          <EmployeesDropdown onSelect={handleEmployeeSelect} defaultValue={formData.employee_name} />
+          <EmployeesDropdown onChange={handleEmployeeSelect} defaultValue={formData.employee_name} /> {/*Use EmployeesDropdown component to display employees stored in Employees table in dropdown list */}
         </div>
 
         <div>
           <label htmlFor="lootItems">Loot Items</label>
-          <LootItemsDropdown onSelect={handleLootItemsSelect} defaultValue={formData.lootItems}/>
+          <LootItemsDropdown onChange={handleLootItemsSelect} defaultValue={formData.lootItems}/> {/*Use LootItemsDropdown component to display loot items as a list of selection options  */}
         </div>
 
         <div>
           <label htmlFor="monsters">Monsters</label>
-          <MonstersDropdown onSelect={handleMonstersSelect} defaultValue={formData.monsters}/>
+          <MonstersDropdown onChange={handleMonstersSelect} defaultValue={formData.monsters}/> {/*Use MonstersDropdown component to display monsters as a list of selection options  */}
         </div>
 
         <button type="button" onClick={() => navigate("/trips")}>

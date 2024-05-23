@@ -1,7 +1,12 @@
+//Citation for the following MonstersDropdown file and function:
+//Date: 05/12/2024
+// Using .map() and an arrow function to return a modified lootItem object from the monsters array with an additional attribute/property for being checked in 'monstersWithChecked' was inspired by: 
+//Source URL: https://stackoverflow.com/a/71558196
+
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const MonstersDropdown = ({ onSelect, defaultValue }) => {
+const MonstersDropdown = ({ onChange, defaultValue }) => {
   // declare state variable for monsters and setMonsters to update state variable. Initialize as an empty array.
   const [monsters, setMonsters] = useState([]);
 
@@ -56,8 +61,8 @@ const MonstersDropdown = ({ onSelect, defaultValue }) => {
     // update monster state to include monsters that were checked by the user
     setMonsters(updatedMonsters);
 
-    // call the onSelect callback with the monster, isChecked state, and current killed status (which is initially false/unchecked in this handler)
-    onSelect(monster, isChecked, monster.killed);
+    // call the onChange callback with the monster, isChecked state, and current killed status (which is initially false/unchecked in this handler)
+    onChange(monster, isChecked, monster.killed);
   };
 
   // event handler for selecting the killed checkbox after a monster is selected
@@ -73,11 +78,11 @@ const MonstersDropdown = ({ onSelect, defaultValue }) => {
     // update monster state to include killed status of monster that was checked by the user
     setMonsters(updatedMonsters);
     
-    // passes status of monster checkbox to checked to onSelect callback function below
+    // passes status of monster checkbox to checked to onChange callback function below
     const isChecked = monster.checked;
 
-    // call the onSelect callback with the monster, isChecked state, and new killed status
-    onSelect(monster, isChecked, killed);
+    // call the onChange callback with the monster, isChecked state, and new killed status
+    onChange(monster, isChecked, killed);
   };
 
   return (
