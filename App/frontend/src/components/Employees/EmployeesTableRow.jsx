@@ -18,7 +18,7 @@ const TableRow = ({ employee, fetchEmployees }) => {
     try {
       const URL = import.meta.env.VITE_API_URL + "employees/" + employee.employeeID;
       const response = await axios.delete(URL);
-      // Ensure that the person was deleted successfully
+      // Ensure that the employee was deleted successfully
       if (response.status === 204) {
         alert("Employee deleted successfully");
       }
@@ -29,13 +29,14 @@ const TableRow = ({ employee, fetchEmployees }) => {
     fetchEmployees();
   };
 
+  // Since user enters in "dead" and "alive" values from dropdown on user form, and status field is TINYINT in backend database, map "alive" and "dead" to 1 and 0
   const statusMapping = {
     0: "Dead",
     1: "Alive"
   };
   
   return (
-    <tr key={employee.employeeID}>
+    <tr key={employee.employeeID}> {/*Display values from employee object in state variable passed in from EmployeesTable  */}
       <td>{employee.employeeID}</td>
       <td>{employee.firstName}</td>
       <td>{employee.lastName}</td>

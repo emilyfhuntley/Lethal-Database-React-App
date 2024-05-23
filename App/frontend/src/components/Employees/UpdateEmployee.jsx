@@ -9,6 +9,7 @@ const UpdateEmployee = () => {
   const location = useLocation();
   const prevEmployee = location.state.employee;
 
+  // holds state variable for form data and its set function. Data in this state variable is sent to the backend when form is submitted
   const [formData, setFormData] = useState({
     firstName: prevEmployee.firstName || '',
     lastName: prevEmployee.lastName || '',
@@ -16,6 +17,7 @@ const UpdateEmployee = () => {
     status: prevEmployee.status === 0 ? '0' : '1',
   });
 
+  // Handler for when the input fields for firstName, lastName, rank and status are updated
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setFormData((prevFormData) => ({
@@ -24,6 +26,7 @@ const UpdateEmployee = () => {
     }));
   };
 
+  // Checks if updated form data is same as previous form data and doesn't perform any updates if so
   function isUpdate(){
     // Check if formData is equal to prevEmployee
     if (JSON.stringify(formData) === JSON.stringify({
@@ -38,6 +41,7 @@ const UpdateEmployee = () => {
     return true
   }
 
+  // Handler for when the Employees form is submitted
   const handleSubmit = async (event) => {
     // Stop default form behavior which is to reload the page
     event.preventDefault();
@@ -63,29 +67,38 @@ const UpdateEmployee = () => {
     <div>
       <h2>Update Employee</h2>
       <form onSubmit={handleSubmit}>
+
+        {/*Employee firstName Input field on form */}
         <div>
           <label>First Name:</label>
           <input
             type="text"
             name="firstName"
-            onChange={handleInputChange}
+            onChange={handleInputChange} // Handler for when input field value changes
             required
-            defaultValue={prevEmployee.firstName}
+            defaultValue={prevEmployee.firstName} // set value to firstName stored in formData state variable
           />
         </div>
+
+        {/*Employee lastName Input field on form */}
         <div>
           <label>Last Name:</label>
           <input
             type="text"
             name="lastName"
-            onChange={handleInputChange}
+            onChange={handleInputChange} // Handler for when input field value changes
             required
-            defaultValue={prevEmployee.lastName}
+            defaultValue={prevEmployee.lastName}  // set value to lastName stored in formData state variable
           />
         </div>
+
+        {/*Employee rank select dropdown field on form */}
         <div>
         <label htmlFor="rank">Rank</label>
-          <select name="rank" value={formData.rank} onChange={handleInputChange}required>
+          <select name="rank" 
+          value={formData.rank} // set value to rank stored in formData state variable
+          onChange={handleInputChange} // Handler for when input field value changes
+          required>
             <option value="">&nbsp;</option>
             <option value="Intern">Intern</option>
             <option value="Part-Timer">Part-Timer</option>
@@ -94,13 +107,19 @@ const UpdateEmployee = () => {
             <option value="Boss">Boss</option>
           </select>
         </div>
+
+        {/*Employee status select dropdown field on form */}
         <div>
         <label htmlFor="status">Status</label>
-        <select name="status" value={formData.status} onChange={handleInputChange} required>
+        <select name="status" 
+        value={formData.status} // set value to status stored in formData state variable
+        onChange={handleInputChange}  // Handler for when input field value changes
+        required>
           <option value="">&nbsp;</option>
           <option value="0">Dead</option>
           <option value="1">Alive</option>
         </select>
+        
         </div>
         <button type="button" onClick={() => navigate("/employees")}>
           Cancel

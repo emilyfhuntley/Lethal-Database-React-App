@@ -4,8 +4,10 @@ import TableRow from "./EmployeesTableRow";
 import axios from "axios";
 
 const EmployeesTable = () => {
+  // set state variable for loot items and its set function
   const [employees, setEmployees] = useState([]);
 
+  // Retreive data from Employees table
   const fetchEmployees = async () => {
     try {
       const URL = import.meta.env.VITE_API_URL + "employees";
@@ -24,14 +26,15 @@ const EmployeesTable = () => {
   return (
     <div>
       <h2>Employees Table</h2>
-      {employees.length === 0 ? (
+      {employees.length === 0 ? ( // if no employees found in database, display message stating data wasn't found
         <div>
           <RiCreativeCommonsZeroFill size={70} color="#ccc" />
           <p>No employees in Employees found.</p>
         </div>
-      ) : (
+      ) : ( // if at least one employee from database was found
         <table>
           <thead>
+            {/*Create table headers for data to display on Employees page */}
             <tr>
               <th>Employee ID</th>
               <th>First Name</th>
@@ -43,6 +46,7 @@ const EmployeesTable = () => {
             </tr>
           </thead>
           <tbody>
+            {/*Iterate though each employee in the employees state variable and pass current iteration of employee and fetchEmployees function*/}
             {employees.map((employee) => (
               <TableRow key={employee.id} employee={employee} fetchEmployees={fetchEmployees} />
             ))}

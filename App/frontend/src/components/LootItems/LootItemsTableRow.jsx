@@ -17,7 +17,7 @@ const TableRow = ({ lootItem, fetchLootItems }) => {
     try {
       const URL = import.meta.env.VITE_API_URL + "lootitems/" + lootItem.lootItemID;
       const response = await axios.delete(URL);
-      // Ensure that the person was deleted successfully
+      // Ensure that the loot item was deleted successfully
       if (response.status === 204) {
         alert("Loot Item deleted successfully");
       }
@@ -29,7 +29,7 @@ const TableRow = ({ lootItem, fetchLootItems }) => {
   };
 
   return (
-    <tr key={lootItem.lootItemID}> {/*Display values from lootItems object in state variable passed in from LootItems Table  */}
+    <tr key={lootItem.lootItemID}> {/*Display values from lootItems object in state variable passed in from LootItemsTable  */}
       <td>{lootItem.lootItemID}</td>
       <td>{lootItem.name}</td>
       <td>{lootItem.value}</td>
