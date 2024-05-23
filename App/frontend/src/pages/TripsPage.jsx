@@ -1,3 +1,8 @@
+//Citation for the following TripsPage file and function:
+//Date: 05/12/2024
+//Based on and adapted from the OSU CS340 React Starter App code provided:
+//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
+
 import { Routes, Route, Link, useLocation  } from "react-router-dom";
 import { useState } from "react"; 
 import CreateTrip from "../components/Trips/CreateTrip";
@@ -5,9 +10,11 @@ import TripsTable from "../components/Trips/TripsTable";
 import UpdateTrip from "../components/Trips/UpdateTrip";
 import { TbTablePlus } from "react-icons/tb";
 import SearchBar from "../components/SearchBar/SearchBar";
+
 function TripsPage() {
   const location = useLocation();
-  const [inputText, setInputText] = useState("");
+  const [inputText, setInputText] = useState(""); // state variable to hold current term being searched for in employee search table
+  
   return (
     <div>
       <h1>Trips Page</h1>
@@ -20,7 +27,8 @@ function TripsPage() {
         <Route path="/add" element={<CreateTrip />} />
         <Route path="/edit/:id" element={<UpdateTrip />} />
       </Routes>
-      {location.pathname === "/trips" && (<SearchBar inputText={inputText} setInputText={setInputText} />
+      {/*Only render search bar component on /trips page. Pass user input search text and its set function */}
+      {location.pathname === "/trips" && (<SearchBar inputText={inputText} setInputText={setInputText} /> 
       )}
     </div>
   );
