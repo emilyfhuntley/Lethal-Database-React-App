@@ -32,7 +32,7 @@ CREATE TABLE Employees (
 -- Create Moons table
 CREATE TABLE Moons (
     moonID INT NOT NULL AUTO_INCREMENT, 
-    name VARCHAR(50),
+    name VARCHAR(50) NOT NULL,
     visitCost INT NOT NULL,
     riskLevel VARCHAR(50) NOT NULL,
     PRIMARY KEY (moonID)

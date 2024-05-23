@@ -187,7 +187,7 @@ function CreateTrip() {
 
         {/*Quota Met dropdown field on form */}
         <label htmlFor="quotaMet">Quota Met</label>
-        <select name="quotaMet" value={formData.quotaMet} onChange={handleInputChange}>
+        <select name="quotaMet" value={formData.quotaMet} onChange={handleInputChange} required>
           <option value="">&nbsp;</option>
           <option value="0">No</option>
           <option value="1">Yes</option>
@@ -197,7 +197,8 @@ function CreateTrip() {
         <label htmlFor="weather">Weather</label>
         <select name="weather" 
           value={formData.weather} 
-          onChange={handleInputChange}>
+          onChange={handleInputChange}
+          required>
           <option selected value="clear">clear</option>
           <option value="rainy">rainy</option>
           <option value="stormy">stormy</option>
