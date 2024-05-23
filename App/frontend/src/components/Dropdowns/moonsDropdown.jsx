@@ -37,7 +37,7 @@ const MoonsDropdown = ({ onSelect, defaultValue }) => {
   };
 
   return (
-    <select onChange={handleChange} value={selectedMoonID}>
+    <select onChange={handleChange} value={selectedMoonID} required>
       <option value="">Select a Moon</option>
       {moons.map((moon) => (
         <option key={moon.moonID} value={moon.moonID}>
