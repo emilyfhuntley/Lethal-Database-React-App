@@ -1,3 +1,8 @@
+//Citation for the following UpdateTrip file and function:
+//Date: 05/12/2024
+//Based on and adapted from the OSU CS340 React Starter App code provided:
+//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
+
 // Converting array to object https://dev.to/afewminutesofcode/how-to-convert-an-array-into-an-object-in-javascript-25a4
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";

@@ -1,3 +1,8 @@
+//Citation for the following CreateTrip file and function:
+//Date: 05/12/2024
+//Based on and adapted from the OSU CS340 React Starter App code provided:
+//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
+
 // map index usage  - https://stackoverflow.com/questions/38364400/index-inside-map-function
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";

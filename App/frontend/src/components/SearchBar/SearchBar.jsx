@@ -2,6 +2,7 @@
 //Date: 05/16/2024
 //Copied and Adapted from:
 //Source URL: https://salehmubashar.com/blog/create-a-search-bar-in-react-js
+
 import { React, useState } from "react";
 import TextField from "@mui/material/TextField";
 
