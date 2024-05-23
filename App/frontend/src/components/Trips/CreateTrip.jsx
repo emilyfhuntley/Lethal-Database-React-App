@@ -3,7 +3,15 @@
 //Based on and adapted from the OSU CS340 React Starter App code provided:
 //Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
 
-// map index usage  - https://stackoverflow.com/questions/38364400/index-inside-map-function
+//Date: 05/18/2024
+// Code for finding existing index of an item in the loot items array was inspired by this example:
+//Source URL: https://stackoverflow.com/a/38364482
+
+//Date: 05/17/2024
+// Implementation and handling of checkboxes was partially inspired by:  
+//Source URL: https://dev.to/collegewap/how-to-work-with-checkboxes-in-react-44bc
+//Source URL: https://www.freecodecamp.org/news/how-to-work-with-multiple-checkboxes-in-react/
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -118,7 +126,7 @@ function CreateTrip() {
         } 
         // if the lootItem is not already in the lootItems array, add additional lootItem object to array and pass lootItemID and quantity to it
         else {
-          lootItems = [...prevData.lootItems, { lootItemID: selectedLootItem.lootItemID, quantity }];
+          lootItems = [...prevData.lootItems, { lootItemID: selectedLootItem.lootItemID, name: selectedLootItem.name, quantity }];
         }
       } 
       // If checkbox not selected for a lootItem, remove it form lootItems list.
@@ -150,7 +158,7 @@ function CreateTrip() {
         } 
         // if the monster is not already in the monsters array, add additional monster object to array and pass mosterID and killed status to it
         else {
-          monsters = [...prevData.monsters, { monsterID: selectedMonster.monsterID, killed }];
+          monsters = [...prevData.monsters, { monsterID: selectedMonster.monsterID, species: selectedMonster.species, killed }];
         }
         // If checkbox not selected for a monster, remove it form monsters list.
       } else {

@@ -3,6 +3,11 @@
 // Using .map() and an arrow function to return a modified lootItem object from the monsters array with an additional attribute/property for being checked in 'monstersWithChecked' was inspired by: 
 //Source URL: https://stackoverflow.com/a/71558196
 
+//Date: 05/17/2024
+// Implementation and handling of checkboxes was partially inspired by:  
+//Source URL: https://dev.to/collegewap/how-to-work-with-checkboxes-in-react-44bc
+//Source URL: https://www.freecodecamp.org/news/how-to-work-with-multiple-checkboxes-in-react/
+
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
@@ -22,11 +27,11 @@ const MonstersDropdown = ({ onChange, defaultValue }) => {
         if (defaultValue) {
           // iterate through array of previous monsters and update previously selected monster objects and add checked properties (checkbox selected) and killed status from defaultMonster 
           const monstersWithChecked = response.data.map(item => {
-            const defaultMonster = defaultValue.find(monster => monster.species === item.species);
+            const defaultMonster = defaultValue.find(monster => monster.monsterID === item.monsterID);
             return { 
               ...item, 
-              checked: !!defaultMonster,
-              killed: defaultMonster ? defaultMonster.killed : false
+              checked: defaultMonster ? true : false, // if defaultMonster is true, set checked property to true. Set false otherwise
+              killed: defaultMonster ? defaultMonster.killed : false // if defaultMonster is true, set killed status property to status associated with that monster object. Set false otherwise
             };
           });
           // Update state variable array 

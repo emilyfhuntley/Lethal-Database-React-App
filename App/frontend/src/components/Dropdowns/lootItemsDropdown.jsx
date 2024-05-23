@@ -1,11 +1,12 @@
 //Citation for the following LootItemsDropdown file and function:
-//Date: 05/12/2024
+//Date: 05/17/2024
 // Using .map() and an arrow function to return a modified lootItem object from the lootItems array with an additional attribute/property for being checked in 'lootItemsWithChecked' was inspired by: 
 //Source URL: https://stackoverflow.com/a/71558196
 
-//Date: 05/12/2024
-// Using .map() and an arrow function to return a modified lootItem object from the lootItems array with an additional attribute/property for being checked in 'lootItemsWithChecked' was inspired by: 
-//Source URL: https://stackoverflow.com/a/71558196
+//Date: 05/17/2024
+// Implementation and handling of checkboxes was partially inspired by:  
+//Source URL: https://dev.to/collegewap/how-to-work-with-checkboxes-in-react-44bc
+//Source URL: https://www.freecodecamp.org/news/how-to-work-with-multiple-checkboxes-in-react/
 
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
@@ -25,11 +26,11 @@ const LootItemsDropdown = ({ onChange, defaultValue }) => {
         if (defaultValue) {
           // iterate through array of previous items and update previously selected loot items objects and add checked properties (checkbox selected) and quantity from defaultItem 
           const lootItemsWithChecked = response.data.map(item => {
-            const defaultItem = defaultValue.find(lootItem => lootItem.name === item.name);
+            const defaultItem = defaultValue.find(lootItem => lootItem.lootItemID === item.lootItemID);
             return { 
               ...item, 
-              checked: !!defaultItem,
-              quantity: defaultItem ? defaultItem.quantity : 0,
+              checked: defaultItem ? true : false, // if defaultItem is true, set checked property to true. Set false otherwise
+              quantity: defaultItem ? defaultItem.quantity : 0, // if defaultItem is true, set quantity property to current quantity value. Set to 0 otherwise
             };
           });
           // Update state variable array 

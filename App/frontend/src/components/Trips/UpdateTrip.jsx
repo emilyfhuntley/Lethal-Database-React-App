@@ -7,9 +7,11 @@
 // Use of .map() and .filter() functions in this file were inspired and adapted from:
 // Source URL: https://medium.com/poka-techblog/simplify-your-javascript-use-map-reduce-and-filter-bd02c593cc2d 
 
+//Date: 05/17/2024
+// Implementation and handling of checkboxes was partially inspired by:  
+//Source URL: https://dev.to/collegewap/how-to-work-with-checkboxes-in-react-44bc
+//Source URL: https://www.freecodecamp.org/news/how-to-work-with-multiple-checkboxes-in-react/
 
-
-// Converting array to object https://dev.to/afewminutesofcode/how-to-convert-an-array-into-an-object-in-javascript-25a4
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";

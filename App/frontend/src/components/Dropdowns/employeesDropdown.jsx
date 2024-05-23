@@ -47,7 +47,7 @@ const EmployeesDropdown = ({ onChange, defaultValue }) => {
   // Handler for when the employee dropdown value changes
   const handleChange = (event) => {
     const employeeID = event.target.value;
-    console.log('event.target.value:',event.target.value );
+    console.log('event.target.value:',event.target.value ); // debugging statement, to be deleted later
     setSelectedEmployeeID(employeeID);
     const selectedEmployee = employees.find(employee => employee.employeeID === parseInt(employeeID));
     onChange(selectedEmployee);
