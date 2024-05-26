@@ -54,7 +54,7 @@ const UpdateTrip = () => {
     const fetchTripLootItems = async () => {
       try {
         // Fetch data from TripsHasLootItems table and store respnonse in tripLootItems
-        const tripLootItemsURL = import.meta.env.VITE_API_URL + 'tripshaslootitems/';
+        const tripLootItemsURL = import.meta.env.VITE_API_URL + 'tripshaslootitems/update';
         const tripLootItemsResponse = await axios.get(tripLootItemsURL);
         const tripLootItems = tripLootItemsResponse.data;
   

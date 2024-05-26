@@ -10,10 +10,33 @@ require("dotenv").config();
 // Util to deep-compare two objects
 const lodash = require("lodash");
 
-// Returns all rows of monsters in Monsters
+// Returns all rows of items in LootItems, for use on Trips page
 const getTripsHasLootItems = async (req, res) => {
   try {
-    // Select all rows from the "Monsters" table
+    // Select all rows from the LootItems table
+    const query = `SELECT TripsHasLootItems.tripLootItemID,
+    CONCAT(Trips.tripID, ': ', Moons.name, ', ', Trips.date) AS trip,
+      LootItems.name,
+      TripsHasLootItems.quantity
+    FROM TripsHasLootItems
+    LEFT JOIN Trips ON TripsHasLootItems.tripID = Trips.tripID 
+    INNER JOIN Moons ON Trips.moonID = Moons.moonID 
+    LEFT JOIN LootItems ON TripsHasLootItems.lootItemID = LootItems.lootItemID
+    GROUP BY TripsHasLootItems.tripLootItemID`;
+    // Execute the query using the "db" object from the configuration file
+    const [rows] = await db.query(query);
+    // Send back the rows to the client
+    res.status(200).json(rows);
+  } catch (error) {
+    console.error("Error fetching tripshaslootitems from the database:", error);
+    res.status(500).json({ error: "Error fetching tripshaslootitems" });
+  }
+};
+
+// Returns all rows of items in LootItems, for use on Trips page
+const getTripsHasLootItemsUpdate = async (req, res) => {
+  try {
+    // Select all rows from the LootItems table
     const query = `SELECT tripLootItemID, tripID, lootItemID, quantity FROM TripsHasLootItems;`;
     // Execute the query using the "db" object from the configuration file
     const [rows] = await db.query(query);
@@ -25,13 +48,13 @@ const getTripsHasLootItems = async (req, res) => {
   }
 };
 
-// Returns a single monster by their unique ID from Monsters
+// Returns a single item by their unique ID from LootItems
 const getTripsHasLootItemsByID = async (req, res) => {
   try {
     const tripLootItemID = req.params.id;
     const query = "SELECT * FROM TripsHasLootItems WHERE tripLootItemID = ?";
     const [result] = await db.query(query, [tripLootItemID]);
-    // Check if monster was found
+    // Check if item was found
     if (result.length === 0) {
       return res.status(404).json({ error: "tripshaslootitems not found" });
     }
@@ -43,7 +66,7 @@ const getTripsHasLootItemsByID = async (req, res) => {
   }
 };
 
-// Returns status of creation of new monster in Monsters
+// Returns status of creation of new item in LootItems
 const createTripsHasLootItems = async (req, res) => {
   try {
     const { tripID, lootItemID, quantity } = req.body;
@@ -66,9 +89,9 @@ const createTripsHasLootItems = async (req, res) => {
 
 
 const updateTripsHasLootItems = async (req, res) => {
-  // Get the monster ID
+  // Get the item ID
   const tripLootItemID = req.params.id;
-  // Get the monster object
+  // Get the item object
   const newTripsHasLootItems = req.body;
 
   try {
@@ -105,36 +128,24 @@ const updateTripsHasLootItems = async (req, res) => {
   }
 };
 
-// Endpoint to delete an monster from the database
+// Endpoint to delete an item from the database
 const deleteTripsHasLootItems = async (req, res) => {
   console.log("Deleting deleteTripsHasLootItems with id:", req.params.id);
   const tripLootItemID = req.params.id;
 
   try {
-    // Ensure the monster exitst
+    // Ensure the item exitst
     const [isExisting] = await db.query(
       "SELECT 1 FROM TripsHasLootItems WHERE tripLootItemID = ?",
       [tripLootItemID]
     );
 
-    // If the monster doesn't exist, return an error
+    // If the item doesn't exist, return an error
     if (isExisting.length === 0) {
       return res.status(404).send("TripsHasLootItems not found");
     }
 
-    // Delete related records from the intersection table (see FK contraints bsg_cert_people)
-    //const [response] = await db.query(
-      //"DELETE FROM bsg_cert_people WHERE pid = ?",
-      //[personID]
-    //);
-
-    //console.log(
-      //"Deleted",
-      //response.affectedRows,
-      //"rows from bsg_cert_people intersection table"
-    //);
-
-    // Delete the monster from Monsters
+    // Delete the item from items
     await db.query("DELETE FROM TripsHasLootItems WHERE tripLootItemID  = ?", [tripLootItemID]);
 
     // Return the appropriate status code
@@ -148,6 +159,7 @@ const deleteTripsHasLootItems = async (req, res) => {
 // Export the functions as methods of an object
 module.exports = {
   getTripsHasLootItems,
+  getTripsHasLootItemsUpdate,
   getTripsHasLootItemsByID,
   createTripsHasLootItems,
   updateTripsHasLootItems,

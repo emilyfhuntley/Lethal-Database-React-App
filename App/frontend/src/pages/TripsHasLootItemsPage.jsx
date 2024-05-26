@@ -14,9 +14,9 @@ function TripsHasLootItemsPage() {
       <h1>TripsLootItems Intersection Page</h1>
       <nav>
 
-      <a> <Link to="/tripshaslootitems">TripsLootItems Table</Link> </a> |
+      {/* <a> <Link to="/tripshaslootitems">TripsLootItems Table</Link> </a> |
 
-      <a> <Link to="/tripshaslootitems/add">Add TripsLootItems</Link> </a> |
+      <a> <Link to="/tripshaslootitems/add">Add TripsLootItems</Link> </a> | */}
 
       </nav>
       <Routes>

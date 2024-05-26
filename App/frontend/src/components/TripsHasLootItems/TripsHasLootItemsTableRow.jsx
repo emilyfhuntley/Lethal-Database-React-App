@@ -36,15 +36,15 @@ const TableRow = ({ tripshaslootitems, fetchTripsHasLootItems}) => {
   return (
     <tr key={tripshaslootitems.tripLootItemID}>
       <td>{tripshaslootitems.tripLootItemID}</td>
-      <td>{tripshaslootitems.tripID}</td>
-      <td>{tripshaslootitems.lootItemID}</td>
+      <td>{tripshaslootitems.trip}</td>
+      <td>{tripshaslootitems.name}</td>
       <td>{tripshaslootitems.quantity}</td>
-      <td>
+      {/* <td>
         <BiEditAlt onClick={handleEdit} size={25} style={{ cursor: "pointer" }} />
       </td>
       <td>
         <BsTrash onClick={deleteRow} size={25} style={{ cursor: "pointer" }} />
-      </td>
+      </td> */}
     </tr>
   );
 };
