@@ -11,13 +11,46 @@ require("dotenv").config();
 // Util to deep-compare two objects
 const lodash = require("lodash");
 
-// Returns all rows of monsters in Monsters
-const getTripsHasMonsters = async (req, res) => {
+
+// Returns all rows of monsters in Monsters for Create, Update, and Delete
+const getTripsHasMonstersUpdate = async (req, res) => {
   try {
     // Select all rows from the "Monsters" table
     const query = `SELECT tripMonsterID, tripID, monsterID, killed FROM TripsHasMonsters;`;
     // Execute the query using the "db" object from the configuration file
     const [rows] = await db.query(query);
+    // Send back the rows to the client
+    res.status(200).json(rows);
+  } catch (error) {
+    console.error("Error fetching tripshasmonsters from the database:", error);
+    res.status(500).json({ error: "Error fetching tripshasmonsters" });
+  }
+};
+
+
+// Returns all rows of monsters in Monsters for viewing on page
+const getTripsHasMonsters = async (req, res) => {
+  try {
+    // Select all rows from the "Monsters" table
+    const query = 
+    `SELECT TripsHasMonsters.tripMonsterID,
+    CONCAT(Trips.tripID, ': ', Moons.name, ', ', Trips.date) AS trip,
+      Monsters.species,
+      CASE TripsHasMonsters.killed
+        WHEN 1 THEN 'Yes'
+        WHEN 0 THEN 'No'
+      END AS killed
+    FROM TripsHasMonsters
+    LEFT JOIN Trips ON TripsHasMonsters.tripID = Trips.tripID 
+    INNER JOIN Moons ON Trips.moonID = Moons.moonID 
+    LEFT JOIN Monsters ON TripsHasMonsters.monsterID = Monsters.monsterID
+    GROUP BY TripsHasMonsters.tripMonsterID;`;
+    // Execute the query using the "db" object from the configuration file
+    const [rows] = await db.query(query);
+
+    // Logging rows to check if data is correct
+    console.log("Fetched rows:", rows);
+
     // Send back the rows to the client
     res.status(200).json(rows);
   } catch (error) {
@@ -148,6 +181,7 @@ const deleteTripsHasMonsters = async (req, res) => {
 
 // Export the functions as methods of an object
 module.exports = {
+  getTripsHasMonstersUpdate,
   getTripsHasMonsters,
   getTripsHasMonstersByID,
   createTripsHasMonsters,

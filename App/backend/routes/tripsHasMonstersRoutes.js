@@ -8,6 +8,7 @@ const express = require("express");
 const router = express.Router();
 const {
   getTripsHasMonsters,
+  getTripsHasMonstersUpdate,
   getTripsHasMonstersByID,
   createTripsHasMonsters,
   updateTripsHasMonsters,
@@ -15,6 +16,7 @@ const {
 } = require("../controllers/tripsHasMonstersController");
 
 router.get("/", getTripsHasMonsters);
+router.get("/update", getTripsHasMonstersUpdate)
 router.get("/:id", getTripsHasMonstersByID);
 router.post("/", createTripsHasMonsters);
 router.put("/:id", updateTripsHasMonsters);

@@ -16,6 +16,10 @@ const TripsHasMonstersTable = () => {
       const URL = import.meta.env.VITE_API_URL + "tripshasmonsters";
       const response = await axios.get(URL);
       setTripsHasMonsters(response.data);
+
+      // Log the response data
+      console.log("API Response:", response.data);
+
     } catch (error) {
       alert("Error fetching tripshasmonsters from the server.");
       console.error("Error fetching tripshasmonsters:", error);
@@ -39,7 +43,7 @@ const TripsHasMonstersTable = () => {
           <thead>
             <tr>
               <th>TripsHasMonsters ID</th>
-              <th>Trip</th>
+              <th>Trip Details</th>
               <th>Monster Species</th>
               <th>Killed</th>
               <th>Edit</th>

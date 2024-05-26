@@ -94,7 +94,7 @@ const UpdateTrip = () => {
     const fetchTripMonsters = async () => {
       try {
         // Fetch data from TripsHasMonsters table and store respnonse in tripMonsters
-        const tripMonstersURL = import.meta.env.VITE_API_URL + 'tripshasmonsters/';
+        const tripMonstersURL = import.meta.env.VITE_API_URL + 'tripshasmonsters/update';
         const tripMonstersResponse = await axios.get(tripMonstersURL);
         const tripMonsters = tripMonstersResponse.data;
       
