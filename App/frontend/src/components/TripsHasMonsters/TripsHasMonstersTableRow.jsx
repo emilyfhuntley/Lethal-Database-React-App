@@ -39,12 +39,12 @@ const TableRow = ({ tripshasmonsters, fetchTripsHasMonsters}) => {
       <td>{tripshasmonsters.trip}</td>
       <td>{tripshasmonsters.species}</td>
       <td>{tripshasmonsters.killed}</td>
-      <td>
+      {/* <td>
         <BiEditAlt onClick={handleEdit} size={25} style={{ cursor: "pointer" }} />
       </td>
       <td>
         <BsTrash onClick={deleteRow} size={25} style={{ cursor: "pointer" }} />
-      </td>
+      </td> */}
     </tr>
   );
 };

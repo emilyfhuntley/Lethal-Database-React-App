@@ -14,9 +14,9 @@ function TripsHasMonstersPage() {
       <h1>TripsMonsters Intersection Page</h1>
       <nav>
 
-          <a> <Link to="/tripshasmonsters">TripsMonsters Table</Link> </a> |
+          {/* <a> <Link to="/tripshasmonsters">TripsMonsters Table</Link> </a> | */}
 
-          <a> <Link to="/tripshasmonsters/add">Add TripsMonsters</Link> </a> |
+          {/* <a> <Link to="/tripshasmonsters/add">Add TripsMonsters</Link> </a> | */}
 
       </nav>
       <Routes>
