@@ -228,14 +228,14 @@ function CreateTrip() {
 
 
         {/*Use LootItemsDropdown component to display loot items as a list of selection options  */}
-        <FormControl isRequired mb={4}>
+        <FormControl mb={4}>
           <FormLabel htmlFor="lootItems">Loot Items</FormLabel>
           <LootItemsDropdown onChange={handleLootItemsSelect} />
         </FormControl>
 
 
         {/*Use MonstersDropdown component to display monsters as a list of selection options  */}
-        <FormControl isRequired mb={4}>
+        <FormControl mb={4}>
           <FormLabel htmlFor="monsters">Monsters</FormLabel>
           <MonstersDropdown onChange={handleMonstersSelect} />
         </FormControl>
