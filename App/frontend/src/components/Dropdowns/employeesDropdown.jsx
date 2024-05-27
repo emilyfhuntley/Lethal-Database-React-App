@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { Button, Box, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';
 
 // defaultValue is the employee used by default when updating a trip if previously selected
 const EmployeesDropdown = ({ onChange, defaultValue }) => {
@@ -54,16 +55,17 @@ const EmployeesDropdown = ({ onChange, defaultValue }) => {
   };
 
   return (
-    <select onChange={handleChange} value={selectedEmployeeID} required>
-      <option value="">Select an Employee</option>
-      <option value={null}>N/A</option>
-      {employees.map((employee) => (
-        <option key={employee.employeeID} value={employee.employeeID}>
-          {`${employee.firstName} ${employee.lastName}`}
-        </option>
-      ))}
-
-    </select>
+    <FormControl isRequired>
+      <Select placeholder="Select an Employee" onChange={handleChange} value={selectedEmployeeID}>
+        <option value={null}>N/A</option>
+        {employees.map((employee) => (
+          <option key={employee.employeeID} value={employee.employeeID}>
+            {`${employee.firstName} ${employee.lastName}`}
+          </option>
+        ))}
+      </Select>
+    </FormControl>
   );
 };
+
 export default EmployeesDropdown;

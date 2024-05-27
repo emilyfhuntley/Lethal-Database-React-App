@@ -7,6 +7,7 @@ import axios from "axios";
 import { BsTrash } from "react-icons/bs";
 import { BiEditAlt } from "react-icons/bi";
 import { useNavigate } from "react-router-dom";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
 /* eslint-disable react/prop-types */
 const TableRow = ({ trip, fetchTrips }) => {
@@ -38,22 +39,22 @@ const TableRow = ({ trip, fetchTrips }) => {
   console.log('trip:',trip); // debugging statement, to be removed later
   console.log('employeeeees:',trip.employee); // debugging statement, to be removed later
   return (
-    <tr key={trip.tripID}>
-      <td>{trip.tripID}</td>
-      <td>{trip.date.slice(0,10)}</td> {/*Slice date to remove time from date to display*/}
-      <td>{trip.quotaMet}</td>
-      <td>{trip.employee || "N/A"}</td>
-      <td>{trip.moon_name}</td>
-      <td>{trip.weather}</td>
-      <td>{trip.loot_items}</td>
-      <td>{trip.monsters}</td>
-      <td>
+    <Tr  key={trip.tripID}>
+      <Td>{trip.tripID}</Td>
+      <Td>{trip.date.slice(0,10)}</Td> {/*Slice date to remove time from date to display*/}
+      <Td>{trip.quotaMet}</Td>
+      <Td>{trip.employee || "N/A"}</Td>
+      <Td>{trip.moon_name}</Td>
+      <Td>{trip.weather}</Td>
+      <Td>{trip.loot_items}</Td>
+      <Td>{trip.monsters}</Td>
+      <Td>
         <BiEditAlt onClick={handleEdit} size={25} style={{ cursor: "pointer" }} />
-      </td>
-      <td>
+        </Td>
+      <Td>
         <BsTrash onClick={deleteRow} size={25} style={{ cursor: "pointer" }} />
-      </td>
-    </tr>
+        </Td>
+      </Tr>
   );
 };
 

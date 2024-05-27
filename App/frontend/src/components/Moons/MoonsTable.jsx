@@ -31,7 +31,7 @@ const MoonsTable = () => {
 
   return (
     <Box p={4}>
-      <h2>Moons Table</h2>
+      <Heading as="h2" size="md" mb={4}>Moons Table</Heading>
       {moons.length === 0 ? ( // if no moons found in database, display message stating data wasn't found
         <div>
           <RiCreativeCommonsZeroFill size={70} color="#ccc" />

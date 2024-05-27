@@ -10,18 +10,23 @@ import TripsTable from "../components/Trips/TripsTable";
 import UpdateTrip from "../components/Trips/UpdateTrip";
 import { TbTablePlus } from "react-icons/tb";
 import SearchBar from "../components/SearchBar/SearchBar";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
 function TripsPage() {
   const location = useLocation();
   const [inputText, setInputText] = useState(""); // state variable to hold current term being searched for in employee search table
   
   return (
-    <div>
-      <h1>Trips Page</h1>
-      <nav>
-      <a>  <Link to="/trips">Trips Table</Link> </a> |
-      </nav>
-      <p><Link to="/trips/add" className='addTrip'><i className="tableIcon">< TbTablePlus  /></i>Add Trip</Link></p>
+    <Box p={4}>
+      <Heading as="h1" size="lg" mb={4}>Trips Page</Heading>
+      <Flex as="nav" justify="center" mb={4}>
+      <ChakraLink as={Link} to="/trips" mr={2}>
+      Trips Table
+        </ChakraLink>
+          <ChakraLink as={Link} to="/trips/add" mr={2}>
+          Add Trip
+        </ChakraLink>
+      </Flex>
       <Routes>
       <Route path="/" element={<TripsTable searchText={inputText} />} />
         <Route path="/add" element={<CreateTrip />} />
@@ -30,7 +35,7 @@ function TripsPage() {
       {/*Only render search bar component on /trips page. Pass user input search text and its set function */}
       {location.pathname === "/trips" && (<SearchBar inputText={inputText} setInputText={setInputText} /> 
       )}
-    </div>
+    </Box>
   );
 }
 

@@ -20,6 +20,7 @@ import MoonsDropdown from '../Dropdowns/moonsDropdown/';
 import EmployeesDropdown from '../Dropdowns/employeesDropdown/';
 import LootItemsDropdown from '../Dropdowns/lootItemsDropdown/';
 import MonstersDropdown from '../Dropdowns/monstersDropdown/';
+import { Button, Box, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';
 
 const UpdateTrip = () => {
   const { id } = useParams();
@@ -268,71 +269,75 @@ const UpdateTrip = () => {
   };
 
   return (
-    <div>
-      <h2>Update Trip</h2>
+    <Box p={4}>
+      <Heading as="h2" size="lg" mb={4}>Update Trip</Heading>
       <form onSubmit={handleSubmit}>
 
         {/*Trip date Input field on form */}
-        <div>
-          <label>Date</label>
-          <input
+        <FormControl mb={4}>
+          <FormLabel>Date</FormLabel>
+          <Input
             type="date"
             name="date"
             onChange={handleInputChange}
             value={formData.date}
           />
-        </div>
+        </FormControl>
 
         {/*Quota Met dropdown field on form */}
-        <div>
-          <label htmlFor="quotaMet">Quota Met</label>
-          <select name="quotaMet" value={formData.quotaMet} onChange={handleInputChange}>
+        <FormControl mb={4}>
+          <FormLabel htmlFor="quotaMet">Quota Met</FormLabel>
+          <Select name="quotaMet" value={formData.quotaMet} onChange={handleInputChange}>
             <option value="0">No</option>
             <option value="1">Yes</option>
-          </select>
-        </div>
+          </Select>
+        </FormControl>
 
         {/*Weather dropdown field on form */}
-        <div>
-        <label htmlFor="weather">Weather</label>
-        <select name="weather" 
-          value={formData.weather} 
-          onChange={handleInputChange}>
-          <option selected value="clear">clear</option>
-          <option value="rainy">rainy</option>
-          <option value="stormy">stormy</option>
-          <option value="foggy">foggy</option>
-          <option value="flooded">flooded</option>
-          <option value="eclipsed">eclipsed</option>
-        </select>
-        </div>
+        <FormControl mb={4}>
+          <FormLabel htmlFor="weather">Weather</FormLabel>
+          <Select name="weather" 
+            value={formData.weather} 
+            onChange={handleInputChange}>
+            <option value="clear">clear</option>
+            <option value="rainy">rainy</option>
+            <option value="stormy">stormy</option>
+            <option value="foggy">foggy</option>
+            <option value="flooded">flooded</option>
+            <option value="eclipsed">eclipsed</option>
+          </Select>
+        </FormControl>
 
-        <div>
-          <label htmlFor="moonID">Moon</label>
-          <MoonsDropdown onChange={handleMoonSelect} defaultValue={formData.moon_name} /> {/*Use MoonsDropdown component to display moons stored in Moons table in dropdown list */}
-        </div>
+        {/*Use MoonsDropdown component to display moons stored in Moons table in dropdown list */}
+        <FormControl mb={4}>
+          <FormLabel htmlFor="moonID">Moon</FormLabel>
+          <MoonsDropdown onChange={handleMoonSelect} selectedMoonID={formData.moon_name} />
+        </FormControl>
 
-        <div>
-          <label htmlFor="employeeID">Employee</label>
-          <EmployeesDropdown onChange={handleEmployeeSelect} defaultValue={formData.employee_name} /> {/*Use EmployeesDropdown component to display employees stored in Employees table in dropdown list */}
-        </div>
+        {/*Use EmployeesDropdown component to display employees stored in Employees table in dropdown list */}
+        <FormControl mb={4}>
+          <FormLabel htmlFor="employeeID">Employee</FormLabel>
+          <EmployeesDropdown onChange={handleEmployeeSelect} selectedEmployeeID={formData.employee_name} /> 
+        </FormControl>
 
-        <div>
-          <label htmlFor="lootItems">Loot Items</label>
-          <LootItemsDropdown onChange={handleLootItemsSelect} defaultValue={formData.lootItems}/> {/*Use LootItemsDropdown component to display loot items as a list of selection options  */}
-        </div>
+        {/*Use LootItemsDropdown component to display loot items as a list of selection options  */}
+        <FormControl mb={4}>
+          <FormLabel htmlFor="lootItems">Loot Items</FormLabel>
+          <LootItemsDropdown lootItems={formData.lootItems} handleLootItemChange={handleLootItemsSelect} handleQuantityChange={handleInputChange} /> 
+        </FormControl>
 
-        <div>
-          <label htmlFor="monsters">Monsters</label>
-          <MonstersDropdown onChange={handleMonstersSelect} defaultValue={formData.monsters}/> {/*Use MonstersDropdown component to display monsters as a list of selection options  */}
-        </div>
+        {/*Use MonstersDropdown component to display monsters as a list of selection options  */}
+        <FormControl mb={4}>
+          <FormLabel htmlFor="monsters">Monsters</FormLabel>
+          <MonstersDropdown monsters={formData.monsters} handleMonsterChange={handleMonstersSelect} handleKilledChange={handleInputChange} /> 
+        </FormControl>
 
-        <button type="button" onClick={() => navigate("/trips")}>
+        <Button type="button" onClick={() => navigate("/trips")} mr={4}>
           Cancel
-        </button>
-        <button type="submit">Update</button>
+        </Button>
+        <Button type="submit" colorScheme="teal">Update</Button>
       </form>
-    </div>
+    </Box>
   );
 };
 

@@ -10,7 +10,7 @@
 
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-
+import { Button, Box, Checkbox, Flex, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';
 const MonstersDropdown = ({ onChange, defaultValue }) => {
   // declare state variable for monsters and setMonsters to update state variable. Initialize as an empty array.
   const [monsters, setMonsters] = useState([]);
@@ -91,32 +91,32 @@ const MonstersDropdown = ({ onChange, defaultValue }) => {
   };
 
   return (
-    <div>
-      <h4>Select Monsters</h4>
-      {/*Iterate through each monster and display a checkbox for each monster for user to select */} 
+    <Box>
+      <Heading as="h4" size="md" mb={4}>Select Monsters</Heading>
+      {/* Iterate through each monster and display a checkbox for each monster for user to select */}
       {monsters.map((monster) => (
-        <div key={monster.monsterID}>
-          <input
-            type="checkbox"
+        <Flex key={monster.monsterID} mb={2} align="center">
+          <Checkbox
             value={monster.monsterID}
-            checked={monster.checked}
+            isChecked={monster.checked}
             onChange={(event) => handleMonsterChange(event, monster)}
-          />
-          {/*Display killed checkbox only when the associated monster has been selected.  */} 
-          {monster.species}
+          >
+            {monster.species}
+          </Checkbox>
+          {/* Display killed checkbox only when the associated monster has been selected */}
           {monster.checked && (
-            <label>
+            <FormLabel ml={2} mb={0} display="flex" alignItems="center">
               , Killed:
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={monster.killed}
                 onChange={(event) => handleKilledChange(event, monster)}
+                ml={2}
               />
-            </label>
+            </FormLabel>
           )}
-        </div>
+        </Flex>
       ))}
-    </div>
+    </Box>
   );
 };
 
