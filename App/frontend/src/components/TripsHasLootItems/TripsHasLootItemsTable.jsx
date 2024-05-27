@@ -38,7 +38,7 @@ const TripsHasLootItemsTable = () => {
         </div>
       ) : (
         <TableContainer>
-          <Table variant='simple' fontSize={300}>
+          <Table variant='simple'>
             <Thead>
               <Tr>
               <Th>Trip Loot Item ID</Th>
