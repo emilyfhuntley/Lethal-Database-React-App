@@ -7,6 +7,7 @@ import axios from "axios";
 import { BsTrash } from "react-icons/bs";
 import { BiEditAlt } from "react-icons/bi";
 import { useNavigate } from "react-router-dom";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
 /* eslint-disable react/prop-types */
 const TableRow = ({ monster, fetchMonsters}) => {
@@ -40,19 +41,19 @@ const TableRow = ({ monster, fetchMonsters}) => {
   }
 
   return (
-    <tr key={monster.monsterID}> {/*Display values from monster object in state variable passed in from Monsters Table  */}
-      <td>{monster.monsterID}</td>
-      <td>{monster.species}</td>
-      <td>{monstersMapping[monster.killable]}</td> {/*Map "yes" or "no" value to 1 or 0 per mapping defined */}
-      <td>{monster.location}</td>
-      <td>{monstersMapping[monster.hostile]}</td> {/*Map "yes" or "no" value to 1 or 0 per mapping defined */}
-      <td>
+    <Tr key={monster.monsterID}> {/*Display values from monster object in state variable passed in from Monsters Table  */}
+      <Td>{monster.monsterID}</Td>
+      <Td>{monster.species}</Td>
+      <Td>{monstersMapping[monster.killable]}</Td> {/*Map "yes" or "no" value to 1 or 0 per mapping defined */}
+      <Td>{monster.location}</Td>
+      <Td>{monstersMapping[monster.hostile]}</Td> {/*Map "yes" or "no" value to 1 or 0 per mapping defined */}
+      <Td>
         <BiEditAlt onClick={handleEdit} size={25} style={{ cursor: "pointer" }} />
-      </td>
-      <td>
+        </Td>
+      <Td>
         <BsTrash onClick={deleteRow} size={25} style={{ cursor: "pointer" }} />
-      </td>
-    </tr>
+        </Td>
+      </Tr>
   );
 };
 

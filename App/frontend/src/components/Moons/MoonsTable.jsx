@@ -7,9 +7,7 @@ import { useState, useEffect } from "react";
 import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./MoonsTableRow";
 import axios from "axios";
-
-// Chakra UI Components
-import { Table, Thead, Tbody, Tfoot, Tr, Th} from '@chakra-ui/react'
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
 const MoonsTable = () => {
   // set state variable for moons and its set function
@@ -32,35 +30,37 @@ const MoonsTable = () => {
   }, []);
 
   return (
-    <div>
-      <h2>Moons Table</h2>
+    <Box p={4}>
+      <Heading as="h2" size="md" mb={4}>Moons Table</Heading>
       {moons.length === 0 ? ( // if no moons found in database, display message stating data wasn't found
         <div>
           <RiCreativeCommonsZeroFill size={70} color="#ccc" />
           <p>No moon in Moons found.</p>
         </div>
       ) : ( // if at least one moon from database was found
-        <Table>
-          <Thead>
+      <TableContainer>
+        <Table variant='simple'>
+        <Thead>
             {/*Create table headers for data to display on moons page */}
             <Tr>
-              <Th>Moon ID</Th>
-              <Th>Name</Th>
-              <Th>Visit Cost</Th>
-              <Th>Risk Level</Th>
-              <Th>Edit</Th>
-              <Th>Delete</Th>
-            </Tr>
-          </Thead>
-          <Tbody>
+            <Th>Moon ID</Th>
+            <Th>Name</Th>
+            <Th>Visit Cost</Th>
+            <Th>Risk Level</Th>
+            <Th>Edit</Th>
+            <Th>Delete</Th>
+              </Tr>
+            </Thead>
+            <Tbody>
             {/*Iterate though each moon in the moons state variable and pass current iteration of moon and fetchMoons function*/}
             {moons.map((moon) => (
               <TableRow key={moon.id} moon={moon} fetchMoons={fetchMoons} />
             ))}
           </Tbody>
-        </Table>
+          </Table>
+          </TableContainer>
       )}
-    </div>
+    </Box>
   );
 };
 

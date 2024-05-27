@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { Button, Box, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';
 
 function CreateEmployee() {
   const navigate = useNavigate();
@@ -67,51 +68,63 @@ function CreateEmployee() {
 
   return (
     <>
-      <h2>Create Employee</h2>
-      <form onSubmit={handleSubmit}>
-        {/*Employee firstName Input field on form */}
-        <label htmlFor="firstName">First Name</label>
-        <input
-          type="text"
-          name="firstName"
-          required
-          defaultValue={formData.firstName}
-          onChange={handleInputChange}
-        />
+      <Heading as="h2" size="md" mb={4}>Create Employee</Heading>
+      
+      <Box as="form" onSubmit={handleSubmit}>
+        {/* Employee firstName Input field on form */}
+        <FormControl id="firstName" isRequired>
+          <FormLabel>First Name</FormLabel>
+          <Input
+            type="text"
+            name="firstName"
+            defaultValue={formData.firstName}
+            onChange={handleInputChange}
+          />
+        </FormControl>
 
-        {/*Employee lastName Input field on form */}
-        <label htmlFor="lastName">Last Name</label>
-        <input
-          type="text"
-          name="lastName"
-          required
-          defaultValue={formData.lastName}
-          onChange={handleInputChange}
-        />
+        {/* Employee lastName Input field on form */}
+        <FormControl id="lastName" isRequired mt={4}>
+          <FormLabel>Last Name</FormLabel>
+          <Input
+            type="text"
+            name="lastName"
+            defaultValue={formData.lastName}
+            onChange={handleInputChange}
+          />
+        </FormControl>
 
-        {/*Employee rank select dropdown field on form */}
-        <label htmlFor="rank">Rank</label>
-        <select name="rank" required value={formData.rank} onChange={handleInputChange}>
-          <option value="">&nbsp;</option>
-          <option value="Intern">Intern</option>
-          <option value="Part-Timer">Part-Timer</option>
-          <option value="Employee">Employee</option>
-          <option value="Leader">Leader</option>
-          <option value="Boss">Boss</option>
-        </select>
+        {/* Employee rank select dropdown field on form */}
+        <FormControl id="rank" isRequired mt={4}>
+          <FormLabel>Rank</FormLabel>
+          <Select name="rank" value={formData.rank} onChange={handleInputChange}>
+            <option value="">&nbsp;</option>
+            <option value="Intern">Intern</option>
+            <option value="Part-Timer">Part-Timer</option>
+            <option value="Employee">Employee</option>
+            <option value="Leader">Leader</option>
+            <option value="Boss">Boss</option>
+          </Select>
+        </FormControl>
 
-        {/*Employee status select dropdown field on form */}
-        <label htmlFor="status">Status</label>
-        <select name="status" required value={formData.status} onChange={handleInputChange}>
-          <option value="">&nbsp;</option>
-          <option value="0">Dead</option>
-          <option value="1">Alive</option>
-        </select>
+        {/* Employee status select dropdown field on form */}
+        <FormControl id="status" isRequired mt={4}>
+          <FormLabel>Status</FormLabel>
+          <Select name="status" value={formData.status} onChange={handleInputChange}>
+            <option value="">&nbsp;</option>
+            <option value="0">Dead</option>
+            <option value="1">Alive</option>
+          </Select>
+        </FormControl>
 
-        <button type="submit">Create Employee</button>
-      </form>
+        <Box mt={4}>
+          <Button colorScheme="red" type="submit">
+            Create Employee
+          </Button>
+        </Box>
+      </Box>
     </>
   );
 }
+
 
 export default CreateEmployee;

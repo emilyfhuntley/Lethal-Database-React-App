@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useLocation } from "react-router-dom";
+import { Button, Box, FormControl, FormLabel, Input, Heading, NumberInput, NumberInputField, NumberInputStepper, NumberIncrementStepper, NumberDecrementStepper, Select, Text } from '@chakra-ui/react';
 
 const UpdateMoon = () => {
   const { id } = useParams();
@@ -67,34 +68,44 @@ const UpdateMoon = () => {
   };
 
   return (
-    <div>
-      <h2>Update Moon</h2>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>Name</label>
-          <input
+    <Box p={4}>
+      <Heading as="h2" size="md" mb={4}>Update Moon</Heading>
+      <Box as="form" onSubmit={handleSubmit}>
+        {/* Moon Name Input field on form */}
+        <FormControl id="name" isRequired>
+          <FormLabel>Name</FormLabel>
+          <Input
             type="text"
             name="name"
             onChange={handleInputChange}
             required
             defaultValue={prevMoon.name}
           />
-        </div>
-        <div>
-          <label>Visit Cost</label>
-          <input
-            type="number"
-            name="visitCost"
-            min="0"
-            onChange={handleInputChange}
-            required
-            defaultValue={prevMoon.visitCost}
-          />
-        </div>
-        <div>
-          <label>Risk Level</label>
-          <select
-            type="text"
+        </FormControl>
+
+        {/* Value Input field on form */}
+        <FormControl id="visitCost" isRequired mt={4}>
+          <FormLabel>Visit Cost</FormLabel>
+          <NumberInput 
+          min={0} 
+          defaultValue= {prevMoon.visitCost}
+          onChange={(valueString) => handleInputChange({ target: { name: 'visitCost', value: valueString } })} // Handler for when value field value changes. Convert from number to event object
+          >
+        <NumberInputField 
+          name="visitCost"
+          required 
+        />
+          <NumberInputStepper>
+            <NumberIncrementStepper />
+            <NumberDecrementStepper />
+          </NumberInputStepper>
+        </NumberInput>
+        </FormControl>
+
+        {/* Risk Level dropdown field on form */}
+        <FormControl id="riskLevel" isRequired mt={4}>
+          <FormLabel>Risk Level</FormLabel>
+          <Select
             name="riskLevel"
             onChange={handleInputChange}
             defaultValue={prevMoon.riskLevel}
@@ -107,16 +118,20 @@ const UpdateMoon = () => {
             <option value="A">A</option>
             <option value="S+">S+</option>
             <option value="S++">S++</option>
-          </select>
-        </div>
-        <button type="button" onClick={() => navigate("/moons")}>
-          Cancel
-        </button>
-        <button type="submit">Update</button>
-      </form>
-    </div>
+          </Select>
+        </FormControl>
+
+        <Box mt={4} display="flex" justifyContent="space-between">
+          <Button colorScheme="gray" onClick={() => navigate("/moons")}>
+            Cancel
+          </Button>
+          <Button colorScheme="blue" type="submit">
+            Update
+          </Button>
+        </Box>
+      </Box>
+    </Box>
   );
 };
 
 export default UpdateMoon;
-

@@ -3,37 +3,39 @@
 //Based on and adapted from the OSU CS340 React Starter App code provided:
 //Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
 
-import { Link } from "react-router-dom";
-import { MdLocalConvenienceStore } from "react-icons/md";
+import { Link as RouterLink} from "react-router-dom";
+import { Box, Flex, Heading, Image, Link as ChakraLink } from "@chakra-ui/react";
 
 const Navbar = () => {
   return (
-    <header>
-      <div>
-      <Link to="/">
-    <img src="/lethal-company-steamdb.png" alt="Lethal Company Icon" />
-  </Link>
-      </div>
-      <h1>Lethal Database</h1>
-      <nav>
-        <a> <Link to="/">Home</Link> </a> |
+    <Box as="header" py={4} px={8}>
+      <Flex align="center" justify="space-between">
+        <ChakraLink as={RouterLink} to="/">
+          <Image src="/lethal-company-steamdb.png" alt="Lethal Company Icon" boxSize="50px" />
+        </ChakraLink>
+        <Box mr={30}> 
+          <Heading as="h1" size="lg">Lethal Database</Heading>
+        </Box>
+      <Flex as="nav" gap={4}>
+        <ChakraLink as={RouterLink} to="/">Home</ChakraLink>
 
-        <a> <Link to="/employees">Employees</Link> </a> |
+        <ChakraLink as={RouterLink} to="/employees">Employees</ChakraLink>
 
-        <a>   <Link to="/monsters">Monsters</Link> </a> |
+        <ChakraLink as={RouterLink} to="/monsters">Monsters</ChakraLink>
 
-        <a>   <Link to="/lootitems">Loot Items</Link> </a> |
+        <ChakraLink as={RouterLink} to="/lootitems">Loot Items</ChakraLink>
 
-        <a>   <Link to="/moons">Moons</Link> </a> |
+        <ChakraLink as={RouterLink} to="/moons">Moons</ChakraLink>
 
-        <a>   <Link to="/trips">Trips</Link> </a> |
+        <ChakraLink as={RouterLink} to="/trips">Trips</ChakraLink>
 
-        <a>   <Link to="/tripshasmonsters">TripsHasMonsters</Link> </a> |
+        <ChakraLink as={RouterLink} to="/tripshasmonsters">TripsHasMonsters</ChakraLink>
 
-        <a>   <Link to="/tripshaslootitems">TripsHasLootItems</Link> </a> |
+        <ChakraLink as={RouterLink} to="/tripshaslootitems">TripsHasLootItems</ChakraLink>
 
-      </nav>
-    </header>
+        </Flex>
+      </Flex>
+      </Box>
   );
 };
 

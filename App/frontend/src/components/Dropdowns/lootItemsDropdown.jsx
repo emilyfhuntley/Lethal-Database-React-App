@@ -10,7 +10,7 @@
 
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-
+import { Button, Box, Checkbox, Flex, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';
 const LootItemsDropdown = ({ onChange, defaultValue }) => {
   // declare state variable for lootItems and setLootItems to update state variable. Initialize as an empty array.
   const [lootItems, setLootItems] = useState([]);
@@ -23,6 +23,7 @@ const LootItemsDropdown = ({ onChange, defaultValue }) => {
         const URL = import.meta.env.VITE_API_URL + 'lootitems';
         const response = await axios.get(URL);
         // If the form was filled out previously, this will fill in the previously selected loot items and its quantity
+        console.log('defaultValueLootItems:', defaultValue);
         if (defaultValue) {
           // iterate through array of previous items and update previously selected loot items objects and add checked properties (checkbox selected) and quantity from defaultItem 
           const lootItemsWithChecked = response.data.map(item => {
@@ -95,34 +96,37 @@ const LootItemsDropdown = ({ onChange, defaultValue }) => {
   };
 
   return (
-    <div>
-      <h4>Select Loot Items</h4>
-      {/*Iterate through each lootItem and display a checkbox for each lootItem for user to select */} 
+    <Box>
+      <Heading as="h4" size="md" mb={4}>Select Loot Items</Heading>
+      {/* Iterate through each lootItem and display a checkbox for each lootItem for user to select */}
       {lootItems.map((lootItem) => (
-        <div key={lootItem.lootItemID}>
-          <input
-            type="checkbox"
+        <Flex key={lootItem.lootItemID} mb={2} align="center">
+          <Checkbox
             value={lootItem.lootItemID}
-            checked={lootItem.checked}
+            isChecked={lootItem.checked}
             onChange={(event) => handleLootItemChange(event, lootItem)}
-          />
-          {/*Display quantity input field only when the associated lootItem has been selected.  */} 
-          {lootItem.name}
+          >
+            {lootItem.name}
+          </Checkbox>
+          {/* Display quantity input field only when the associated lootItem has been selected */}
           {lootItem.checked && (
-            <label>
+            <FormLabel ml={2} mb={0} display="flex" alignItems="center">
               , Quantity:
-              <input
+              <Input
                 type="number"
                 min="1"
-                required
+                
                 value={lootItem.quantity}
                 onChange={(event) => handleQuantityChange(event, lootItem)}
+                size="sm"
+                width="auto"
+                ml={2}
               />
-            </label>
+            </FormLabel>
           )}
-        </div>
+        </Flex>
       ))}
-    </div>
+    </Box>
   );
 };
 

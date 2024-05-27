@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { Button, Box, FormControl, FormLabel, Input, Heading, NumberInput, NumberInputField, NumberInputStepper, NumberIncrementStepper, NumberDecrementStepper, Select, Text } from '@chakra-ui/react';
 
 function CreateLootItem() {
   const navigate = useNavigate();
@@ -67,50 +68,70 @@ function CreateLootItem() {
 
   return (
     <>
-      <h2>Create Loot Item</h2>
-      <form onSubmit={handleSubmit}>
+      <Heading as="h2" size="md" mb={4}>Create Loot Item</Heading>
+      <Box as="form" onSubmit={handleSubmit}>
 
-        {/*Loot Item Name Input field on form */}
-        <label htmlFor="name">Name</label>
-        <input
-          type="text"
-          name="name"
-          required
-          defaultValue={formData.name} // set value to location stored in formData state variable
-          onChange={handleInputChange} // Handler for when input field value changes
-        />
+        {/* Loot Item Name Input field on form */}
+        <FormControl id="name" isRequired>
+          <FormLabel>Name</FormLabel>
+          <Input
+            type="text"
+            name="name"
+            defaultValue={formData.name} // set value to location stored in formData state variable
+            onChange={handleInputChange} // Handler for when input field value changes
+            required
+          />
+        </FormControl>
 
-        {/*Value Input field on form */}
-        <label htmlFor="value">Value</label>
-        <input
-          type="number"
-          name="value"
-          min="0"
-          required
+        {/* Value Input field on form */}
+        <FormControl id="value" isRequired mt={4}>
+          <FormLabel>Value</FormLabel>
+          <NumberInput 
+          min={0} 
           defaultValue={formData.value} // set value to location stored in formData state variable
-          onChange={handleInputChange} // Handler for when input field value changes
+          onChange={(valueString) => handleInputChange({ target: { name: 'value', value: valueString } })} // Handler for when value field value changes. Convert from number to event object
+          >
+        <NumberInputField 
+          name="value"
+          required 
         />
+          <NumberInputStepper>
+            <NumberIncrementStepper />
+            <NumberDecrementStepper />
+          </NumberInputStepper>
+        </NumberInput>
+        </FormControl>
 
         {/* Weight Input field on form */}
-        <label htmlFor="weight">Weight</label>
-        <input
-          type="number"
-          name="weight"
-          min="0"
-          required
-          value={formData.weight} // set value to location stored in formData state variable
-          onChange={handleInputChange} // Handler for when input field value changes
-        />
+        <FormControl id="weight" isRequired mt={4}>
+          <FormLabel>Weight</FormLabel>
+          <Input
+            type="number"
+            name="weight"
+            min="0"
+            value={formData.weight} // set value to location stored in formData state variable
+            onChange={handleInputChange} // Handler for when input field value changes
+            required
+          />
+        </FormControl>
 
         {/* Action Input field on form */}
-        <label htmlFor="action">Action</label>
-        <input 
-          type="text" 
-          name="action" 
-          value={formData.action}  // set value to location stored in formData state variable
-          onChange={handleInputChange} /> {/* Handler for when input field value changes */}
-        <button type="submit">Create Loot Item</button>
-      </form>
+        <FormControl id="action" mt={4}>
+          <FormLabel>Action</FormLabel>
+          <Input 
+            type="text" 
+            name="action" 
+            value={formData.action}  // set value to location stored in formData state variable
+            onChange={handleInputChange} // Handler for when input field value changes
+          />
+        </FormControl>
+
+        <Box mt={4}>
+          <Button colorScheme="red" type="submit">
+            Create Loot Item
+          </Button>
+        </Box>
+      </Box>
     </>
   );
 }

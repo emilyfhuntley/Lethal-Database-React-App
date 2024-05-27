@@ -8,9 +8,7 @@ import { useState, useEffect } from "react";
 import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./TripsHasLootItemsTableRow";
 import axios from "axios";
-
-// Chakra UI Components
-import { Table, Thead, Tbody, Tfoot, Tr, Th} from '@chakra-ui/react'
+import { Box, Heading, Table, Thead, Tbody, Tr, Th, TableContainer } from "@chakra-ui/react";
 
 const TripsHasLootItemsTable = () => {
   const [tripshaslootitems, setTripsHasLootItems] = useState([]);
@@ -31,33 +29,35 @@ const TripsHasLootItemsTable = () => {
   }, []);
 
   return (
-    <div>
-      <h2>TripsHasLootItems Table</h2>
+    <Box p={4}>
+          <Heading as="h2" size="md" mb={4}>TripsHasLootItems Table</Heading>
       {tripshaslootitems.length === 0 ? (
         <div>
           <RiCreativeCommonsZeroFill size={70} color="#ccc" />
           <p>No trips loot items in TripsHasLootItems found.</p>
         </div>
       ) : (
-        <Table>
-          <Thead>
-            <Tr>
+        <TableContainer>
+          <Table variant='simple'>
+            <Thead>
+              <Tr>
               <Th>Trip Loot Item ID</Th>
               <Th>Trip Details</Th>
               <Th>Loot Name</Th>
               <Th>Quantity</Th>
-              {/* <Th>Edit</Th>
-              <Th>Delete</Th> */}
-            </Tr>
-          </Thead>
-          <Tbody>
+              {/* <th>Edit</th>
+              <th>Delete</th> */}
+              </Tr>
+            </Thead>
+            <Tbody>
             {tripshaslootitems.map((tripshaslootitems) => (
               <TableRow key={tripshaslootitems.id} tripshaslootitems={tripshaslootitems} fetchTripsHasLootItems={fetchTripsHasLootItems} />
             ))}
-          </Tbody>
-        </Table>
+            </Tbody>
+          </Table>
+        </TableContainer>
       )}
-    </div>
+     </Box>
   );
 };
 

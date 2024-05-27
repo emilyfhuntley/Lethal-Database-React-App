@@ -1,10 +1,15 @@
 //Citation for the following function SearchBar:
 //Date: 05/16/2024
-//Copied and Adapted from:
+// onChange handler copied and Adapted from:
 //Source URL: https://salehmubashar.com/blog/create-a-search-bar-in-react-js
 
+//Date: 05/26/2024
+// Styling for Search Bar adapted from:
+// https://v2.chakra-ui.com/docs/components/heading
+// https://v2.chakra-ui.com/docs/components/input
+
 import { React, useState } from "react";
-import TextField from "@mui/material/TextField";
+import { Box, Input, Heading } from "@chakra-ui/react";
 
 // SearchBar takes inputText (the text typed in the search bar) and setInputText updates this state on the TripsPage
 function SearchBar({ inputText, setInputText }) {
@@ -17,20 +22,17 @@ function SearchBar({ inputText, setInputText }) {
   };
 
   return (
-    <div className="main">
-      <h2>Employee Search</h2>
-      <div className="search">
-        <TextField
-          id="outlined-basic"
-          variant="outlined"
-          fullWidth
-          label="Enter the first and/or last name of employee" //Set placeholder text
-          value={inputText} // pass user input text in search bar for display
-          onChange={inputHandler} // event handler for when a change in search bar is done
+    <Box p={4}>
+      <Heading as="h2" size="md" mb={4}>Employee Search</Heading>
+        <Input
+          type="text"
+          value={inputText}
+          onChange={inputHandler}
+          placeholder="Enter the first and/or last name of employee"
         />
-      </div>
-    </div>
+    </Box>
   );
 }
+
 
 export default SearchBar;

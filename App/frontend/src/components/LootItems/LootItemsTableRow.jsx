@@ -7,6 +7,7 @@ import axios from "axios";
 import { BsTrash } from "react-icons/bs";
 import { BiEditAlt } from "react-icons/bi";
 import { useNavigate } from "react-router-dom";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
 /* eslint-disable react/prop-types */
 const TableRow = ({ lootItem, fetchLootItems }) => {
@@ -34,19 +35,19 @@ const TableRow = ({ lootItem, fetchLootItems }) => {
   };
 
   return (
-    <tr key={lootItem.lootItemID}> {/*Display values from lootItems object in state variable passed in from LootItemsTable  */}
-      <td>{lootItem.lootItemID}</td>
-      <td>{lootItem.name}</td>
-      <td>{lootItem.value}</td>
-      <td>{lootItem.weight}</td>
-      <td>{lootItem.action}</td>
-      <td>
+    <Tr key={lootItem.lootItemID}> {/*Display values from lootItems object in state variable passed in from LootItemsTable  */}
+      <Td>{lootItem.lootItemID}</Td>
+      <Td>{lootItem.name}</Td>
+      <Td>{lootItem.value}</Td>
+      <Td>{lootItem.weight}</Td>
+      <Td>{lootItem.action}</Td>
+      <Td>
         <BiEditAlt onClick={handleEdit} size={25} style={{ cursor: "pointer" }} />
-      </td>
-      <td>
+        </Td>
+      <Td>
         <BsTrash onClick={deleteRow} size={25} style={{ cursor: "pointer" }} />
-      </td>
-    </tr>
+        </Td>
+      </Tr>
   );
 };
 

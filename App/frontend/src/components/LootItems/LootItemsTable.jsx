@@ -7,9 +7,7 @@ import { useState, useEffect } from "react";
 import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./LootItemsTableRow";
 import axios from "axios";
-
-// Chakra UI Components
-import { Table, Thead, Tbody, Tfoot, Tr, Th} from '@chakra-ui/react'
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
 const LootItemsTable = () => {
   // set state variable for loot items and its set function
@@ -32,36 +30,38 @@ const LootItemsTable = () => {
   }, []);
 
   return (
-    <div>
-      <h2>Loot Items Table</h2>
+    <Box p={4}>
+      <Heading as="h2" size="md" mb={4}>Loot Items  Table</Heading>
       {lootItems.length === 0 ? ( // if no loot items found in database, display message stating data wasn't found
         <div>
           <RiCreativeCommonsZeroFill size={70} color="#ccc" />
           <p>No loot items in LootItems found.</p>
         </div>
       ) : ( // if at least one loot item from database was found
-        <Table>
-          <Thead>
+      <TableContainer>
+        <Table variant='simple'>
+        <Thead>
             {/*Create table headers for data to display on LootItems page */}
             <Tr>
-              <Th>Loot Item ID</Th>
-              <Th>Name</Th>
-              <Th>Value</Th>
-              <Th>Weight (lbs)</Th>
-              <Th>Action</Th>
-              <Th>Edit</Th>
-              <Th>Delete</Th>
-            </Tr>
-          </Thead>
-          <Tbody>
+            <Th>Loot Item ID</Th>
+            <Th>Name</Th>
+            <Th>Value</Th>
+            <Th>Weight (lbs)</Th>
+            <Th>Action</Th>
+            <Th>Edit</Th>
+            <Th>Delete</Th>
+              </Tr>
+            </Thead>
+            <Tbody>
             {/*Iterate though each item in the lootItems state variable and pass current iteration of lootItem and fetchLootItems function*/}
             {lootItems.map((lootItem) => (
               <TableRow key={lootItem.id} lootItem={lootItem} fetchLootItems={fetchLootItems} />
             ))}
           </Tbody>
-        </Table>
+          </Table>
+          </TableContainer>
       )}
-    </div>
+    </Box>
   );
 };
 

@@ -7,6 +7,7 @@ import axios from "axios";
 import { BsTrash } from "react-icons/bs";
 import { BiEditAlt } from "react-icons/bi";
 import { useNavigate } from "react-router-dom";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
 // Chakra UI Components
 import { Table, Thead, Tbody, Tfoot, Tr, Th} from '@chakra-ui/react'
@@ -38,18 +39,18 @@ const TableRow = ({ tripshaslootitems, fetchTripsHasLootItems}) => {
   };
 
   return (
-    <tr key={tripshaslootitems.tripLootItemID}>
-      <td>{tripshaslootitems.tripLootItemID}</td>
-      <td>{tripshaslootitems.trip}</td>
-      <td>{tripshaslootitems.name}</td>
-      <td>{tripshaslootitems.quantity}</td>
+    <Tr key={tripshaslootitems.tripLootItemID}>
+      <Td>{tripshaslootitems.tripLootItemID}</Td>
+      <Td>{tripshaslootitems.trip}</Td>
+      <Td>{tripshaslootitems.name}</Td>
+      <Td>{tripshaslootitems.quantity}</Td>
       {/* <td>
         <BiEditAlt onClick={handleEdit} size={25} style={{ cursor: "pointer" }} />
       </td>
       <td>
         <BsTrash onClick={deleteRow} size={25} style={{ cursor: "pointer" }} />
       </td> */}
-    </tr>
+    </Tr>
   );
 };
 

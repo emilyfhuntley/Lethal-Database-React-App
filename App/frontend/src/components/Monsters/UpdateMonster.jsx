@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useLocation } from "react-router-dom";
+import { Button, Box, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';
 
 const UpdateMonster = () => {
   const { id } = useParams();
@@ -74,67 +75,75 @@ const UpdateMonster = () => {
   }, [prevMonster, formData]);
 
   return (
-    <div>
-      <h2>Update Monster</h2>
-      <form onSubmit={handleSubmit}>
+    <Box p={4}>
+      <Heading as="h2" size="md" mb={4}>Update Monster</Heading>
+      <Box as="form" onSubmit={handleSubmit}>
 
-        {/*Monster Species Input field on form */}
-        <div>
-          <label>Species</label>
-          <input
+        {/* Monster Species Input field on form */}
+        <FormControl id="species" isRequired>
+          <FormLabel>Species</FormLabel>
+          <Input
             type="text"
             name="species"
             onChange={handleInputChange} // Handler for when input field value changes
-            required
             defaultValue={prevMonster.species} // set value to species stored in formData state variable
+            required
           />
-        </div>
+        </FormControl>
 
-        {/*Killable dropdown field on form */}
-        <div>
-        <label htmlFor="killable">Killable</label>
-        <select name="killable" 
-          required 
-          value={formData.killable} // set value to killable stored in formData state variable
-          onChange={handleInputChange}> {/* Handler for when select field value changes */}
-          <option value="">&nbsp;</option>
-          <option value="0">No</option>
-          <option value="1">Yes</option>
-        </select>
-        </div>
+        {/* Killable dropdown field on form */}
+        <FormControl id="killable" isRequired mt={4}>
+          <FormLabel>Killable</FormLabel>
+          <Select 
+            name="killable" 
+            value={formData.killable} // set value to killable stored in formData state variable
+            onChange={handleInputChange} // Handler for when select field value changes
+            required
+          >
+            <option value="">&nbsp;</option>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </Select>
+        </FormControl>
 
-        {/*Monster location Input field on form */}
-        <div>
-          <label>Location</label>
-          <input
+        {/* Monster location Input field on form */}
+        <FormControl id="location" isRequired mt={4}>
+          <FormLabel>Location</FormLabel>
+          <Input
             type="text"
             name="location"
             onChange={handleInputChange} // Handler for when input field value changes
             defaultValue={prevMonster.location} // set value to location stored in formData state variable
             required
           />
-        </div>
+        </FormControl>
 
-        <div>
-        <label htmlFor="hostile">Hostile</label>
-        <select name="hostile" 
-          value={formData.hostile} // set value to hostile stored in formData state variable
-          onChange={handleInputChange} // Handler for when select field value changes
-          required> 
-          <option value="">&nbsp;</option>
-          <option value="0">No</option>
-          <option value="1">Yes</option>
-        </select>
-        </div>
+        {/* Hostile dropdown field on form */}
+        <FormControl id="hostile" isRequired mt={4}>
+          <FormLabel>Hostile</FormLabel>
+          <Select 
+            name="hostile" 
+            value={formData.hostile} // set value to hostile stored in formData state variable
+            onChange={handleInputChange} // Handler for when select field value changes
+            required
+          >
+            <option value="">&nbsp;</option>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </Select>
+        </FormControl>
 
-        <button type="button" onClick={() => navigate("/monsters")}>
-          Cancel
-        </button>
-        <button type="submit">Update</button>
-      </form>
-    </div>
+        <Box mt={4} display="flex" justifyContent="space-between">
+          <Button colorScheme="gray" onClick={() => navigate("/monsters")}>
+            Cancel
+          </Button>
+          <Button colorScheme="blue" type="submit">
+            Update
+          </Button>
+        </Box>
+      </Box>
+    </Box>
   );
 };
 
 export default UpdateMonster;
-

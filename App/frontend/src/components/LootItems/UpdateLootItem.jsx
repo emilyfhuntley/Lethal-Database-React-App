@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useLocation } from "react-router-dom";
+import { Button, Box, FormControl, FormLabel, Input, Heading, NumberInput, NumberInputField, NumberInputStepper, NumberIncrementStepper, NumberDecrementStepper, Select, Text } from '@chakra-ui/react';
 
 const UpdateLootItem = () => {
   const { id } = useParams();
@@ -69,36 +70,45 @@ const UpdateLootItem = () => {
   };
 
   return (
-    <div>
-      <h2>Update Loot Item</h2>
-      <form onSubmit={handleSubmit}>
-        {/*Loot Item Name Input field on form */}
-        <div>
-          <label>Name</label>
-          <input
+    <Box p={4}>
+      <Heading as="h2" size="md" mb={4}>Update Loot Item</Heading>
+      <Box as="form" onSubmit={handleSubmit}>
+        
+        {/* Loot Item Name Input field on form */}
+        <FormControl id="name" isRequired>
+          <FormLabel>Name</FormLabel>
+          <Input
             type="text"
             name="name"
             onChange={handleInputChange} // Handler for when input field value changes
             required
             defaultValue={prevLootItem.name} // set value to location stored in formData state variable
           />
-        </div>
+        </FormControl>
 
-        {/*Value Input field on form */}
-        <div>
-          <label>Value</label>
-          <input
-            type="number"
-            name="value"
-            min="0"
-            onChange={handleInputChange} // Handler for when input field value changes
-            required
-            defaultValue={prevLootItem.value} // set value to location stored in formData state variable
-          />
-        </div>
-        <div>
-          <label>Weight</label>
-          <input
+        {/* Value Input field on form */}
+        <FormControl id="value" isRequired mt={4}>
+          <FormLabel>Value</FormLabel>
+          <NumberInput 
+          min={0} 
+          defaultValue={formData.value} // set value to location stored in formData state variable
+          onChange={(valueString) => handleInputChange({ target: { name: 'value', value: valueString } })} // Handler for when value field value changes. Convert from number to event object
+          >
+        <NumberInputField 
+          name="value"
+          required 
+        />
+          <NumberInputStepper>
+            <NumberIncrementStepper />
+            <NumberDecrementStepper />
+          </NumberInputStepper>
+        </NumberInput>
+        </FormControl>
+
+        {/* Weight Input field on form */}
+        <FormControl id="weight" isRequired mt={4}>
+          <FormLabel>Weight</FormLabel>
+          <Input
             type="number"
             name="weight"
             min="0"
@@ -106,24 +116,30 @@ const UpdateLootItem = () => {
             defaultValue={prevLootItem.weight} // set value to location stored in formData state variable
             required
           />
-        </div>
-        <div>
-          <label>Action</label>
-          <input
+        </FormControl>
+
+        {/* Action Input field on form */}
+        <FormControl id="action" mt={4}>
+          <FormLabel>Action</FormLabel>
+          <Input
             type="text"
             name="action"
             onChange={handleInputChange} // Handler for when input field value changes
             defaultValue={prevLootItem.action} // set value to location stored in formData state variable
           />
-        </div>
-        <button type="button" onClick={() => navigate("/lootitems")}>
-          Cancel
-        </button>
-        <button type="submit">Update</button>
-      </form>
-    </div>
+        </FormControl>
+
+        <Box mt={4} display="flex" justifyContent="space-between">
+          <Button colorScheme="gray" onClick={() => navigate("/lootitems")}>
+            Cancel
+          </Button>
+          <Button colorScheme="blue" type="submit">
+            Update
+          </Button>
+        </Box>
+      </Box>
+    </Box>
   );
 };
 
 export default UpdateLootItem;
-

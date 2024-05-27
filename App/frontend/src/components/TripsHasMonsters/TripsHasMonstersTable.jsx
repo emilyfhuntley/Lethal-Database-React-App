@@ -7,16 +7,14 @@ import { useState, useEffect } from "react";
 import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./TripsHasMonstersTableRow";
 import axios from "axios";
-
-// Chakra UI Components
-import { Table, Thead, Tbody, Tfoot, Tr, Th} from '@chakra-ui/react'
+import { Box, Heading, Table, Thead, Tbody, Tr, Th, TableContainer } from "@chakra-ui/react";
 
 const TripsHasMonstersTable = () => {
   const [tripshasmonsters, setTripsHasMonsters] = useState([]);
 
   const fetchTripsHasMonsters = async () => {
     try {
-      const URL = import.meta.env.VITE_API_URL + "tripshasmonsters";
+      const URL = import.meta.env.VITE_API_URL + "tripshasmonsters/";
       const response = await axios.get(URL);
       setTripsHasMonsters(response.data);
 
@@ -34,33 +32,39 @@ const TripsHasMonstersTable = () => {
   }, []);
 
   return (
-    <div>
-      <h2>TripsHasMonsters Table</h2>
+    <Box p={4}>
+      <Heading as="h2" size="md" mb={4}>TripsHasMonsters Table</Heading>
       {tripshasmonsters.length === 0 ? (
-        <div>
+        <Box textAlign="center" py={4}>
           <RiCreativeCommonsZeroFill size={70} color="#ccc" />
-          <p>No tripshasmonsters in tripshasmonsters found.</p>
-        </div>
+          <p>No tripshasmonsters found.</p>
+        </Box>
       ) : (
-        <Table>
-          <Thead>
-            <Tr>
-              <Th>TripsHasMonsters ID</Th>
-              <Th>Trip Details</Th>
-              <Th>Monster Species</Th>
-              <Th>Killed</Th>
-              {/* <Th>Edit</Th>
-              <Th>Delete</Th> */}
-            </Tr>
-          </Thead>
-          <Tbody>
-            {tripshasmonsters.map((tripshasmonsters) => (
-              <TableRow key={tripshasmonsters.id} tripshasmonsters={tripshasmonsters} fetchTripsHasMonsters={fetchTripsHasMonsters} />
-            ))}
-          </Tbody>
-        </Table>
+        <TableContainer>
+          <Table variant='simple'>
+            <Thead>
+              <Tr>
+                <Th>TripsHasMonsters ID</Th>
+                <Th>Trip Details</Th>
+                <Th>Monster Species</Th>
+                <Th>Killed</Th>
+                {/*<Th>Edit</Th>
+                <Th>Delete</Th>*/}
+              </Tr>
+            </Thead>
+            <Tbody>
+              {tripshasmonsters.map((tripshasmonsters) => (
+                <TableRow 
+                  key={tripshasmonsters.tripMonsterID}
+                  tripshasmonsters={tripshasmonsters} 
+                  fetchTripsHasMonsters={fetchTripsHasMonsters} 
+                />
+              ))}
+            </Tbody>
+          </Table>
+        </TableContainer>
       )}
-    </div>
+    </Box>
   );
 };
 

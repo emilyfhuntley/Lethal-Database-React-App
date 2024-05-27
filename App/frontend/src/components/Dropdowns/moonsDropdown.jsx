@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { Button, Box, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';
 
 // defaultValue is the moon used by default when updating a trip if previously selected
 const MoonsDropdown = ({ onChange, defaultValue }) => {
@@ -43,15 +44,15 @@ const MoonsDropdown = ({ onChange, defaultValue }) => {
   };
 
   return (
-    <select onChange={handleChange} value={selectedMoonID} required>
-      <option value="">Select a Moon</option>
-      {moons.map((moon) => (
-        <option key={moon.moonID} value={moon.moonID}>
-          {moon.name}
-        </option>
-      ))}
-    </select>
+    <FormControl isRequired>
+      <Select placeholder="Select a Moon" onChange={handleChange} value={selectedMoonID}>
+        {moons.map((moon) => (
+          <option key={moon.moonID} value={moon.moonID}>
+            {moon.name}
+          </option>
+        ))}
+      </Select>
+    </FormControl>
   );
 };
-
 export default MoonsDropdown;

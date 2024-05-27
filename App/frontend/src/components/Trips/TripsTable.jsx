@@ -7,9 +7,7 @@ import { useState, useEffect } from "react";
 import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./TripsTableRow";
 import axios from "axios";
-
-// Chakra UI Components
-import { Table, Thead, Tbody, Tfoot, Tr, Th} from '@chakra-ui/react'
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
 // import searchText as a prop for search bar
 const TripsTable = ({ searchText }) => {
@@ -42,45 +40,47 @@ const TripsTable = ({ searchText }) => {
   const displayTrips = searchText ? filteredTrips : trips;
 
   return (
-    <div>
-      <h2>Trips Table</h2>
+    <Box p={4}>
+      <Heading as="h2" size="md" mb={4}>Trips Table</Heading>
       {trips.length === 0 ? (
         <div>
           <RiCreativeCommonsZeroFill size={70} color="#ccc" />
           <p>No trips found.</p>
         </div>
       ) : (
-        <Table>
-          <Thead>
+        <TableContainer>
+        <Table variant='simple'>
+        <Thead>
             {/*Create table headers for data to display on trips page */}
             <Tr>
-              <Th>Trip ID</Th>
-              <Th>Date</Th>
-              <Th>quotaMet</Th>
-              <Th>Employee</Th>
-              <Th>Moon</Th>
-              <Th>Weather</Th>
-              <Th>Loot Collected</Th>
-              <Th>Monsters Seen</Th>
-              <Th>Edit</Th>
-              <Th>Delete</Th>
-            </Tr>
-          </Thead>
-          <Tbody>
+            <Th>Trip ID</Th>
+            <Th>Date</Th>
+            <Th>quota Met</Th>
+            <Th>Employee</Th>
+            <Th>Moon</Th>
+            <Th>Weather</Th>
+            <Th>Loot Collected</Th>
+            <Th>Monsters Seen</Th>
+            <Th>Edit</Th>
+            <Th>Delete</Th>
+              </Tr>
+            </Thead>
+            <Tbody>
             {/*Search bar handling.  */}
             {displayTrips.length === 0 ? (
               <Tr>
-                <Td colSpan="10">The employee searched for was not found in the Trips table.</Td>
-              </Tr>
+                <td colSpan="10">The employee searched for was not found in the Trips table.</td>
+                </Tr>
             ) : (
               displayTrips.map((trip) => (
                 <TableRow key={trip.id} trip={trip} fetchTrips={fetchTrips} />
               ))
             )}
           </Tbody>
-        </Table>
+          </Table>
+          </TableContainer>
       )}
-    </div>
+    </Box>
   );
 };
 

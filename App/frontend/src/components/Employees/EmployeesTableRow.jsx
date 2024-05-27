@@ -8,6 +8,7 @@ import axios from "axios";
 import { BsTrash } from "react-icons/bs";
 import { BiEditAlt } from "react-icons/bi";
 import { useNavigate } from "react-router-dom";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
 /* eslint-disable react/prop-types */
 const TableRow = ({ employee, fetchEmployees }) => {
@@ -40,21 +41,21 @@ const TableRow = ({ employee, fetchEmployees }) => {
     0: "Dead",
     1: "Alive"
   };
-  
+ 
   return (
-    <tr key={employee.employeeID}> {/*Display values from employee object in state variable passed in from EmployeesTable  */}
-      <td>{employee.employeeID}</td>
-      <td>{employee.firstName}</td>
-      <td>{employee.lastName}</td>
-      <td>{employee.rank}</td>
-      <td>{statusMapping[employee.status]}</td>
-      <td>
+    <Tr key={employee.employeeID}>  {/*Display values from employee object in state variable passed in from EmployeesTable  */}
+      <Td>{employee.employeeID}</Td>
+      <Td>{employee.firstName}</Td>
+      <Td>{employee.lastName}</Td>
+      <Td>{employee.rank}</Td>
+      <Td>{statusMapping[employee.status]}</Td>
+      <Td>
         <BiEditAlt onClick={handleEdit} size={25} style={{ cursor: "pointer" }} />
-      </td>
-      <td>
+      </Td>
+      <Td>
         <BsTrash onClick={deleteRow} size={25} style={{ cursor: "pointer" }} />
-      </td>
-    </tr>
+      </Td>
+    </Tr>
   );
 };
 

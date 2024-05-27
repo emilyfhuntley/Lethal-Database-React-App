@@ -10,6 +10,7 @@
 
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { Button, Box, Checkbox, Flex, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';
 
 const MonstersDropdown = ({ onChange, defaultValue }) => {
   // declare state variable for monsters and setMonsters to update state variable. Initialize as an empty array.
@@ -22,7 +23,7 @@ const MonstersDropdown = ({ onChange, defaultValue }) => {
       try {
         const URL = import.meta.env.VITE_API_URL + 'monsters';
         const response = await axios.get(URL);
-        
+        console.log('defaultValueMonsters:', defaultValue);
         // If the form was filled out previously, this will fill in the previously selected monsters and its killed status
         if (defaultValue) {
           // iterate through array of previous monsters and update previously selected monster objects and add checked properties (checkbox selected) and killed status from defaultMonster 
@@ -31,7 +32,7 @@ const MonstersDropdown = ({ onChange, defaultValue }) => {
             return { 
               ...item, 
               checked: defaultMonster ? true : false, // if defaultMonster is true, set checked property to true. Set false otherwise
-              killed: defaultMonster ? defaultMonster.killed : false // if defaultMonster is true, set killed status property to status associated with that monster object. Set false otherwise
+              killed: defaultMonster ? !!defaultMonster.killed : false  // if defaultMonster is true, set killed status property to status associated with that monster object. Set false otherwise
             };
           });
           // Update state variable array 
@@ -91,32 +92,32 @@ const MonstersDropdown = ({ onChange, defaultValue }) => {
   };
 
   return (
-    <div>
-      <h4>Select Monsters</h4>
-      {/*Iterate through each monster and display a checkbox for each monster for user to select */} 
+    <Box>
+      <Heading as="h4" size="md" mb={4}>Select Monsters</Heading>
+      {/* Iterate through each monster and display a checkbox for each monster for user to select */}
       {monsters.map((monster) => (
-        <div key={monster.monsterID}>
-          <input
-            type="checkbox"
+        <Flex key={monster.monsterID} mb={2} align="center">
+          <Checkbox
             value={monster.monsterID}
-            checked={monster.checked}
+            isChecked={monster.checked}
             onChange={(event) => handleMonsterChange(event, monster)}
-          />
-          {/*Display killed checkbox only when the associated monster has been selected.  */} 
-          {monster.species}
+          >
+            {monster.species}
+          </Checkbox>
+          {/* Display killed checkbox only when the associated monster has been selected */}
           {monster.checked && (
-            <label>
+            <FormLabel ml={2} mb={0} display="flex" alignItems="center">
               , Killed:
-              <input
-                type="checkbox"
-                checked={monster.killed}
+              <Checkbox
+                isChecked={monster.killed}
                 onChange={(event) => handleKilledChange(event, monster)}
+                ml={2}
               />
-            </label>
+            </FormLabel>
           )}
-        </div>
+        </Flex>
       ))}
-    </div>
+    </Box>
   );
 };
 

@@ -7,24 +7,25 @@ import { Routes, Route, Link } from "react-router-dom";
 import CreateTripsHasMonsters from "../components/TripsHasMonsters/CreateTripsHasMonsters";
 import TripsHasMonstersTable from "../components/TripsHasMonsters/TripsHasMonstersTable";
 import UpdateTripsHasMonsters from "../components/TripsHasMonsters/UpdateTripsHasMonsters";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
 function TripsHasMonstersPage() {
   return (
-    <div>
-      <h1>TripsMonsters Intersection Page</h1>
-      <nav>
+    <Box p={4}>
+            <Heading as="h1" size="lg" mb={4}>TripsMonsters Intersection Page</Heading>
+      {/*<nav>*/}
 
           {/* <a> <Link to="/tripshasmonsters">TripsMonsters Table</Link> </a> | */}
 
           {/* <a> <Link to="/tripshasmonsters/add">Add TripsMonsters</Link> </a> | */}
 
-      </nav>
+      {/*</nav>*/}
       <Routes>
         <Route path="/" element={<TripsHasMonstersTable />} />
         <Route path="/add" element={<CreateTripsHasMonsters />} />
         <Route path="/edit/:id" element={<UpdateTripsHasMonsters />} />
       </Routes>
-    </div>
+      </Box>
   );
 }
 
