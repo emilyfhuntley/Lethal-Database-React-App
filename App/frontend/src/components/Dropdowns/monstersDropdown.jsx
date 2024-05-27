@@ -32,7 +32,7 @@ const MonstersDropdown = ({ onChange, defaultValue }) => {
             return { 
               ...item, 
               checked: defaultMonster ? true : false, // if defaultMonster is true, set checked property to true. Set false otherwise
-              killed: defaultMonster ? defaultMonster.killed : false // if defaultMonster is true, set killed status property to status associated with that monster object. Set false otherwise
+              killed: defaultMonster ? !!defaultMonster.killed : false  // if defaultMonster is true, set killed status property to status associated with that monster object. Set false otherwise
             };
           });
           // Update state variable array 
@@ -109,7 +109,7 @@ const MonstersDropdown = ({ onChange, defaultValue }) => {
             <FormLabel ml={2} mb={0} display="flex" alignItems="center">
               , Killed:
               <Checkbox
-                checked={monster.killed}
+                isChecked={monster.killed}
                 onChange={(event) => handleKilledChange(event, monster)}
                 ml={2}
               />
