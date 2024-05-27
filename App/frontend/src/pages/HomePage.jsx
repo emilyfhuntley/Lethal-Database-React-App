@@ -15,7 +15,6 @@ function HomePage() {
       <Image
         src="/lethal-company-lethal-company-dance.gif"
         alt="Lethal Company Dancing GIF"
-        
         mb={5}
         mx="auto"
       />

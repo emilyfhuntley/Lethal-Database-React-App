@@ -8,3 +8,21 @@ html {
 html li {
   list-style-type: none;
 }
+body{
+  text-shadow: 0 0 5px #00ff00;
+}
+
+ /*Background and repeating linear gradient intended to mimic old-school
+ monitors, adapted from this example written by Chris Coyier on 9/11/2018,
+ retrieved 5/27/2024:
+ https://css-tricks.com/old-timey-terminal-styling/  */ 
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.10), rgba(0, 0, 0, 0.0) 0.15%, transparent 0.15%, transparent 0.3%);
+  pointer-events: none; /* To allow clicking through the overlay */
+}

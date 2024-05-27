@@ -1,18 +1,23 @@
 import { extendTheme } from "@chakra-ui/react";
-import '@fontsource-variable/sixtyfour';
-import '@fontsource-variable/workbench';
+// import { radial } from "@chakra-ui/theme-tools";
+import '@fontsource/workbench';
+import '@fontsource/sixtyfour';
+import '@fontsource/dotgothic16';
 
 export const customTheme = extendTheme({
   styles: {
     global: {
       body: {
-        backgroundColor: "#333333",
+        background: "radial-gradient(#009600, black)",
         color: "#00ff00"
       },
-      fonts: {
-        heading: `'Sixtyfour Variable', monospace`,
-        body: `'Sixtyfour Variable', monospace,`
-      },
+      // fonts: {
+      //   heading: `'Sixtyfour', monospace`,
+      //   body: `'Sixtyfour', monospace,`
+      // },
+      // heading: {
+      //   textShadow: 0 0 5px #C8C8C8;
+      // },
       table: {
         borderCollapse: "collapse",
         width: "100%",
@@ -20,7 +25,6 @@ export const customTheme = extendTheme({
         color: "#00ff00",
       },
       th: {
-        backgroundColor: "#444444",
         color: "#00ff00",
         padding: "0.5em",
         border: "1px solid #555555",
@@ -30,7 +34,7 @@ export const customTheme = extendTheme({
         border: "1px solid #555555",
       },
       'thead th': {
-        backgroundColor: "#555555",
+        backgroundColor: "#00cc00",
         color: "#00ff00",
         fontWeight: "bold",
       },
@@ -41,5 +45,9 @@ export const customTheme = extendTheme({
         backgroundColor: "#2b2b2b",
       },
     },
+  },
+  fonts: {
+    heading: `'Sixtyfour', monospace`,
+    body: `'DotGothic16', sans-serif`
   }
 });

@@ -9,10 +9,6 @@ import { BiEditAlt } from "react-icons/bi";
 import { useNavigate } from "react-router-dom";
 import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
-// Chakra UI Components
-import { Table, Thead, Tbody, Tfoot, Tr, Th} from '@chakra-ui/react'
-
-
 /* eslint-disable react/prop-types */
 const TableRow = ({ tripshaslootitems, fetchTripsHasLootItems}) => {
   // Hook that allows us to navigate programmatically
