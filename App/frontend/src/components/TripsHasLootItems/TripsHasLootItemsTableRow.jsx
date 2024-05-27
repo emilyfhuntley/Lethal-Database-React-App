@@ -8,6 +8,10 @@ import { BsTrash } from "react-icons/bs";
 import { BiEditAlt } from "react-icons/bi";
 import { useNavigate } from "react-router-dom";
 
+// Chakra UI Components
+import { Table, Thead, Tbody, Tfoot, Tr, Th} from '@chakra-ui/react'
+
+
 /* eslint-disable react/prop-types */
 const TableRow = ({ tripshaslootitems, fetchTripsHasLootItems}) => {
   // Hook that allows us to navigate programmatically

@@ -8,6 +8,9 @@ import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./TripsHasMonstersTableRow";
 import axios from "axios";
 
+// Chakra UI Components
+import { Table, Thead, Tbody, Tfoot, Tr, Th} from '@chakra-ui/react'
+
 const TripsHasMonstersTable = () => {
   const [tripshasmonsters, setTripsHasMonsters] = useState([]);
 
@@ -39,23 +42,23 @@ const TripsHasMonstersTable = () => {
           <p>No tripshasmonsters in tripshasmonsters found.</p>
         </div>
       ) : (
-        <table>
-          <thead>
-            <tr>
-              <th>TripsHasMonsters ID</th>
-              <th>Trip Details</th>
-              <th>Monster Species</th>
-              <th>Killed</th>
-              {/* <th>Edit</th>
-              <th>Delete</th> */}
-            </tr>
-          </thead>
-          <tbody>
+        <Table>
+          <Thead>
+            <Tr>
+              <Th>TripsHasMonsters ID</Th>
+              <Th>Trip Details</Th>
+              <Th>Monster Species</Th>
+              <Th>Killed</Th>
+              {/* <Th>Edit</Th>
+              <Th>Delete</Th> */}
+            </Tr>
+          </Thead>
+          <Tbody>
             {tripshasmonsters.map((tripshasmonsters) => (
               <TableRow key={tripshasmonsters.id} tripshasmonsters={tripshasmonsters} fetchTripsHasMonsters={fetchTripsHasMonsters} />
             ))}
-          </tbody>
-        </table>
+          </Tbody>
+        </Table>
       )}
     </div>
   );

@@ -8,6 +8,9 @@ import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./LootItemsTableRow";
 import axios from "axios";
 
+// Chakra UI Components
+import { Table, Thead, Tbody, Tfoot, Tr, Th} from '@chakra-ui/react'
+
 const LootItemsTable = () => {
   // set state variable for loot items and its set function
   const [lootItems, setLootItems] = useState([]);
@@ -37,26 +40,26 @@ const LootItemsTable = () => {
           <p>No loot items in LootItems found.</p>
         </div>
       ) : ( // if at least one loot item from database was found
-        <table>
-          <thead>
+        <Table>
+          <Thead>
             {/*Create table headers for data to display on LootItems page */}
-            <tr>
-              <th>Loot Item ID</th>
-              <th>Name</th>
-              <th>Value</th>
-              <th>Weight (lbs)</th>
-              <th>Action</th>
-              <th>Edit</th>
-              <th>Delete</th>
-            </tr>
-          </thead>
-          <tbody>
+            <Tr>
+              <Th>Loot Item ID</Th>
+              <Th>Name</Th>
+              <Th>Value</Th>
+              <Th>Weight (lbs)</Th>
+              <Th>Action</Th>
+              <Th>Edit</Th>
+              <Th>Delete</Th>
+            </Tr>
+          </Thead>
+          <Tbody>
             {/*Iterate though each item in the lootItems state variable and pass current iteration of lootItem and fetchLootItems function*/}
             {lootItems.map((lootItem) => (
               <TableRow key={lootItem.id} lootItem={lootItem} fetchLootItems={fetchLootItems} />
             ))}
-          </tbody>
-        </table>
+          </Tbody>
+        </Table>
       )}
     </div>
   );

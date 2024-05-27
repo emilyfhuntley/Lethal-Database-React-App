@@ -8,6 +8,9 @@ import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./MonstersTableRow";
 import axios from "axios";
 
+// Chakra UI Components
+import { Table, Thead, Tbody, Tfoot, Tr, Th} from '@chakra-ui/react'
+
 const MonstersTable = () => {
   // set state variable for monsters and its set function
   const [monsters, setMonsters] = useState([]);
@@ -37,26 +40,26 @@ const MonstersTable = () => {
           <p>No monsters in Monsters found.</p>
         </div>
       ) : ( // if at least one monster from database was found
-        <table>
-          <thead>
+        <Table>
+          <Thead>
             {/*Create table headers for data to display on monsters page */}
-            <tr>
-              <th>Monster ID</th>
-              <th>Species</th>
-              <th>Killable</th>
-              <th>Location</th>
-              <th>Hostile</th>
-              <th>Edit</th>
-              <th>Delete</th>
-            </tr>
-          </thead>
-          <tbody>
+            <Tr>
+              <Th>Monster ID</Th>
+              <Th>Species</Th>
+              <Th>Killable</Th>
+              <Th>Location</Th>
+              <Th>Hostile</Th>
+              <Th>Edit</Th>
+              <Th>Delete</Th>
+            </Tr>
+          </Thead>
+          <Tbody>
             {/*Iterate though each monster in the monster state variable and pass current iteration of monster and fetchMonsters function*/}
             {monsters.map((monster) => (
               <TableRow key={monster.id} monster={monster} fetchMonsters={fetchMonsters} />
             ))}
-          </tbody>
-        </table>
+          </Tbody>
+        </Table>
       )}
     </div>
   );
