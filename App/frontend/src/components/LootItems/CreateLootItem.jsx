@@ -6,7 +6,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { Button, Box, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';
+import { Button, Box, FormControl, FormLabel, Input, Heading, NumberInput, NumberInputField, NumberInputStepper, NumberIncrementStepper, NumberDecrementStepper, Select, Text } from '@chakra-ui/react';
 
 function CreateLootItem() {
   const navigate = useNavigate();
@@ -86,14 +86,20 @@ function CreateLootItem() {
         {/* Value Input field on form */}
         <FormControl id="value" isRequired mt={4}>
           <FormLabel>Value</FormLabel>
-          <Input
-            type="number"
-            name="value"
-            min="0"
-            defaultValue={formData.value} // set value to location stored in formData state variable
-            onChange={handleInputChange} // Handler for when input field value changes
-            required
-          />
+          <NumberInput 
+          min={0} 
+          defaultValue={formData.value} // set value to location stored in formData state variable
+          onChange={(valueString) => handleInputChange({ target: { name: 'value', value: valueString } })} // Handler for when value field value changes. Convert from number to event object
+          >
+        <NumberInputField 
+          name="value"
+          required 
+        />
+          <NumberInputStepper>
+            <NumberIncrementStepper />
+            <NumberDecrementStepper />
+          </NumberInputStepper>
+        </NumberInput>
         </FormControl>
 
         {/* Weight Input field on form */}

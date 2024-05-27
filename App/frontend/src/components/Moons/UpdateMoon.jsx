@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useLocation } from "react-router-dom";
-import { Button, Box, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';
+import { Button, Box, FormControl, FormLabel, Input, Heading, NumberInput, NumberInputField, NumberInputStepper, NumberIncrementStepper, NumberDecrementStepper, Select, Text } from '@chakra-ui/react';
 
 const UpdateMoon = () => {
   const { id } = useParams();
@@ -83,17 +83,23 @@ const UpdateMoon = () => {
           />
         </FormControl>
 
-        {/* Visit Cost Input field on form */}
+        {/* Value Input field on form */}
         <FormControl id="visitCost" isRequired mt={4}>
           <FormLabel>Visit Cost</FormLabel>
-          <Input
-            type="number"
-            name="visitCost"
-            min="0"
-            onChange={handleInputChange}
-            required
-            defaultValue={prevMoon.visitCost}
-          />
+          <NumberInput 
+          min={0} 
+          defaultValue= {prevMoon.visitCost}
+          onChange={(valueString) => handleInputChange({ target: { name: 'visitCost', value: valueString } })} // Handler for when value field value changes. Convert from number to event object
+          >
+        <NumberInputField 
+          name="visitCost"
+          required 
+        />
+          <NumberInputStepper>
+            <NumberIncrementStepper />
+            <NumberDecrementStepper />
+          </NumberInputStepper>
+        </NumberInput>
         </FormControl>
 
         {/* Risk Level dropdown field on form */}
