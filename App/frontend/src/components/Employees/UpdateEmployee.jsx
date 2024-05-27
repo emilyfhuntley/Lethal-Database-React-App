@@ -8,6 +8,7 @@ import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useLocation } from "react-router-dom";
+import { Button, Box, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';
 
 const UpdateEmployee = () => {
   const { id } = useParams();
@@ -70,71 +71,68 @@ const UpdateEmployee = () => {
   };
 
   return (
-    <div>
-      <h2>Update Employee</h2>
-      <form onSubmit={handleSubmit}>
-
-        {/*Employee firstName Input field on form */}
-        <div>
-          <label>First Name:</label>
-          <input
+    <Box p={4}>
+      <Heading as="h2" size="md" mb={4}>Update Employee</Heading>
+      <Box as="form" onSubmit={handleSubmit}>
+        
+        {/* Employee firstName Input field on form */}
+        <FormControl id="firstName" isRequired>
+          <FormLabel>First Name</FormLabel>
+          <Input
             type="text"
             name="firstName"
-            onChange={handleInputChange} // Handler for when input field value changes
-            required
-            defaultValue={prevEmployee.firstName} // set value to firstName stored in formData state variable
+            defaultValue={prevEmployee.firstName}
+            onChange={handleInputChange}
           />
-        </div>
+        </FormControl>
 
-        {/*Employee lastName Input field on form */}
-        <div>
-          <label>Last Name:</label>
-          <input
+        {/* Employee lastName Input field on form */}
+        <FormControl id="lastName" isRequired mt={4}>
+          <FormLabel>Last Name</FormLabel>
+          <Input
             type="text"
             name="lastName"
-            onChange={handleInputChange} // Handler for when input field value changes
-            required
-            defaultValue={prevEmployee.lastName}  // set value to lastName stored in formData state variable
+            defaultValue={prevEmployee.lastName}
+            onChange={handleInputChange}
           />
-        </div>
+        </FormControl>
 
-        {/*Employee rank select dropdown field on form */}
-        <div>
-        <label htmlFor="rank">Rank</label>
-          <select name="rank" 
-          value={formData.rank} // set value to rank stored in formData state variable
-          onChange={handleInputChange} // Handler for when input field value changes
-          required>
+        {/* Employee rank select dropdown field on form */}
+        <FormControl id="rank" isRequired mt={4}>
+          <FormLabel>Rank</FormLabel>
+          <Select name="rank" value={formData.rank} onChange={handleInputChange}>
             <option value="">&nbsp;</option>
             <option value="Intern">Intern</option>
             <option value="Part-Timer">Part-Timer</option>
             <option value="Employee">Employee</option>
             <option value="Leader">Leader</option>
             <option value="Boss">Boss</option>
-          </select>
-        </div>
+          </Select>
+        </FormControl>
 
-        {/*Employee status select dropdown field on form */}
-        <div>
-        <label htmlFor="status">Status</label>
-        <select name="status" 
-        value={formData.status} // set value to status stored in formData state variable
-        onChange={handleInputChange}  // Handler for when input field value changes
-        required>
-          <option value="">&nbsp;</option>
-          <option value="0">Dead</option>
-          <option value="1">Alive</option>
-        </select>
-        
-        </div>
-        <button type="button" onClick={() => navigate("/employees")}>
-          Cancel
-        </button>
-        <button type="submit">Update</button>
-      </form>
-    </div>
+        {/* Employee status select dropdown field on form */}
+        <FormControl id="status" isRequired mt={4}>
+          <FormLabel>Status</FormLabel>
+          <Select name="status" value={formData.status} onChange={handleInputChange}>
+            <option value="">&nbsp;</option>
+            <option value="0">Dead</option>
+            <option value="1">Alive</option>
+          </Select>
+        </FormControl>
+
+        <Box mt={4} display="flex" justifyContent="space-between">
+          <Button colorScheme="gray" onClick={() => navigate("/employees")}>
+            Cancel
+          </Button>
+          <Button colorScheme="blue" type="submit">
+            Update
+          </Button>
+        </Box>
+      </Box>
+    </Box>
   );
-};
+}
+
 
 export default UpdateEmployee;
 

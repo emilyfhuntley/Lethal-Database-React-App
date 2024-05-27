@@ -7,6 +7,7 @@ import axios from "axios";
 import { BsTrash } from "react-icons/bs";
 import { BiEditAlt } from "react-icons/bi";
 import { useNavigate } from "react-router-dom";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
 /* eslint-disable react/prop-types */
 const TableRow = ({ moon, fetchMoons }) => {
@@ -36,18 +37,18 @@ const TableRow = ({ moon, fetchMoons }) => {
   };
 
   return (
-    <tr key={moon.moonID}> {/*Display values from moon object in state variable passed in from MoonsTable  */}
-      <td>{moon.moonID}</td>
-      <td>{moon.name}</td>
-      <td>{moon.visitCost}</td>
-      <td>{moon.riskLevel}</td>
-      <td>
+    <Tr key={moon.moonID}> {/*Display values from moon object in state variable passed in from MoonsTable  */}
+      <Td>{moon.moonID}</Td>
+      <Td>{moon.name}</Td>
+      <Td>{moon.visitCost}</Td>
+      <Td>{moon.riskLevel}</Td>
+      <Td>
         <BiEditAlt onClick={handleEdit} size={25} style={{ cursor: "pointer" }} />
-      </td>
-      <td>
+        </Td>
+      <Td>
         <BsTrash onClick={deleteRow} size={25} style={{ cursor: "pointer" }} />
-      </td>
-    </tr>
+        </Td>
+      </Tr>
   );
 };
 

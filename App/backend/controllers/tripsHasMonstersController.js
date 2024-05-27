@@ -35,11 +35,11 @@ const getTripsHasMonsters = async (req, res) => {
     const query = 
     `SELECT TripsHasMonsters.tripMonsterID,
     CONCAT(Trips.tripID, ': ', Moons.name, ', ', Trips.date) AS trip,
-      Monsters.species,
-      CASE TripsHasMonsters.killed
-        WHEN 1 THEN 'Yes'
-        WHEN 0 THEN 'No'
-      END AS killed
+    Monsters.species,
+    CASE TripsHasMonsters.killed
+      WHEN 1 THEN 'Yes'
+      WHEN 0 THEN 'No'
+    END AS killed
     FROM TripsHasMonsters
     LEFT JOIN Trips ON TripsHasMonsters.tripID = Trips.tripID 
     INNER JOIN Moons ON Trips.moonID = Moons.moonID 

@@ -7,22 +7,27 @@ import { Routes, Route, Link } from "react-router-dom";
 import CreateLootItem from "../components/LootItems/CreateLootItem";
 import LootItemsTable from "../components/LootItems/LootItemsTable";
 import UpdateLootItem from "../components/LootItems/UpdateLootItem";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
 function LootItemsPage() {
   return (
-    <div>
-      <h1>Loot Items Page</h1>
-      <nav>
-          <a>  <Link to="/lootitems">Loot Items Table</Link> </a> |
+    <Box p={4}>
+      <Heading as="h1" size="lg" mb={4}>Loot Items Page</Heading>
+      <Flex as="nav" justify="center" mb={4}>
 
-          <a><Link to="/lootitems/add">Add Loot Item</Link> </a> |
-      </nav>
+      <ChakraLink as={Link} to="/lootitems" mr={2}>
+      Loot Items Table
+        </ChakraLink>
+          <ChakraLink as={Link} to="/lootitems/add" mr={2}>
+          Add Loot Items
+        </ChakraLink>
+      </Flex>
       <Routes>
         <Route path="/" element={<LootItemsTable />} />
         <Route path="/add" element={<CreateLootItem />} />
         <Route path="/edit/:id" element={<UpdateLootItem />} />
       </Routes>
-    </div>
+      </Box>
   );
 }
 

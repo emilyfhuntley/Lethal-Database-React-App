@@ -7,24 +7,26 @@ import { Routes, Route, Link } from "react-router-dom";
 import CreateMoon from "../components/Moons/CreateMoon";
 import MoonsTable from "../components/Moons/MoonsTable";
 import UpdateMoon from "../components/Moons/UpdateMoon";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
 
 function MoonsPage() {
   return (
-    <div>
-      <h1>Moons Page</h1>
-      <nav>
-
-      <a> <Link to="/moons">Moons Table</Link> </a> |
-
-      <a> <Link to="/moons/add">Add Moon</Link> </a> |
-
-      </nav>
+    <Box p={4}>
+      <Heading as="h1" size="lg" mb={4}>Moons Page</Heading>
+      <Flex as="nav" justify="center" mb={4}>
+      <ChakraLink as={Link} to="/moons" mr={2}>
+      Moons Table
+        </ChakraLink>
+          <ChakraLink as={Link} to="/moons/add" mr={2}>
+          Add Moons
+        </ChakraLink>
+      </Flex>
       <Routes>
         <Route path="/" element={<MoonsTable />} />
         <Route path="/add" element={<CreateMoon />} />
         <Route path="/edit/:id" element={<UpdateMoon />} />
       </Routes>
-    </div>
+      </Box>
   );
 }
 

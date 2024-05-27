@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import axios from 'axios';
+import { Button, Box, Text } from '@chakra-ui/react';
 
 const ResetButton = () => {
   // set state variable for resetStatus and its set function. Initialize to null.  
@@ -27,13 +28,13 @@ const ResetButton = () => {
   };
 
   return (
-    <div>
-      <button type="button" onClick={handleClick}>
+    <Box textAlign="center" mt={4}>
+      <Button colorScheme="red" onClick={handleClick}>
         Reset Database
-      </button>
+      </Button>
       {/* If resetStatus is not null (reset was either a success or failure), display the success or failure string under resetDatabase button */}
-      {resetStatus && <p>{resetStatus}</p>} 
-    </div>
+      {resetStatus && <Text mt={2}>{resetStatus}</Text>} 
+    </Box>
   );
 };
 

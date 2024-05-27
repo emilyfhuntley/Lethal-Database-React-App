@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { Button, Box, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';
 
 function CreateMoon() {
   const navigate = useNavigate();
@@ -64,45 +65,58 @@ function CreateMoon() {
 
   return (
     <>
-      <h2>Create Moon</h2> 
-      <form onSubmit={handleSubmit}>
-        {/*Moon Name Input field on form */}
-        <label htmlFor="name">Name</label>
-        <input
-          type="text"
-          name="name"
-          defaultValue={formData.name}
-          onChange={handleInputChange}
-          required
-        />
-        {/*Visit Cost Input field on form */}
-        <label htmlFor="visitCost">Visit Cost</label>
-        <input
-          type="number"
-          name="visitCost"
-          min="0"
-          defaultValue={formData.visitCost || 0} // Use 0 if formData.visitCost is undefined or null
-          onChange={handleInputChange}
-          required
-        />
-        {/*Risk Level dropdown field on form */}
-        <label htmlFor="riskLevel">Risk Level</label>
-        <select
-          name="riskLevel"
-          value={formData.riskLevel}
-          onChange={handleInputChange}
-          required
-        >
-        <option value="">&nbsp;</option>
-        <option value="D">D</option>
-        <option value="C">C</option>
-        <option value="B">B</option>
-        <option value="A">A</option>
-        <option value="S+">S+</option>
-        <option value="S++">S++</option>
-      </select>
-        <button type="submit">Create Moon</button>
-      </form>
+      <Heading as="h2" size="md" mb={4}>Create Moon</Heading> 
+      <Box as="form" onSubmit={handleSubmit}>
+        {/* Moon Name Input field on form */}
+        <FormControl id="name" isRequired>
+          <FormLabel>Name</FormLabel>
+          <Input
+            type="text"
+            name="name"
+            defaultValue={formData.name}
+            onChange={handleInputChange}
+            required
+          />
+        </FormControl>
+
+        {/* Visit Cost Input field on form */}
+        <FormControl id="visitCost" isRequired mt={4}>
+          <FormLabel>Visit Cost</FormLabel>
+          <Input
+            type="number"
+            name="visitCost"
+            min="0"
+            defaultValue={formData.visitCost || 0} // Use 0 if formData.visitCost is undefined or null
+            onChange={handleInputChange}
+            required
+          />
+        </FormControl>
+
+        {/* Risk Level dropdown field on form */}
+        <FormControl id="riskLevel" isRequired mt={4}>
+          <FormLabel>Risk Level</FormLabel>
+          <Select
+            name="riskLevel"
+            value={formData.riskLevel}
+            onChange={handleInputChange}
+            required
+          >
+            <option value="">&nbsp;</option>
+            <option value="D">D</option>
+            <option value="C">C</option>
+            <option value="B">B</option>
+            <option value="A">A</option>
+            <option value="S+">S+</option>
+            <option value="S++">S++</option>
+          </Select>
+        </FormControl>
+
+        <Box mt={4}>
+          <Button colorScheme="red" type="submit">
+            Create Moon
+          </Button>
+        </Box>
+      </Box>
     </>
   );
 }
