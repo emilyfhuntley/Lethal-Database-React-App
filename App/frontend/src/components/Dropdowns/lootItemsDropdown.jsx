@@ -23,6 +23,7 @@ const LootItemsDropdown = ({ onChange, defaultValue }) => {
         const URL = import.meta.env.VITE_API_URL + 'lootitems';
         const response = await axios.get(URL);
         // If the form was filled out previously, this will fill in the previously selected loot items and its quantity
+        console.log('defaultValueLootItems:', defaultValue);
         if (defaultValue) {
           // iterate through array of previous items and update previously selected loot items objects and add checked properties (checkbox selected) and quantity from defaultItem 
           const lootItemsWithChecked = response.data.map(item => {

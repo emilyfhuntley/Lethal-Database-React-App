@@ -311,25 +311,25 @@ const UpdateTrip = () => {
         {/*Use MoonsDropdown component to display moons stored in Moons table in dropdown list */}
         <FormControl mb={4}>
           <FormLabel htmlFor="moonID">Moon</FormLabel>
-          <MoonsDropdown onChange={handleMoonSelect} selectedMoonID={formData.moon_name} />
+          <MoonsDropdown onChange={handleMoonSelect} defaultValue={formData.moon_name} />
         </FormControl>
 
         {/*Use EmployeesDropdown component to display employees stored in Employees table in dropdown list */}
         <FormControl mb={4}>
           <FormLabel htmlFor="employeeID">Employee</FormLabel>
-          <EmployeesDropdown onChange={handleEmployeeSelect} selectedEmployeeID={formData.employee_name} /> 
+          <EmployeesDropdown onChange={handleEmployeeSelect} defaultValue={formData.employee_name} /> 
         </FormControl>
 
         {/*Use LootItemsDropdown component to display loot items as a list of selection options  */}
         <FormControl mb={4}>
           <FormLabel htmlFor="lootItems">Loot Items</FormLabel>
-          <LootItemsDropdown lootItems={formData.lootItems} handleLootItemChange={handleLootItemsSelect} handleQuantityChange={handleInputChange} /> 
+          <LootItemsDropdown onChange={handleLootItemsSelect} defaultValue={formData.lootItems} /> 
         </FormControl>
 
         {/*Use MonstersDropdown component to display monsters as a list of selection options  */}
         <FormControl mb={4}>
           <FormLabel htmlFor="monsters">Monsters</FormLabel>
-          <MonstersDropdown monsters={formData.monsters} handleMonsterChange={handleMonstersSelect} handleKilledChange={handleInputChange} /> 
+          <MonstersDropdown monsters onChange={handleMonstersSelect} defaultValue={formData.monsters} /> 
         </FormControl>
 
         <Button type="button" onClick={() => navigate("/trips")} mr={4}>

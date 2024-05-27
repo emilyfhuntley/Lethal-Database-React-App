@@ -11,6 +11,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Button, Box, Checkbox, Flex, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';
+
 const MonstersDropdown = ({ onChange, defaultValue }) => {
   // declare state variable for monsters and setMonsters to update state variable. Initialize as an empty array.
   const [monsters, setMonsters] = useState([]);
@@ -22,7 +23,7 @@ const MonstersDropdown = ({ onChange, defaultValue }) => {
       try {
         const URL = import.meta.env.VITE_API_URL + 'monsters';
         const response = await axios.get(URL);
-        
+        console.log('defaultValueMonsters:', defaultValue);
         // If the form was filled out previously, this will fill in the previously selected monsters and its killed status
         if (defaultValue) {
           // iterate through array of previous monsters and update previously selected monster objects and add checked properties (checkbox selected) and killed status from defaultMonster 
