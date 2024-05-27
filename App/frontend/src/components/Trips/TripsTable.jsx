@@ -40,7 +40,7 @@ const TripsTable = ({ searchText }) => {
   const displayTrips = searchText ? filteredTrips : trips;
 
   return (
-    <Box p={4}>
+    <Box p={4} maxWidth="90vw">
       <Heading as="h2" size="md" mb={4}>Trips Table</Heading>
       {trips.length === 0 ? (
         <div>
@@ -55,11 +55,11 @@ const TripsTable = ({ searchText }) => {
             <Tr>
             <Th>Trip ID</Th>
             <Th>Date</Th>
-            <Th>quota Met</Th>
+            <Th>Quota Met</Th>
             <Th>Employee</Th>
             <Th>Moon</Th>
             <Th>Weather</Th>
-            <Th>Loot Collected</Th>
+            <Th>Loot Found</Th>
             <Th>Monsters Seen</Th>
             <Th>Edit</Th>
             <Th>Delete</Th>

@@ -16,6 +16,7 @@ const Navbar = () => {
         <Box mr={30}> 
           <Heading as="h1" size="lg">Lethal Database</Heading>
         </Box>
+      </Flex>
       <Flex as="nav" gap={4}>
         <ChakraLink as={RouterLink} to="/">Home</ChakraLink>
 
@@ -33,9 +34,8 @@ const Navbar = () => {
 
         <ChakraLink as={RouterLink} to="/tripshaslootitems">TripsHasLootItems</ChakraLink>
 
-        </Flex>
       </Flex>
-      </Box>
+    </Box>
   );
 };
 

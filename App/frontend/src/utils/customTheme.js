@@ -1,4 +1,4 @@
-import { extendTheme } from "@chakra-ui/react";
+import { Table, Thead, border, extendTheme } from "@chakra-ui/react";
 // import { radial } from "@chakra-ui/theme-tools";
 import '@fontsource/workbench';
 import '@fontsource/sixtyfour';
@@ -8,16 +8,13 @@ export const customTheme = extendTheme({
   styles: {
     global: {
       body: {
-        background: "radial-gradient(#009600, black)",
-        color: "#00ff00"
+        background: "radial-gradient(#007000, black 130%)",
+        color: "#00ff00",
+        // backgroundRepeat: "no-repeat",
+        backgroundSize: "100% 100%",
+        minHeight: "100vh",
+        maxWidth: "90vw",
       },
-      // fonts: {
-      //   heading: `'Sixtyfour', monospace`,
-      //   body: `'Sixtyfour', monospace,`
-      // },
-      // heading: {
-      //   textShadow: 0 0 5px #C8C8C8;
-      // },
       table: {
         borderCollapse: "collapse",
         width: "100%",
@@ -28,10 +25,13 @@ export const customTheme = extendTheme({
         color: "#00ff00",
         padding: "0.5em",
         border: "1px solid #555555",
+        whiteSpace: "wrap",
+        maxWidth: "150px",        
       },
       td: {
         padding: "0.5em",
-        border: "1px solid #555555",
+        border: "2px dotted #00cc00",
+        whiteSpace: "wrap",
       },
       'thead th': {
         backgroundColor: "#00cc00",
@@ -46,8 +46,27 @@ export const customTheme = extendTheme({
       },
     },
   },
+  components: {
+    Button: {
+      variants: {
+        'solid': {
+          bg: '#00ff00',
+          border: '#00ff00 3px',
+          shadow: '0 0 5px #00ff00',
+          // textShadow: '0 0 5px #00ff00'
+        } 
+      }
+    },
+    // Table: {
+    //   simple: {
+    //     Th: {
+    //       fontSize: '400px'
+    //     }
+    //   }
+    // }
+  },
   fonts: {
     heading: `'Sixtyfour', monospace`,
-    body: `'DotGothic16', sans-serif`
+    body: `'DotGothic16', sans-serif`,
   }
 });

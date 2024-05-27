@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { Button, Box, Text } from '@chakra-ui/react';
+import { MdRefresh } from "react-icons/md";
 
 const ResetButton = () => {
   // set state variable for resetStatus and its set function. Initialize to null.  
@@ -29,7 +30,11 @@ const ResetButton = () => {
 
   return (
     <Box textAlign="center" mt={4}>
-      <Button colorScheme="red" onClick={handleClick}>
+      <Button 
+        leftIcon={<MdRefresh />} 
+        onClick={handleClick}
+        variant={'solid'}
+      >
         Reset Database
       </Button>
       {/* If resetStatus is not null (reset was either a success or failure), display the success or failure string under resetDatabase button */}
