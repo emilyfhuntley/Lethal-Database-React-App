@@ -49,7 +49,7 @@ const TripsTable = ({ searchText }) => {
         </div>
       ) : (
         <TableContainer>
-        <Table variant='simple'>
+        <Table variant='simple' maxW='1400px'>
         <Thead>
             {/*Create table headers for data to display on trips page */}
             <Tr>
