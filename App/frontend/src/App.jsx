@@ -14,11 +14,13 @@ import TripsPage from "./pages/TripsPage";
 import TripsHasMonstersPage from "./pages/TripsHasMonstersPage";
 import TripsHasLootItemsPage from "./pages/TripsHasLootItemsPage";
 import Navbar from "./components/navbar/NavBar";
+import { Box } from "@chakra-ui/react";
 
 function App() {
   return (
     <>
       <Navbar />
+      <Box pt="100px" maxW="100%" overflowX="auto">
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/employees/*" element={<EmployeesPage />} />
@@ -29,6 +31,7 @@ function App() {
         <Route path="/tripshasmonsters/*" element={<TripsHasMonstersPage />} />
         <Route path="/tripshaslootitems/*" element={<TripsHasLootItemsPage />} />
       </Routes>
+      </Box>
     </>
   );
 }

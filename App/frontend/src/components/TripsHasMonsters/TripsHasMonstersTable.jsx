@@ -44,7 +44,7 @@ const TripsHasMonstersTable = () => {
           <Table variant='simple'>
             <Thead>
               <Tr>
-                <Th>TripsHasMonsters ID</Th>
+                <Th>Trip Monster ID</Th>
                 <Th>Trip Details</Th>
                 <Th>Monster Species</Th>
                 <Th>Killed</Th>

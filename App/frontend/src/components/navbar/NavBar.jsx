@@ -8,12 +8,12 @@ import { Box, Flex, Heading, Image, Link as ChakraLink } from "@chakra-ui/react"
 
 const Navbar = () => {
   return (
-    <Box as="header" py={4} px={8}>
+    <Box as="header" py={5} px={10} position="fixed" top={0} left={0} right={0} >
       <Flex align="center" justify="space-between">
         <ChakraLink as={RouterLink} to="/">
           <Image src="/lethal-company-steamdb.png" alt="Lethal Company Icon" boxSize="50px" />
         </ChakraLink>
-        <Box mr={30}> 
+        <Box mr={1025}> 
           <Heading as="h1" size="lg">Lethal Database</Heading>
         </Box>
       </Flex>

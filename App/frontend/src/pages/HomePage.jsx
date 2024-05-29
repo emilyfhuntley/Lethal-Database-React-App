@@ -10,7 +10,7 @@ function HomePage() {
   return (
     <Box textAlign="center" py={10}>
       <Heading as="h1" size="xl" mb={10}>
-        Lethal Database
+        Home Page
       </Heading>
       <Image
         src="/lethal-company-lethal-company-dance.gif"
