@@ -20,7 +20,7 @@ function App() {
   return (
     <>
       <Navbar />
-      <Box pt="100px" maxW="100%" overflowX="auto">
+      <Box pt="150px" maxW="100%" overflowX="auto">
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/employees/*" element={<EmployeesPage />} />
