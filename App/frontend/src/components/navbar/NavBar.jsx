@@ -4,11 +4,11 @@
 //Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
 
 import { Link as RouterLink} from "react-router-dom";
-import { Box, Flex, Heading, Image, Link as ChakraLink } from "@chakra-ui/react";
+import { Box, Button, Flex, Heading, Image, Link as ChakraLink } from "@chakra-ui/react";
 
 const Navbar = () => {
   return (
-    <Box as="header" py={5} px={10} position="fixed" top={0} left={0} right={0} >
+    <Box as="header" py={5} px={10} position="fixed" top={0} left={0} right={0}>
       <Flex align="center" justify="space-between">
         <ChakraLink as={RouterLink} to="/">
           <Image src="/lethal-company-steamdb.png" alt="Lethal Company Icon" boxSize="50px" />
@@ -17,22 +17,22 @@ const Navbar = () => {
           <Heading as="h1" size="lg">Lethal Database</Heading>
         </Box>
       </Flex>
-      <Flex as="nav" gap={4}>
-        <ChakraLink as={RouterLink} to="/">Home</ChakraLink>
+      <Flex as="nav" gap={4} my={5}>
+        <Button as={RouterLink} to="/" bg="gray" variant="solid" borderRadius="0">Home</Button>
 
-        <ChakraLink as={RouterLink} to="/employees">Employees</ChakraLink>
+        <Button as={RouterLink} to="/employees" bg="gray" variant="solid" borderRadius="0">Employees</Button>
 
-        <ChakraLink as={RouterLink} to="/monsters">Monsters</ChakraLink>
+        <Button as={RouterLink} to="/monsters" bg="gray" variant="solid" borderRadius="0">Monsters</Button>
 
-        <ChakraLink as={RouterLink} to="/lootitems">Loot Items</ChakraLink>
+        <Button as={RouterLink} to="/lootitems" bg="gray" variant="solid" borderRadius="0">Loot Items</Button>
 
-        <ChakraLink as={RouterLink} to="/moons">Moons</ChakraLink>
+        <Button as={RouterLink} to="/moons" bg="gray" variant="solid" borderRadius="0">Moons</Button>
 
-        <ChakraLink as={RouterLink} to="/trips">Trips</ChakraLink>
+        <Button as={RouterLink} to="/trips" bg="gray" variant="solid" borderRadius="0">Trips</Button>
 
-        <ChakraLink as={RouterLink} to="/tripshasmonsters">TripsHasMonsters</ChakraLink>
+        <Button as={RouterLink} to="/tripshasmonsters" bg="gray" variant="solid" borderRadius="0">TripsHasMonsters</Button>
 
-        <ChakraLink as={RouterLink} to="/tripshaslootitems">TripsHasLootItems</ChakraLink>
+        <Button as={RouterLink} to="/tripshaslootitems"bg="gray" variant="solid" borderRadius="0" >TripsHasLootItems</Button>
 
       </Flex>
     </Box>
