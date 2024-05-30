@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./TripsTableRow";
 import axios from "axios";
-import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer, Text} from "@chakra-ui/react";
 
 // import searchText as a prop for search bar
 const TripsTable = ({ searchText }) => {
@@ -43,11 +43,13 @@ const TripsTable = ({ searchText }) => {
     <Box p={4} maxWidth="90vw">
       <Heading as="h2" size="md" mb={4}>Trips Table</Heading>
       {trips.length === 0 ? (
-        <div>
-          <RiCreativeCommonsZeroFill size={70} color="#ccc" />
-          <p>No trips found.</p>
-        </div>
-      ) : (
+          <Box as="header" py={5} px={10} textAlign="center">
+          <Flex align="center" justify="center" direction="column">
+        <RiCreativeCommonsZeroFill size={70} color="gray" />
+        <Text bg='black' px={4} py={1} mt={5}>No trips in Trips found.</Text>
+        </Flex> 
+        </Box>
+    ): (
         <TableContainer>
         <Table variant='simple' maxW='1400px'>
         <Thead>

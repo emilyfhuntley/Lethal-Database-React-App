@@ -8,7 +8,7 @@ import { useState, useEffect } from "react";
 import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./TripsHasLootItemsTableRow";
 import axios from "axios";
-import { Box, Heading, Table, Thead, Tbody, Tr, Th, TableContainer } from "@chakra-ui/react";
+import { Box, Flex, Heading, Table, Thead, Tbody, Tr, Th, TableContainer, Text } from "@chakra-ui/react";
 
 const TripsHasLootItemsTable = () => {
   const [tripshaslootitems, setTripsHasLootItems] = useState([]);
@@ -32,11 +32,13 @@ const TripsHasLootItemsTable = () => {
     <Box p={4}>
           <Heading as="h2" size="md" mb={4}>TripsHasLootItems Table</Heading>
       {tripshaslootitems.length === 0 ? (
-        <div>
-          <RiCreativeCommonsZeroFill size={70} color="#ccc" />
-          <p>No trips loot items in TripsHasLootItems found.</p>
-        </div>
-      ) : (
+          <Box as="header" py={5} px={10} textAlign="center">
+          <Flex align="center" justify="center" direction="column">
+        <RiCreativeCommonsZeroFill size={70} color="gray" />
+        <Text bg='black' px={4} py={1} mt={5}>No items in TripsHasLootItems found.</Text>
+        </Flex> 
+        </Box>
+    ) : (
         <TableContainer>
           <Table variant='simple'>
             <Thead>

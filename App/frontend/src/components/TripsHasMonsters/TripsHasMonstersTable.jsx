@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./TripsHasMonstersTableRow";
 import axios from "axios";
-import { Box, Heading, Table, Thead, Tbody, Tr, Th, TableContainer } from "@chakra-ui/react";
+import { Box, Heading, Flex, Table, Thead, Tbody, Tr, Th, TableContainer, Text } from "@chakra-ui/react";
 
 const TripsHasMonstersTable = () => {
   const [tripshasmonsters, setTripsHasMonsters] = useState([]);
@@ -35,11 +35,13 @@ const TripsHasMonstersTable = () => {
     <Box p={4}>
       <Heading as="h2" size="md" mb={4}>TripsHasMonsters Table</Heading>
       {tripshasmonsters.length === 0 ? (
-        <Box textAlign="center" py={4}>
-          <RiCreativeCommonsZeroFill size={70} color="#ccc" />
-          <p>No tripshasmonsters found.</p>
+          <Box as="header" py={5} px={10} textAlign="center">
+          <Flex align="center" justify="center" direction="column">
+        <RiCreativeCommonsZeroFill size={70} color="gray" />
+        <Text bg='black' px={4} py={1} mt={5}>No entries in TripsHasMonsters found.</Text>
+        </Flex> 
         </Box>
-      ) : (
+    ) : (
         <TableContainer>
           <Table variant='simple'>
             <Thead>

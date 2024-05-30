@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./MoonsTableRow";
 import axios from "axios";
-import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer, Text} from "@chakra-ui/react";
 
 const MoonsTable = () => {
   // set state variable for moons and its set function
@@ -33,11 +33,13 @@ const MoonsTable = () => {
     <Box p={4}>
       <Heading as="h2" size="md" mb={4}>Moons Table</Heading>
       {moons.length === 0 ? ( // if no moons found in database, display message stating data wasn't found
-        <div>
-          <RiCreativeCommonsZeroFill size={70} color="#ccc" />
-          <p>No moon in Moons found.</p>
-        </div>
-      ) : ( // if at least one moon from database was found
+          <Box as="header" py={5} px={10} textAlign="center">
+          <Flex align="center" justify="center" direction="column">
+        <RiCreativeCommonsZeroFill size={70} color="gray" />
+        <Text bg='black' px={4} py={1} mt={5}>No moons in Moons found.</Text>
+        </Flex> 
+        </Box>
+    ) : ( // if at least one moon from database was found
       <TableContainer>
         <Table variant='simple'>
         <Thead>
