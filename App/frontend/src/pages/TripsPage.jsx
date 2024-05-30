@@ -25,7 +25,6 @@ function TripsPage() {
           Trips Table
         </Button>
       )}
-      
       {location.pathname === "/trips" && (<Button as={Link} to="/trips/add" mr={2}>
           Add Trips
         </Button>
