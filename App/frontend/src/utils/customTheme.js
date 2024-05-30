@@ -52,7 +52,7 @@ export const customTheme = extendTheme({
         'solid': {
           bg: '#00ff00',
           border: '#00ff00 3px',
-          // shadow: '0 0 5px #00ff00',
+          borderShadow: '0 0 5px #00ff00',
           // textShadow: '0 0 5px #00ff00'
         } 
       }
