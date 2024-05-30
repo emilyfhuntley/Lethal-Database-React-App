@@ -150,10 +150,10 @@ const UpdateMonster = () => {
         </FormControl>
 
         <Box mt={4} display="flex" justifyContent="space-between">
-          <Button colorScheme="gray" onClick={() => navigate("/monsters")}>
+          <Button _hover={{ bg: "#7cfc7c" }} onClick={() => navigate("/monsters")}>
             Cancel
           </Button>
-          <Button colorScheme="blue" type="submit">
+          <Button _hover={{ bg: "#7cfc7c" }} type="submit">
             Update
           </Button>
         </Box>

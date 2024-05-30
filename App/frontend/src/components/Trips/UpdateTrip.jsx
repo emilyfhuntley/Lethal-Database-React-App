@@ -354,10 +354,10 @@ const UpdateTrip = () => {
           <MonstersDropdown monsters onChange={handleMonstersSelect} defaultValue={formData.monsters} /> 
         </FormControl>
 
-        <Button type="button" onClick={() => navigate("/trips")} mr={4}>
+        <Button type="button" _hover={{ bg: "#7cfc7c" }} onClick={() => navigate("/trips")} mr={4}>
           Cancel
         </Button>
-        <Button type="submit" colorScheme="teal">Update</Button>
+        <Button type="submit" _hover={{ bg: "#7cfc7c" }}>Update</Button>
       </form>
     </Box>
   );

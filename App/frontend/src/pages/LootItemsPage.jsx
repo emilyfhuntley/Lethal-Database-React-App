@@ -19,12 +19,12 @@ function LootItemsPage() {
       <Flex as="nav" justify="center" mb={4}>
 
       {(location.pathname == "/lootitems/add" || location.pathname.startsWith( "/lootitems/edit/"))  && (
-        <Button as={Link} to="/lootitems" mr={2} leftIcon={<BiTable />}>
+        <Button as={Link} to="/lootitems" mr={2} leftIcon={<BiTable />} _hover={{ bg: "#7cfc7c" }}>
           Loot Items Table
         </Button>
       )}
       
-      {location.pathname === "/lootitems" && (<Button as={Link} to="/lootitems/add" mr={2} leftIcon={<BiPlus />}>
+      {location.pathname === "/lootitems" && (<Button as={Link} to="/lootitems/add" mr={2} leftIcon={<BiPlus />} _hover={{ bg: "#7cfc7c" }}>
           Add Loot Items
         </Button>
       )}

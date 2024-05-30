@@ -18,12 +18,12 @@ function EmployeesPage() {
       <Heading as="h1" size="lg" mb={4}>Employees Page</Heading>
       <Flex as="nav" justify="center" mb={4}>
       {(location.pathname == "/employees/add" || location.pathname.startsWith( "/employees/edit/"))  && (
-        <Button as={Link} to="/employees" mr={2} leftIcon={<BiTable />}>
+        <Button as={Link} to="/employees" mr={2} leftIcon={<BiTable />} _hover={{ bg: "#7cfc7c" }}>
           Employees Table
         </Button>
       )}
       
-      {location.pathname === "/employees" && (<Button as={Link} to="/employees/add" mr={2} leftIcon={<BiPlus />}>
+      {location.pathname === "/employees" && (<Button as={Link} to="/employees/add" mr={2} leftIcon={<BiPlus />} _hover={{ bg: "#7cfc7c" }}>
           Add Employees
         </Button>
       )}

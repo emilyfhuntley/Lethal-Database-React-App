@@ -131,10 +131,10 @@ const UpdateEmployee = () => {
         </FormControl>
 
         <Box mt={4} display="flex" justifyContent="space-between">
-          <Button colorScheme="gray" onClick={() => navigate("/employees")}>
+          <Button onClick={() => navigate("/employees")} _hover={{ bg: "#7cfc7c" }}>
             Cancel
           </Button>
-          <Button colorScheme="blue" type="submit">
+          <Button _hover={{ bg: "#7cfc7c" }} type="submit">
             Update
           </Button>
         </Box>

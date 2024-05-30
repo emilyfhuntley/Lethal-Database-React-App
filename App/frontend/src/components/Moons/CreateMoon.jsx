@@ -131,7 +131,7 @@ function CreateMoon() {
         </FormControl>
 
         <Box mt={4}>
-          <Button colorScheme="red" type="submit">
+          <Button _hover={{ bg: "#7cfc7c" }} type="submit">
             Create Moon
           </Button>
         </Box>

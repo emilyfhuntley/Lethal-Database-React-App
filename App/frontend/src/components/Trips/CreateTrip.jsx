@@ -255,7 +255,7 @@ function CreateTrip() {
           <MonstersDropdown onChange={handleMonstersSelect} />
         </FormControl>
 
-        <Button type="submit" colorScheme="blue">Create Trip</Button>
+        <Button type="submit" _hover={{ bg: "#7cfc7c" }}>Create Trip</Button>
       </Box>
     </Box>
   );

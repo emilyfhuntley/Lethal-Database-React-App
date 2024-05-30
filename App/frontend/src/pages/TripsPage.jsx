@@ -22,11 +22,11 @@ function TripsPage() {
       <Heading as="h1" size="lg" mb={4}>Trips Page</Heading>
       <Flex as="nav" justify="center" mb={4}>
       {(location.pathname == "/trips/add" || location.pathname.startsWith( "/trips/edit/"))  && (
-        <Button as={Link} to="/trips" mr={2} leftIcon={<BiTable />}>
+        <Button as={Link} to="/trips" mr={2} leftIcon={<BiTable />} _hover={{ bg: "#7cfc7c" }}>
           Trips Table
         </Button>
       )}
-      {location.pathname === "/trips" && (<Button as={Link} to="/trips/add" mr={2} leftIcon={<BiPlus />}>
+      {location.pathname === "/trips" && (<Button as={Link} to="/trips/add" mr={2} leftIcon={<BiPlus />} _hover={{ bg: "#7cfc7c" }}>
           Add Trips
         </Button>
       )}

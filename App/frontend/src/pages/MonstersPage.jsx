@@ -19,12 +19,12 @@ function MonstersPage() {
       <Flex as="nav" justify="center" mb={4}>
 
       {(location.pathname == "/monsters/add" || location.pathname.startsWith( "/monsters/edit/"))  && (
-        <Button as={Link} to="/monsters" mr={2} leftIcon={<BiTable />}>
+        <Button as={Link} to="/monsters" mr={2} leftIcon={<BiTable />} _hover={{ bg: "#7cfc7c" }}>
           Monsters Table
         </Button>
       )}
       
-      {location.pathname === "/monsters" && (<Button as={Link} to="/monsters/add" mr={2} leftIcon={<BiPlus />}>
+      {location.pathname === "/monsters" && (<Button as={Link} to="/monsters/add" mr={2} leftIcon={<BiPlus />} _hover={{ bg: "#7cfc7c" }}>
           Add Monsters
         </Button>
       )}
