@@ -28,7 +28,7 @@ function CreateTrip() {
   const [formData, setFormData] = useState({
     date: "",
     quotaMet: "",
-    weather: "clear", // default weather to clear to prevent submitting null values
+    weather: "",
     moonID: "",
     employeeID: "",
     lootItems: [], // Array to hold selected loot items with quantities
@@ -185,14 +185,21 @@ function CreateTrip() {
             value={formData.date}
             onChange={handleInputChange}
             required
+            bg="rgba(0, 0, 0, 0.80)"
+            placeholder='Enter Moon Name' 
           />
         </FormControl>
 
         {/*Quota Met dropdown field on form */}
         <FormControl isRequired mb={4}>
           <FormLabel htmlFor="quotaMet">Quota Met</FormLabel>
-          <Select name="quotaMet" value={formData.quotaMet} onChange={handleInputChange} required>
-            <option value="">&nbsp;</option>
+          <Select name="quotaMet" 
+            value={formData.quotaMet} 
+            onChange={handleInputChange} 
+            required
+            placeholder='Select Quota Met Option' 
+            bg="rgba(0, 0, 0, 0.80)" 
+            variant='filled'>
             <option value="0">No</option>
             <option value="1">Yes</option>
           </Select>
@@ -204,7 +211,10 @@ function CreateTrip() {
           <Select name="weather" 
             value={formData.weather} 
             onChange={handleInputChange}
-            required>
+            required
+            placeholder='Select Weather Option' 
+            bg="rgba(0, 0, 0, 0.80)" 
+            variant='filled'>
             <option value="clear">clear</option>
             <option value="rainy">rainy</option>
             <option value="stormy">stormy</option>

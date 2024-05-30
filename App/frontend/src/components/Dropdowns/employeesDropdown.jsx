@@ -56,7 +56,7 @@ const EmployeesDropdown = ({ onChange, defaultValue }) => {
 
   return (
     <FormControl isRequired>
-      <Select placeholder="Select an Employee" onChange={handleChange} value={selectedEmployeeID}>
+      <Select placeholder="Select an Employee" onChange={handleChange} value={selectedEmployeeID} bg="rgba(0, 0, 0, 0.80)" variant='filled'>
         <option value={null}>N/A</option>
         {employees.map((employee) => (
           <option key={employee.employeeID} value={employee.employeeID}>

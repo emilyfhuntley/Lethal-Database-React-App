@@ -281,13 +281,22 @@ const UpdateTrip = () => {
             name="date"
             onChange={handleInputChange}
             value={formData.date}
+            required
+            bg="rgba(0, 0, 0, 0.80)"
+            placeholder='Enter Moon Name' 
           />
         </FormControl>
 
         {/*Quota Met dropdown field on form */}
         <FormControl mb={4}>
           <FormLabel htmlFor="quotaMet">Quota Met</FormLabel>
-          <Select name="quotaMet" value={formData.quotaMet} onChange={handleInputChange}>
+          <Select name="quotaMet" 
+            value={formData.quotaMet} 
+            onChange={handleInputChange}
+            required
+            placeholder='Select Quota Met Option' 
+            bg="rgba(0, 0, 0, 0.80)" 
+            variant='filled'>
             <option value="0">No</option>
             <option value="1">Yes</option>
           </Select>
@@ -298,7 +307,11 @@ const UpdateTrip = () => {
           <FormLabel htmlFor="weather">Weather</FormLabel>
           <Select name="weather" 
             value={formData.weather} 
-            onChange={handleInputChange}>
+            onChange={handleInputChange}
+            required
+            placeholder='Select Weather Option' 
+            bg="rgba(0, 0, 0, 0.80)" 
+            variant='filled'>
             <option value="clear">clear</option>
             <option value="rainy">rainy</option>
             <option value="stormy">stormy</option>

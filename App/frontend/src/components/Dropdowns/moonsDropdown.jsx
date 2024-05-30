@@ -45,7 +45,7 @@ const MoonsDropdown = ({ onChange, defaultValue }) => {
 
   return (
     <FormControl isRequired>
-      <Select placeholder="Select a Moon" onChange={handleChange} value={selectedMoonID}>
+      <Select placeholder="Select a Moon" onChange={handleChange} value={selectedMoonID} bg="rgba(0, 0, 0, 0.80)" variant='filled'>
         {moons.map((moon) => (
           <option key={moon.moonID} value={moon.moonID}>
             {moon.name}
