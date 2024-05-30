@@ -118,18 +118,28 @@ const UpdateLootItem = () => {
         {/* Weight Input field on form */}
         <FormControl id="weight" isRequired mt={4}>
           <FormLabel>Weight</FormLabel>
-          <Input
-            type="number"
-            name="weight"
-            min="0"
-            onChange={handleInputChange} // Handler for when input field value changes
-            defaultValue={prevLootItem.weight} // set value to location stored in formData state variable
-            required
-            bg="rgba(0, 0, 0, 0.80)"
-            placeholder='Enter Weight of Loot Item' 
-            _placeholder={{ color: '#00ff00' }}
-          />
-        </FormControl>
+          <NumberInput 
+          min={0} 
+          defaultValue={formData.weight} // set value to location stored in formData state variable
+          onChange={(valueString) => handleInputChange({ target: { name: 'weight', value: valueString } })} // Handler for when weight field value changes. Convert from number to event object
+          bg="rgba(0, 0, 0, 0.80)"
+          >
+        <NumberInputField 
+          name="weight"
+          required 
+        />
+          <NumberInputStepper>
+          <NumberIncrementStepper       
+            bg='#00ff00'
+              _active={{ bg: '#00ff00' }}
+              children='+'/>
+            <NumberDecrementStepper             
+              bg='#00ff00'
+              _active={{ bg: '#00ff00' }}
+              children='-'/>
+          </NumberInputStepper>
+        </NumberInput>
+          </FormControl>
 
         {/* Action Input field on form */}
         <FormControl id="action" mt={4}>
