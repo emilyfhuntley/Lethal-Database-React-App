@@ -7,19 +7,25 @@ import { Routes, Route, Link } from "react-router-dom";
 import CreateMoon from "../components/Moons/CreateMoon";
 import MoonsTable from "../components/Moons/MoonsTable";
 import UpdateMoon from "../components/Moons/UpdateMoon";
-import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer, Button} from "@chakra-ui/react";
+import { useLocation } from "react-router-dom";
 
 function MoonsPage() {
+  const location = useLocation();
   return (
     <Box p={4}>
       <Heading as="h1" size="lg" mb={4}>Moons Page</Heading>
       <Flex as="nav" justify="center" mb={4}>
-      <ChakraLink as={Link} to="/moons" mr={2}>
-      Moons Table
-        </ChakraLink>
-          <ChakraLink as={Link} to="/moons/add" mr={2}>
+      {(location.pathname == "/moons/add" || location.pathname.startsWith( "/moons/edit/"))  && (
+        <Button as={Link} to="/moons" mr={2}>
+          Moons Table
+        </Button>
+      )}
+      
+      {location.pathname === "/moons" && (<Button as={Link} to="/moons/add" mr={2}>
           Add Moons
-        </ChakraLink>
+        </Button>
+      )}
       </Flex>
       <Routes>
         <Route path="/" element={<MoonsTable />} />

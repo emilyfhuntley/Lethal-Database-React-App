@@ -10,7 +10,7 @@ import TripsTable from "../components/Trips/TripsTable";
 import UpdateTrip from "../components/Trips/UpdateTrip";
 import { TbTablePlus } from "react-icons/tb";
 import SearchBar from "../components/SearchBar/SearchBar";
-import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer, Button} from "@chakra-ui/react";
 
 function TripsPage() {
   const location = useLocation();
@@ -20,12 +20,16 @@ function TripsPage() {
     <Box p={4}>
       <Heading as="h1" size="lg" mb={4}>Trips Page</Heading>
       <Flex as="nav" justify="center" mb={4}>
-      <ChakraLink as={Link} to="/trips" mr={2}>
-      Trips Table
-        </ChakraLink>
-          <ChakraLink as={Link} to="/trips/add" mr={2}>
-          Add Trip
-        </ChakraLink>
+      {(location.pathname == "/trips/add" || location.pathname.startsWith( "/trips/edit/"))  && (
+        <Button as={Link} to="/trips" mr={2}>
+          Trips Table
+        </Button>
+      )}
+      
+      {location.pathname === "/trips" && (<Button as={Link} to="/trips/add" mr={2}>
+          Add Trips
+        </Button>
+      )}
       </Flex>
       <Routes>
       <Route path="/" element={<TripsTable searchText={inputText} />} />
