@@ -8,7 +8,7 @@ export const customTheme = extendTheme({
   styles: {
     global: {
       body: {
-        background: "radial-gradient(#007000, black 130%)",
+        background: "radial-gradient(#005000, black 130%)",
         color: "#00ff00",
         // backgroundRepeat: "no-repeat",
         backgroundSize: "100% 100%",
@@ -52,7 +52,7 @@ export const customTheme = extendTheme({
         'solid': {
           bg: '#00ff00',
           border: '#00ff00 3px',
-          shadow: '0 0 5px #00ff00',
+          // shadow: '0 0 5px #00ff00',
           // textShadow: '0 0 5px #00ff00'
         } 
       }
