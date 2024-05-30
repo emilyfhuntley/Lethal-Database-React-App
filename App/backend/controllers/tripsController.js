@@ -25,8 +25,8 @@ const getTrips = async (req, res) => {
     CONCAT(Employees.firstName, ' ', Employees.lastName) AS employee, 
     Moons.name AS moon_name, 
     Trips.weather, 
-    GROUP_CONCAT(DISTINCT CONCAT(LootItems.name, ' (', TripsHasLootItems.quantity, ')')) AS loot_items,
-    GROUP_CONCAT(DISTINCT CONCAT(Monsters.species, 
+    GROUP_CONCAT(DISTINCT CONCAT(' ', LootItems.name, ' (', TripsHasLootItems.quantity, ')')) AS loot_items,
+    GROUP_CONCAT(DISTINCT CONCAT(' ', Monsters.species, 
                                  CASE 
                                      WHEN TripsHasMonsters.killed = 1 THEN CONCAT(' (Killed)') 
                                      ELSE '' 
