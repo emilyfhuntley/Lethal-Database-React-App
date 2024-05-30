@@ -11,6 +11,7 @@ import UpdateTrip from "../components/Trips/UpdateTrip";
 import { TbTablePlus } from "react-icons/tb";
 import SearchBar from "../components/SearchBar/SearchBar";
 import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer, Button} from "@chakra-ui/react";
+import { BiPlus, BiTable } from "react-icons/bi";
 
 function TripsPage() {
   const location = useLocation();
@@ -21,11 +22,11 @@ function TripsPage() {
       <Heading as="h1" size="lg" mb={4}>Trips Page</Heading>
       <Flex as="nav" justify="center" mb={4}>
       {(location.pathname == "/trips/add" || location.pathname.startsWith( "/trips/edit/"))  && (
-        <Button as={Link} to="/trips" mr={2}>
+        <Button as={Link} to="/trips" mr={2} leftIcon={<BiTable />}>
           Trips Table
         </Button>
       )}
-      {location.pathname === "/trips" && (<Button as={Link} to="/trips/add" mr={2}>
+      {location.pathname === "/trips" && (<Button as={Link} to="/trips/add" mr={2} leftIcon={<BiPlus />}>
           Add Trips
         </Button>
       )}

@@ -74,6 +74,9 @@ export const customTheme = extendTheme({
             "&:hover": {
               bg: 'rgba(0, 0, 0, 0.60)',
             },
+            "&:focus": {
+              bg: 'rgba(0, 0, 0, 0.70)',
+            },
             "& option": {
               background: "rgba(0, 0, 0, 0.80)"
             },

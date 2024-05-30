@@ -9,6 +9,7 @@ import EmployeesTable from "../components/Employees/EmployeesTable";
 import UpdateEmployee from "../components/Employees/UpdateEmployee";
 import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer, Button} from "@chakra-ui/react";
 import { useLocation } from "react-router-dom";
+import { BiPlus, BiTable } from "react-icons/bi";
 
 function EmployeesPage() {
   const location = useLocation();
@@ -17,12 +18,12 @@ function EmployeesPage() {
       <Heading as="h1" size="lg" mb={4}>Employees Page</Heading>
       <Flex as="nav" justify="center" mb={4}>
       {(location.pathname == "/employees/add" || location.pathname.startsWith( "/employees/edit/"))  && (
-        <Button as={Link} to="/employees" mr={2}>
+        <Button as={Link} to="/employees" mr={2} leftIcon={<BiTable />}>
           Employees Table
         </Button>
       )}
       
-      {location.pathname === "/employees" && (<Button as={Link} to="/employees/add" mr={2}>
+      {location.pathname === "/employees" && (<Button as={Link} to="/employees/add" mr={2} leftIcon={<BiPlus />}>
           Add Employees
         </Button>
       )}

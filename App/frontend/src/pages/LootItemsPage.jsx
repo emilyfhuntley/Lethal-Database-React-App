@@ -9,6 +9,7 @@ import LootItemsTable from "../components/LootItems/LootItemsTable";
 import UpdateLootItem from "../components/LootItems/UpdateLootItem";
 import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer, Button} from "@chakra-ui/react";
 import { useLocation } from "react-router-dom";
+import { BiPlus, BiTable } from "react-icons/bi";
 
 function LootItemsPage() {
   const location = useLocation();
@@ -18,12 +19,12 @@ function LootItemsPage() {
       <Flex as="nav" justify="center" mb={4}>
 
       {(location.pathname == "/lootitems/add" || location.pathname.startsWith( "/lootitems/edit/"))  && (
-        <Button as={Link} to="/lootitems" mr={2}>
+        <Button as={Link} to="/lootitems" mr={2} leftIcon={<BiTable />}>
           Loot Items Table
         </Button>
       )}
       
-      {location.pathname === "/lootitems" && (<Button as={Link} to="/lootitems/add" mr={2}>
+      {location.pathname === "/lootitems" && (<Button as={Link} to="/lootitems/add" mr={2} leftIcon={<BiPlus />}>
           Add Loot Items
         </Button>
       )}

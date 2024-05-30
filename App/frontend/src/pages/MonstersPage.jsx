@@ -9,6 +9,7 @@ import MonstersTable from "../components/Monsters/MonstersTable";
 import UpdateMonster from "../components/Monsters/UpdateMonster";
 import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer, Button} from "@chakra-ui/react";
 import { useLocation } from "react-router-dom";
+import { BiPlus, BiTable } from "react-icons/bi";
 
 function MonstersPage() {
   const location = useLocation();
@@ -18,12 +19,12 @@ function MonstersPage() {
       <Flex as="nav" justify="center" mb={4}>
 
       {(location.pathname == "/monsters/add" || location.pathname.startsWith( "/monsters/edit/"))  && (
-        <Button as={Link} to="/monsters" mr={2}>
+        <Button as={Link} to="/monsters" mr={2} leftIcon={<BiTable />}>
           Monsters Table
         </Button>
       )}
       
-      {location.pathname === "/monsters" && (<Button as={Link} to="/monsters/add" mr={2}>
+      {location.pathname === "/monsters" && (<Button as={Link} to="/monsters/add" mr={2} leftIcon={<BiPlus />}>
           Add Monsters
         </Button>
       )}
