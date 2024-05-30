@@ -101,8 +101,14 @@ function CreateMoon() {
           required 
         />
           <NumberInputStepper>
-            <NumberIncrementStepper />
-            <NumberDecrementStepper />
+            <NumberIncrementStepper       
+            bg='#00ff00'
+              _active={{ bg: '#00ff00' }}
+              children='+'/>
+            <NumberDecrementStepper             
+              bg='#00ff00'
+              _active={{ bg: '#00ff00' }}
+              children='-'/>
           </NumberInputStepper>
         </NumberInput>
         </FormControl>
