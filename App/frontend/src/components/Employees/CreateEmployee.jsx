@@ -79,6 +79,8 @@ function CreateEmployee() {
             name="firstName"
             defaultValue={formData.firstName}
             onChange={handleInputChange}
+            required
+            bg="rgba(0, 0, 0, 0.80)"
           />
         </FormControl>
 
@@ -90,14 +92,15 @@ function CreateEmployee() {
             name="lastName"
             defaultValue={formData.lastName}
             onChange={handleInputChange}
+            required
+            bg="rgba(0, 0, 0, 0.80)"
           />
         </FormControl>
 
         {/* Employee rank select dropdown field on form */}
         <FormControl id="rank" isRequired mt={4}>
           <FormLabel>Rank</FormLabel>
-          <Select name="rank" value={formData.rank} onChange={handleInputChange}>
-            <option value="">&nbsp;</option>
+          <Select name="rank" value={formData.rank} onChange={handleInputChange} placeholder='Select Rank' required bg="rgba(0, 0, 0, 0.80)" variant='filled'>
             <option value="Intern">Intern</option>
             <option value="Part-Timer">Part-Timer</option>
             <option value="Employee">Employee</option>
@@ -109,8 +112,7 @@ function CreateEmployee() {
         {/* Employee status select dropdown field on form */}
         <FormControl id="status" isRequired mt={4}>
           <FormLabel>Status</FormLabel>
-          <Select name="status" value={formData.status} onChange={handleInputChange}>
-            <option value="">&nbsp;</option>
+          <Select name="status" value={formData.status} onChange={handleInputChange} placeholder='Select Status' required bg="rgba(0, 0, 0, 0.80)" variant='filled'>
             <option value="0">Dead</option>
             <option value="1">Alive</option>
           </Select>

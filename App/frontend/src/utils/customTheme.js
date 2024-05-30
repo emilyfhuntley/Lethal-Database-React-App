@@ -10,7 +10,6 @@ export const customTheme = extendTheme({
       body: {
         background: "radial-gradient(#005000, black 130%)",
         color: "#00ff00",
-        // backgroundRepeat: "no-repeat",
         backgroundSize: "100% 100%",
         minHeight: "100vh",
         maxWidth: "90vw",
@@ -52,19 +51,44 @@ export const customTheme = extendTheme({
         'solid': {
           bg: '#00ff00',
           border: '#00ff00 3px',
-          borderShadow: '0 0 5px #00ff00',
-          // textShadow: '0 0 5px #00ff00'
+          boxShadow: '0 0 5px #00ff00',
         } 
       }
     },
-    // Table: {
+    Select: {
+      baseStyle: {
+        field: {
+          bg: 'rgba(0, 0, 0, 0.80)',
+          "& option": {
+            background: "rgba(0, 0, 0, 0.80)"
+          },
+          "& option:disabled": {
+            background: "rgba(0, 0, 0, 0.80)"
+          }
+        }
+      },
+      variants: {
+        filled: {
+          field: {
+            bg: 'rgba(0, 0, 0, 0.80)',
+            "& option": {
+              background: "rgba(0, 0, 0, 0.80)"
+            },
+            "& option:disabled": {
+              background: "rgba(0, 0, 0, 0.80)"
+            }
+          }
+        }
+      }
+    }
+  },
+      // Table: {
     //   simple: {
     //     Th: {
     //       fontSize: '400px'
     //     }
     //   }
     // }
-  },
   fonts: {
     heading: `'Sixtyfour', monospace`,
     body: `'DotGothic16', sans-serif`,

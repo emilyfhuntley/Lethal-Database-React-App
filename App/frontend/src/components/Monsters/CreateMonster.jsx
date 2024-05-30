@@ -80,6 +80,8 @@ function CreateMonster() {
             defaultValue={formData.species} // set value to species stored in formData state variable
             onChange={handleInputChange} // Handler for when input field value changes
             required
+            bg="rgba(0, 0, 0, 0.80)"
+            placeholder='Enter Monster Species Name' 
           />
         </FormControl>
 
@@ -91,8 +93,10 @@ function CreateMonster() {
             value={formData.killable} // set value to killable stored in formData state variable
             onChange={handleInputChange} // Handler for when select field value changes
             required
+            placeholder='Select Killable Option' 
+            bg="rgba(0, 0, 0, 0.80)" 
+            variant='filled'
           >
-            <option value="">&nbsp;</option>
             <option value="0">No</option>
             <option value="1">Yes</option>
           </Select>
@@ -107,6 +111,8 @@ function CreateMonster() {
             value={formData.location} // set value to location stored in formData state variable
             onChange={handleInputChange} // Handler for when input field value changes
             required
+            bg="rgba(0, 0, 0, 0.80)"
+            placeholder='Enter Monster Location' 
           />
         </FormControl>
 
@@ -118,8 +124,10 @@ function CreateMonster() {
             value={formData.hostile} // set value to hostile stored in formData state variable
             onChange={handleInputChange} // Handler for when select field value changes
             required
+            placeholder='Select Hostile Option' 
+            bg="rgba(0, 0, 0, 0.80)" 
+            variant='filled'
           >
-            <option value="">&nbsp;</option>
             <option value="0">No</option>
             <option value="1">Yes</option>
           </Select>

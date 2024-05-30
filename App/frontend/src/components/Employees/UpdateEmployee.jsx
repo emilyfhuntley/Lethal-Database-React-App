@@ -83,6 +83,8 @@ const UpdateEmployee = () => {
             name="firstName"
             defaultValue={prevEmployee.firstName}
             onChange={handleInputChange}
+            bg="rgba(0, 0, 0, 0.80)"
+            required
           />
         </FormControl>
 
@@ -94,14 +96,15 @@ const UpdateEmployee = () => {
             name="lastName"
             defaultValue={prevEmployee.lastName}
             onChange={handleInputChange}
+            bg="rgba(0, 0, 0, 0.80)"
+            required
           />
         </FormControl>
 
         {/* Employee rank select dropdown field on form */}
         <FormControl id="rank" isRequired mt={4}>
           <FormLabel>Rank</FormLabel>
-          <Select name="rank" value={formData.rank} onChange={handleInputChange}>
-            <option value="">&nbsp;</option>
+          <Select name="rank" value={formData.rank} onChange={handleInputChange} required bg="rgba(0, 0, 0, 0.80)" variant='filled'>
             <option value="Intern">Intern</option>
             <option value="Part-Timer">Part-Timer</option>
             <option value="Employee">Employee</option>
@@ -113,8 +116,7 @@ const UpdateEmployee = () => {
         {/* Employee status select dropdown field on form */}
         <FormControl id="status" isRequired mt={4}>
           <FormLabel>Status</FormLabel>
-          <Select name="status" value={formData.status} onChange={handleInputChange}>
-            <option value="">&nbsp;</option>
+          <Select name="status" value={formData.status} onChange={handleInputChange} required bg="rgba(0, 0, 0, 0.80)" variant='filled'>
             <option value="0">Dead</option>
             <option value="1">Alive</option>
           </Select>
