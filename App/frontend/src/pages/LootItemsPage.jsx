@@ -7,20 +7,26 @@ import { Routes, Route, Link } from "react-router-dom";
 import CreateLootItem from "../components/LootItems/CreateLootItem";
 import LootItemsTable from "../components/LootItems/LootItemsTable";
 import UpdateLootItem from "../components/LootItems/UpdateLootItem";
-import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer,} from "@chakra-ui/react";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer, Button} from "@chakra-ui/react";
+import { useLocation } from "react-router-dom";
 
 function LootItemsPage() {
+  const location = useLocation();
   return (
     <Box p={4}>
       <Heading as="h1" size="lg" mb={4}>Loot Items Page</Heading>
       <Flex as="nav" justify="center" mb={4}>
 
-      <ChakraLink as={Link} to="/lootitems" mr={2}>
-      Loot Items Table
-        </ChakraLink>
-          <ChakraLink as={Link} to="/lootitems/add" mr={2}>
+      {(location.pathname == "/lootitems/add" || location.pathname.startsWith( "/lootitems/edit/"))  && (
+        <Button as={Link} to="/lootitems" mr={2}>
+          Loot Items Table
+        </Button>
+      )}
+      
+      {location.pathname === "/lootitems" && (<Button as={Link} to="/lootitems/add" mr={2}>
           Add Loot Items
-        </ChakraLink>
+        </Button>
+      )}
       </Flex>
       <Routes>
         <Route path="/" element={<LootItemsTable />} />
