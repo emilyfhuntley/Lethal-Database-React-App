@@ -80,6 +80,8 @@ const UpdateMoon = () => {
             onChange={handleInputChange}
             required
             defaultValue={prevMoon.name}
+            bg="rgba(0, 0, 0, 0.80)"
+            placeholder='Enter Moon Name' 
           />
         </FormControl>
 
@@ -90,6 +92,7 @@ const UpdateMoon = () => {
           min={0} 
           defaultValue= {prevMoon.visitCost}
           onChange={(valueString) => handleInputChange({ target: { name: 'visitCost', value: valueString } })} // Handler for when value field value changes. Convert from number to event object
+          bg="rgba(0, 0, 0, 0.80)"
           >
         <NumberInputField 
           name="visitCost"
@@ -110,8 +113,10 @@ const UpdateMoon = () => {
             onChange={handleInputChange}
             defaultValue={prevMoon.riskLevel}
             required
+            placeholder='Select Risk Level Option' 
+            bg="rgba(0, 0, 0, 0.80)" 
+            variant='filled'
           >
-            <option value="">&nbsp;</option>
             <option value="D">D</option>
             <option value="C">C</option>
             <option value="B">B</option>

@@ -83,6 +83,8 @@ const UpdateLootItem = () => {
             onChange={handleInputChange} // Handler for when input field value changes
             required
             defaultValue={prevLootItem.name} // set value to location stored in formData state variable
+            bg="rgba(0, 0, 0, 0.80)"
+            placeholder='Enter Loot Item Name' 
           />
         </FormControl>
 
@@ -93,6 +95,7 @@ const UpdateLootItem = () => {
           min={0} 
           defaultValue={formData.value} // set value to location stored in formData state variable
           onChange={(valueString) => handleInputChange({ target: { name: 'value', value: valueString } })} // Handler for when value field value changes. Convert from number to event object
+          bg="rgba(0, 0, 0, 0.80)"
           >
         <NumberInputField 
           name="value"
@@ -115,6 +118,8 @@ const UpdateLootItem = () => {
             onChange={handleInputChange} // Handler for when input field value changes
             defaultValue={prevLootItem.weight} // set value to location stored in formData state variable
             required
+            bg="rgba(0, 0, 0, 0.80)"
+            placeholder='Enter Weight of Loot Item' 
           />
         </FormControl>
 
@@ -126,6 +131,8 @@ const UpdateLootItem = () => {
             name="action"
             onChange={handleInputChange} // Handler for when input field value changes
             defaultValue={prevLootItem.action} // set value to location stored in formData state variable
+            bg="rgba(0, 0, 0, 0.80)"
+            placeholder='Enter Action (If Any)' 
           />
         </FormControl>
 

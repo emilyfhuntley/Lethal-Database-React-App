@@ -76,6 +76,8 @@ function CreateMoon() {
             defaultValue={formData.name}
             onChange={handleInputChange}
             required
+            bg="rgba(0, 0, 0, 0.80)"
+            placeholder='Enter Moon Name' 
           />
         </FormControl>
 
@@ -86,6 +88,7 @@ function CreateMoon() {
           min={0} 
           defaultValue={formData.value || 0 } // Use 0 if formData.visitCost is undefined or null
           onChange={(valueString) => handleInputChange({ target: { name: 'visitCost', value: valueString } })} // Handler for when value field value changes. Convert from number to event object
+          bg="rgba(0, 0, 0, 0.80)"
           >
         <NumberInputField 
           name="visitCost"
@@ -108,8 +111,10 @@ function CreateMoon() {
             value={formData.riskLevel}
             onChange={handleInputChange}
             required
+            placeholder='Select Risk Level Option' 
+            bg="rgba(0, 0, 0, 0.80)" 
+            variant='filled'
           >
-            <option value="">&nbsp;</option>
             <option value="D">D</option>
             <option value="C">C</option>
             <option value="B">B</option>

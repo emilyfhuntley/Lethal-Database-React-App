@@ -80,6 +80,8 @@ function CreateLootItem() {
             defaultValue={formData.name} // set value to location stored in formData state variable
             onChange={handleInputChange} // Handler for when input field value changes
             required
+            bg="rgba(0, 0, 0, 0.80)"
+            placeholder='Enter Loot Item Name' 
           />
         </FormControl>
 
@@ -90,6 +92,7 @@ function CreateLootItem() {
           min={0} 
           defaultValue={formData.value} // set value to location stored in formData state variable
           onChange={(valueString) => handleInputChange({ target: { name: 'value', value: valueString } })} // Handler for when value field value changes. Convert from number to event object
+          bg="rgba(0, 0, 0, 0.80)"
           >
         <NumberInputField 
           name="value"
@@ -112,6 +115,8 @@ function CreateLootItem() {
             value={formData.weight} // set value to location stored in formData state variable
             onChange={handleInputChange} // Handler for when input field value changes
             required
+            bg="rgba(0, 0, 0, 0.80)"
+            placeholder='Enter Weight of Loot Item' 
           />
         </FormControl>
 
@@ -123,6 +128,8 @@ function CreateLootItem() {
             name="action" 
             value={formData.action}  // set value to location stored in formData state variable
             onChange={handleInputChange} // Handler for when input field value changes
+            bg="rgba(0, 0, 0, 0.80)"
+            placeholder='Enter Action (If Any)' 
           />
         </FormControl>
 
