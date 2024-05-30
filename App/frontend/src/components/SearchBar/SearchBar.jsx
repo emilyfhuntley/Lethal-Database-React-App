@@ -28,7 +28,9 @@ function SearchBar({ inputText, setInputText }) {
           type="text"
           value={inputText}
           onChange={inputHandler}
+          bg="rgba(0, 0, 0, 0.80)"
           placeholder="Enter the first and/or last name of employee"
+          _placeholder={{ color: '#00ff00' }}
         />
     </Box>
   );

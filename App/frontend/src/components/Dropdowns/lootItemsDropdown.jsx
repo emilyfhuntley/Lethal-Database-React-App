@@ -105,6 +105,7 @@ const LootItemsDropdown = ({ onChange, defaultValue }) => {
             value={lootItem.lootItemID}
             isChecked={lootItem.checked}
             onChange={(event) => handleLootItemChange(event, lootItem)}
+            colorScheme='green'
           >
             {lootItem.name}
           </Checkbox>
@@ -121,6 +122,7 @@ const LootItemsDropdown = ({ onChange, defaultValue }) => {
                 size="sm"
                 width="auto"
                 ml={2}
+                bg="rgba(0, 0, 0, 0.80)"
               />
             </FormLabel>
           )}

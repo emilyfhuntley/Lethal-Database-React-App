@@ -101,6 +101,7 @@ const MonstersDropdown = ({ onChange, defaultValue }) => {
             value={monster.monsterID}
             isChecked={monster.checked}
             onChange={(event) => handleMonsterChange(event, monster)}
+            colorScheme='green'
           >
             {monster.species}
           </Checkbox>
@@ -112,6 +113,7 @@ const MonstersDropdown = ({ onChange, defaultValue }) => {
                 isChecked={monster.killed}
                 onChange={(event) => handleKilledChange(event, monster)}
                 ml={2}
+                colorScheme='green'
               />
             </FormLabel>
           )}
