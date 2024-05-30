@@ -85,6 +85,7 @@ const UpdateLootItem = () => {
             defaultValue={prevLootItem.name} // set value to location stored in formData state variable
             bg="rgba(0, 0, 0, 0.80)"
             placeholder='Enter Loot Item Name' 
+            _placeholder={{ color: '#00ff00' }}
           />
         </FormControl>
 
@@ -120,6 +121,7 @@ const UpdateLootItem = () => {
             required
             bg="rgba(0, 0, 0, 0.80)"
             placeholder='Enter Weight of Loot Item' 
+            _placeholder={{ color: '#00ff00' }}
           />
         </FormControl>
 
@@ -133,6 +135,7 @@ const UpdateLootItem = () => {
             defaultValue={prevLootItem.action} // set value to location stored in formData state variable
             bg="rgba(0, 0, 0, 0.80)"
             placeholder='Enter Action (If Any)' 
+            _placeholder={{ color: '#00ff00' }}
           />
         </FormControl>
 

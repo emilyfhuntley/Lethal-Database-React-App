@@ -71,6 +71,9 @@ export const customTheme = extendTheme({
         filled: {
           field: {
             bg: 'rgba(0, 0, 0, 0.80)',
+            "&:hover": {
+              bg: 'rgba(0, 0, 0, 0.60)',
+            },
             "& option": {
               background: "rgba(0, 0, 0, 0.80)"
             },

@@ -3,6 +3,11 @@
 //Based on and adapted from the OSU CS340 React Starter App code provided:
 //Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
 
+// Citation for updating placeholder text color:
+// Date: 05/30/2024
+// Adapted from the following URL:
+// Source URL: https://github.com/chakra-ui/chakra-ui/discussions/3110#discussioncomment-297903
+
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -89,7 +94,8 @@ const UpdateMonster = () => {
             defaultValue={prevMonster.species} // set value to species stored in formData state variable
             required
             bg="rgba(0, 0, 0, 0.80)"
-            placeholder='Enter Monster Species Name' 
+            placeholder='Enter Monster Species Name'
+            _placeholder={{ color: '#00ff00' }} 
           />
         </FormControl>
 
@@ -121,6 +127,7 @@ const UpdateMonster = () => {
             required
             bg="rgba(0, 0, 0, 0.80)"
             placeholder='Enter Monster Location' 
+            _placeholder={{ color: '#00ff00' }}
           />
         </FormControl>
 

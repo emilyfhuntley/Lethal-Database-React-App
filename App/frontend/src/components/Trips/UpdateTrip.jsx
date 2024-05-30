@@ -12,6 +12,10 @@
 //Source URL: https://dev.to/collegewap/how-to-work-with-checkboxes-in-react-44bc
 //Source URL: https://www.freecodecamp.org/news/how-to-work-with-multiple-checkboxes-in-react/
 
+//Date: 05/30/2024
+// CSS Color Filter for Date Calendar Symbol
+//Source URL: https://stackoverflow.com/a/62162805
+
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -283,7 +287,12 @@ const UpdateTrip = () => {
             value={formData.date}
             required
             bg="rgba(0, 0, 0, 0.80)"
-            placeholder='Enter Moon Name' 
+            placeholder='Enter Date' 
+            css={{
+              '&::-webkit-calendar-picker-indicator': {
+                filter: 'invert(1)',
+              },
+            }}
           />
         </FormControl>
 

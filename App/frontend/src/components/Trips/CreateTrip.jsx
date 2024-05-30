@@ -186,7 +186,12 @@ function CreateTrip() {
             onChange={handleInputChange}
             required
             bg="rgba(0, 0, 0, 0.80)"
-            placeholder='Enter Moon Name' 
+            placeholder='Enter Date' 
+            css={{
+              '&::-webkit-calendar-picker-indicator': {
+                filter: 'invert(1)',
+              },
+            }}
           />
         </FormControl>
 
