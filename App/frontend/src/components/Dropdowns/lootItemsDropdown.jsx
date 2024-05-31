@@ -116,7 +116,7 @@ const LootItemsDropdown = ({ onChange, defaultValue }) => {
               <Input
                 type="number"
                 min="1"
-                
+                required
                 value={lootItem.quantity}
                 onChange={(event) => handleQuantityChange(event, lootItem)}
                 size="sm"

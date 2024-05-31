@@ -141,6 +141,14 @@ const deleteMoon= async (req, res) => {
     res.status(204).json({ message: "Moon deleted successfully" })
   } catch (error) {
     console.error("Error deleting moon from the database:", error);
+
+    // User friendly message when deleting moon associated with trip. 'ER_ROW_IS_REFERENCED_2' is error code when a foreign key constraint fails
+    if (error.code === 'ER_ROW_IS_REFERENCED_2') {
+      return res.status(409).json({
+        error: "Sorry, cannot delete moon associated with trip"
+      });
+    }
+    
     res.status(500).json({ error: error.message });
   }
 };
