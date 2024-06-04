@@ -8,6 +8,9 @@
 // Adapted from the following URL:
 // Source URL: https://github.com/chakra-ui/chakra-ui/discussions/3110#discussioncomment-297903
 
+// Styling for Forms based on documentation provided on Chakra UI's website:
+// Source URL: https://v2.chakra-ui.com/docs/components/form-control
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";

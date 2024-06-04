@@ -8,6 +8,11 @@
 //Source URL: https://dev.to/collegewap/how-to-work-with-checkboxes-in-react-44bc
 //Source URL: https://www.freecodecamp.org/news/how-to-work-with-multiple-checkboxes-in-react/
 
+// Citations for Chakra UI Configurations:
+//Date: 05/29/2024
+// Chakra UI Styling was based on documentation provided on Chakra's website:  
+// https://v2.chakra-ui.com/docs/components/checkbox
+
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Button, Box, Checkbox, Flex, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';

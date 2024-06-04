@@ -3,6 +3,11 @@
 //Based on and adapted from the OSU CS340 React Starter App code provided:
 //Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
 
+// Citations for Chakra UI Configurations:
+//Date: 05/28/2024
+// Styling for Tables was based on documentation provided on Chakra UI's website:
+// Source URL: https://v2.chakra-ui.com/docs/components/table
+
 import { useState, useEffect } from "react";
 import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 import TableRow from "./MonstersTableRow";
