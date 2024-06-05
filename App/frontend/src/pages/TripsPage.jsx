@@ -19,7 +19,7 @@ function TripsPage() {
   
   return (
     <Box p={4}>
-      <Heading as="h1" size="lg" mb={4}>Trips Page</Heading>
+      <Heading as="h1" size="lg" mb={4}>Trips</Heading>
       <Flex as="nav" justify="center" mb={4}>
       {(location.pathname == "/trips/add" || location.pathname.startsWith( "/trips/edit/"))  && (
         <Button as={Link} to="/trips" mr={2} leftIcon={<BiTable />} _hover={{ bg: "#7cfc7c" }}>
@@ -27,7 +27,7 @@ function TripsPage() {
         </Button>
       )}
       {location.pathname === "/trips" && (<Button as={Link} to="/trips/add" mr={2} leftIcon={<BiPlus />} _hover={{ bg: "#7cfc7c" }}>
-          Add Trips
+          Add Trip
         </Button>
       )}
       </Flex>
