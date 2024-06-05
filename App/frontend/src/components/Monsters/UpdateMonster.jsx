@@ -122,7 +122,7 @@ const UpdateMonster = () => {
         {/* Monster location Input field on form */}
         <FormControl id="location" isRequired mt={4}>
           <FormLabel>Location</FormLabel>
-          <Input
+          <Select
             type="text"
             name="location"
             onChange={handleInputChange} // Handler for when input field value changes
@@ -131,7 +131,10 @@ const UpdateMonster = () => {
             bg="rgba(0, 0, 0, 0.80)"
             placeholder='Enter Monster Location' 
             _placeholder={{ color: '#00ff00' }}
-          />
+          >
+            <option value="Indoor">Indoor</option>
+            <option value="Outdoor">Outdoor</option>
+          </Select>
         </FormControl>
 
         {/* Hostile dropdown field on form */}
