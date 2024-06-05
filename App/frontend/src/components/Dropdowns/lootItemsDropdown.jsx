@@ -102,7 +102,8 @@ const LootItemsDropdown = ({ onChange, defaultValue }) => {
 
   return (
     <Box>
-      <Heading as="h4" size="md" mb={4}>Select Loot Items</Heading>
+      <Heading as="h4" size="md" mb={4}>Loot Collected</Heading>
+      <Text mb={4}>Please select the loot items collected on the trip.</Text>
       {/* Iterate through each lootItem and display a checkbox for each lootItem for user to select */}
       {lootItems.map((lootItem) => (
         <Flex key={lootItem.lootItemID} mb={2} align="center">

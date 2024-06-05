@@ -351,20 +351,20 @@ const UpdateTrip = () => {
         </FormControl>
 
         {/*Use EmployeesDropdown component to display employees stored in Employees table in dropdown list */}
-        <FormControl mb={4}>
+        <FormControl mb={8}>
           <FormLabel htmlFor="employeeID">Employee</FormLabel>
           <EmployeesDropdown onChange={handleEmployeeSelect} defaultValue={formData.employee_name} /> 
         </FormControl>
 
         {/*Use LootItemsDropdown component to display loot items as a list of selection options  */}
-        <FormControl mb={4}>
-          <FormLabel htmlFor="lootItems">Loot Items</FormLabel>
+        <FormControl mb={6}>
+          <FormLabel htmlFor="lootItems"></FormLabel>
           <LootItemsDropdown onChange={handleLootItemsSelect} defaultValue={formData.lootItems} /> 
         </FormControl>
 
         {/*Use MonstersDropdown component to display monsters as a list of selection options  */}
         <FormControl mb={4}>
-          <FormLabel htmlFor="monsters">Monsters</FormLabel>
+          <FormLabel htmlFor="monsters"></FormLabel>
           <MonstersDropdown monsters onChange={handleMonstersSelect} defaultValue={formData.monsters} /> 
         </FormControl>
 

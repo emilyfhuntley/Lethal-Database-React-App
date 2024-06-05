@@ -98,7 +98,8 @@ const MonstersDropdown = ({ onChange, defaultValue }) => {
 
   return (
     <Box>
-      <Heading as="h4" size="md" mb={4}>Select Monsters</Heading>
+      <Heading as="h4" size="md" mb={4}>Monster Encounters</Heading>
+      <Text mb={4}>Please select the monsters encountered on the trip.</Text>
       {/* Iterate through each monster and display a checkbox for each monster for user to select */}
       {monsters.map((monster) => (
         <Flex key={monster.monsterID} mb={2} align="center">

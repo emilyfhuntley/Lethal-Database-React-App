@@ -247,22 +247,22 @@ function CreateTrip() {
         </FormControl>
 
         {/*Use EmployeesDropdown component to display employees stored in Employees table in dropdown list */}
-        <FormControl isRequired mb={4}>
+        <FormControl isRequired mb={8}>
           <FormLabel htmlFor="employeeID">Employee</FormLabel>
           <EmployeesDropdown onChange={handleEmployeeSelect} />
         </FormControl>
 
 
         {/*Use LootItemsDropdown component to display loot items as a list of selection options  */}
-        <FormControl mb={4}>
-          <FormLabel htmlFor="lootItems">Loot Items</FormLabel>
+        <FormControl mb={6}>
+          <FormLabel htmlFor="lootItems"></FormLabel>
           <LootItemsDropdown onChange={handleLootItemsSelect} />
         </FormControl>
 
 
         {/*Use MonstersDropdown component to display monsters as a list of selection options  */}
-        <FormControl mb={4}>
-          <FormLabel htmlFor="monsters">Monsters</FormLabel>
+        <FormControl mb={6}>
+          <FormLabel htmlFor="monsters"></FormLabel>
           <MonstersDropdown onChange={handleMonstersSelect} />
         </FormControl>
 
