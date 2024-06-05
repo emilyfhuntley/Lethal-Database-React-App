@@ -37,7 +37,7 @@ const MonstersTable = () => {
   return (
     <Box p={4}>
       
-      <Text>The table below displays all encountered monsters. Click the button above to add a new monster. To update or delete an monster, click the respective button in the same row as the monster.</Text>
+      <Text>The table below displays all encountered monsters. Click the button above to add a new monster. To update or delete a monster, click the respective button in the same row as the monster.</Text>
       {monsters.length === 0 ? ( // if no monsters found in database, display message stating data wasn't found
           <Box as="header" py={5} px={10} textAlign="center">
           <Flex align="center" justify="center" direction="column">

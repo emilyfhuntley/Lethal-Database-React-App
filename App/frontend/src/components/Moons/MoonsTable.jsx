@@ -41,7 +41,7 @@ const MoonsTable = () => {
 
   return (
     <Box p={4}>
-      <Heading as="h2" size="md" mb={4}>Moons Table</Heading>
+      <Text>The table below displays all known moons. Click the button above to add a new moon. To update or delete amoon, click the respective button in the same row as the moon. Please note, a moon associated with a trip cannot be deleted!</Text>
       {moons.length === 0 ? ( // if no moons found in database, display message stating data wasn't found
           <Box as="header" py={5} px={10} textAlign="center">
           <Flex align="center" justify="center" direction="column">

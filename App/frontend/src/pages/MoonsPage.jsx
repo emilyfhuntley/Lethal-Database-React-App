@@ -15,7 +15,7 @@ function MoonsPage() {
   const location = useLocation();
   return (
     <Box p={4}>
-      <Heading as="h1" size="lg" mb={4}>Moons Page</Heading>
+      <Heading as="h1" size="lg" mb={4}>Moons</Heading>
       <Flex as="nav" justify="center" mb={4}>
       {(location.pathname == "/moons/add" || location.pathname.startsWith( "/moons/edit/"))  && (
         <Button as={Link} to="/moons" mr={2} leftIcon={<BiTable />} _hover={{ bg: "#7cfc7c" }}>
@@ -24,7 +24,7 @@ function MoonsPage() {
       )}
       
       {location.pathname === "/moons" && (<Button as={Link} to="/moons/add" mr={2} leftIcon={<BiPlus />} _hover={{ bg: "#7cfc7c" }}>
-          Add Moons
+          Add Moon
         </Button>
       )}
       </Flex>
