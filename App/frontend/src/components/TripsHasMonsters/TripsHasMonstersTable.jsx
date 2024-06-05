@@ -38,7 +38,7 @@ const TripsHasMonstersTable = () => {
 
   return (
     <Box p={4}>
-      <Text>The table below displays all interactions with monsters on recorded trips. To create, update, or delete a monster interaction for a trip, please use the update button on the trips page.</Text>
+      <Text>The table below displays all encounters with monsters on recorded trips. To create, update, or delete a monster encounter for a trip, please use the update button on the trips page.</Text>
       {tripshasmonsters.length === 0 ? (
           <Box as="header" py={5} px={10} textAlign="center">
           <Flex align="center" justify="center" direction="column">

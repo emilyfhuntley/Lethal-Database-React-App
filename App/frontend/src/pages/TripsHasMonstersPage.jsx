@@ -12,7 +12,7 @@ import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr,
 function TripsHasMonstersPage() {
   return (
     <Box p={4}>
-      <Heading as="h1" size="lg" mb={4}>Monster Interactions</Heading>
+      <Heading as="h1" size="lg" mb={4}>Monster Encounters</Heading>
       <Routes>
         <Route path="/" element={<TripsHasMonstersTable />} />
         <Route path="/add" element={<CreateTripsHasMonsters />} />
