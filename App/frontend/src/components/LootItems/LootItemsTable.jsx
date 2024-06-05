@@ -31,7 +31,7 @@ const LootItemsTable = () => {
 
   return (
     <Box p={4}>
-      <Heading as="h2" size="md" mb={4}>Loot Items  Table</Heading>
+      <Text>The table below displays all types of loot items discovered. Click the button above to add a new loot item. To update or delete loot item, click the respective button in the same row as the loot item.</Text>
       {lootItems.length === 0 ? ( // if no loot items found in database, display message stating data wasn't found
            <Box as="header" py={5} px={10} textAlign="center">
            <Flex align="center" justify="center" direction="column">

@@ -15,7 +15,7 @@ function LootItemsPage() {
   const location = useLocation();
   return (
     <Box p={4}>
-      <Heading as="h1" size="lg" mb={4}>Loot Items Page</Heading>
+      <Heading as="h1" size="lg" mb={4}>Loot Items</Heading>
       <Flex as="nav" justify="center" mb={4}>
 
       {(location.pathname == "/lootitems/add" || location.pathname.startsWith( "/lootitems/edit/"))  && (
@@ -25,7 +25,7 @@ function LootItemsPage() {
       )}
       
       {location.pathname === "/lootitems" && (<Button as={Link} to="/lootitems/add" mr={2} leftIcon={<BiPlus />} _hover={{ bg: "#7cfc7c" }}>
-          Add Loot Items
+          Add Loot Item
         </Button>
       )}
       </Flex>
