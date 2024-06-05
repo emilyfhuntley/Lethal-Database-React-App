@@ -30,10 +30,10 @@ const TripsHasLootItemsTable = () => {
 
   return (
     <Box p={4}>
-          <Heading as="h2" size="md" mb={4}>TripsHasLootItems Table</Heading>
+      <Text>The table below displays all loot collected on recorded trips. To create, update, or delete a piece of collected loot, please use the update button on the trips page.</Text>
       {tripshaslootitems.length === 0 ? (
-          <Box as="header" py={5} px={10} textAlign="center">
-          <Flex align="center" justify="center" direction="column">
+        <Box as="header" py={5} px={10} textAlign="center">
+        <Flex align="center" justify="center" direction="column">
         <RiCreativeCommonsZeroFill size={70} color="gray" />
         <Text bg='black' px={4} py={1} mt={5}>No items in TripsHasLootItems found.</Text>
         </Flex> 

@@ -11,14 +11,7 @@ import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr,
 function TripsHasLootItemsPage() {
   return (
     <Box p={4}>
-            <Heading as="h1" size="lg" mb={4}>TripsLootItems Intersection Page</Heading>
-      {/*<nav>*/}
-
-      {/* <a> <Link to="/tripshaslootitems">TripsLootItems Table</Link> </a> |
-
-      <a> <Link to="/tripshaslootitems/add">Add TripsLootItems</Link> </a> | */}
-
-      {/*</nav>*/}
+      <Heading as="h1" size="lg" mb={4}>Collected Loot</Heading>
       <Routes>
         <Route path="/" element={<TripsHasLootItemsTable />} />
         <Route path="/add" element={<CreateTripsHasLootItems />} />
