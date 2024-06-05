@@ -15,7 +15,7 @@ function EmployeesPage() {
   const location = useLocation();
   return (
     <Box p={4}>
-      <Heading as="h1" size="lg" mb={4}>Employees Page</Heading>
+      <Heading as="h1" size="lg" mb={4}>Employees</Heading>
       <Flex as="nav" justify="center" mb={4}>
       {(location.pathname == "/employees/add" || location.pathname.startsWith( "/employees/edit/"))  && (
         <Button as={Link} to="/employees" mr={2} leftIcon={<BiTable />} _hover={{ bg: "#7cfc7c" }}>
