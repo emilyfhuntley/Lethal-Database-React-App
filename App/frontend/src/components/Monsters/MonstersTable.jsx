@@ -36,7 +36,6 @@ const MonstersTable = () => {
 
   return (
     <Box p={4}>
-      <Heading as="h2" size="md" mb={4}>Monsters Table</Heading>
       {monsters.length === 0 ? ( // if no monsters found in database, display message stating data wasn't found
           <Box as="header" py={5} px={10} textAlign="center">
           <Flex align="center" justify="center" direction="column">
