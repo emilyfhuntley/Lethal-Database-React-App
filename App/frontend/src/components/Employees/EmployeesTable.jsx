@@ -36,7 +36,6 @@ const EmployeesTable = () => {
 
   return (
     <Box p={4}>
-      <Heading as="h2" size="md" mb={4}>Employees Table</Heading>
       {employees.length === 0 ? ( // if no employees found in database, display message stating data wasn't found
           <Box as="header" py={5} px={10} textAlign="center">
             <Flex align="center" justify="center" direction="column">

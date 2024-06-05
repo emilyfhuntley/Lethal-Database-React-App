@@ -7,7 +7,7 @@ import { Routes, Route, Link } from "react-router-dom";
 import CreateEmployee from "../components/Employees/CreateEmployee";
 import EmployeesTable from "../components/Employees/EmployeesTable";
 import UpdateEmployee from "../components/Employees/UpdateEmployee";
-import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer, Button} from "@chakra-ui/react";
+import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer, Button, Text} from "@chakra-ui/react";
 import { useLocation } from "react-router-dom";
 import { BiPlus, BiTable } from "react-icons/bi";
 
@@ -24,10 +24,11 @@ function EmployeesPage() {
       )}
       
       {location.pathname === "/employees" && (<Button as={Link} to="/employees/add" mr={2} leftIcon={<BiPlus />} _hover={{ bg: "#7cfc7c" }}>
-          Add Employees
+          Add Employee
         </Button>
       )}
       </Flex>
+      <Text>The table below displays all employees of The Company. Click the button above to add a new employee. To update or delete an employee, click the respective button in the same row as the employee.</Text>
       <Routes>
         <Route path="/" element={<EmployeesTable />} />
         <Route path="/add" element={<CreateEmployee />} />
