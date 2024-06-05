@@ -45,10 +45,10 @@ const Navbar = () => {
           <Button as={RouterLink} to="/trips" bg="rgba(0, 0, 0, 0.25)" color="#00FF00"  borderColor="#00FF00" variant="solid" borderRadius="0" border="dotted 2px" _hover={{ bg: "#1a1a1a" }} _active={{ bg: "#333333" }}>Trips</Button>
         </WrapItem>
         <WrapItem>
-          <Button as={RouterLink} to="/tripshasmonsters" bg="rgba(0, 0, 0, 0.25)" color="#00FF00"  borderColor="#00FF00" variant="solid" borderRadius="0" border="dotted 2px" _hover={{ bg: "#1a1a1a" }} _active={{ bg: "#333333" }}>TripsHasMonsters</Button>
+          <Button as={RouterLink} to="/tripshasmonsters" bg="rgba(0, 0, 0, 0.25)" color="#00FF00"  borderColor="#00FF00" variant="solid" borderRadius="0" border="dotted 2px" _hover={{ bg: "#1a1a1a" }} _active={{ bg: "#333333" }}>Monster Interactions</Button>
         </WrapItem>
         <WrapItem>
-          <Button as={RouterLink} to="/tripshaslootitems" bg="rgba(0, 0, 0, 0.25)" color="#00FF00"  borderColor="#00FF00" variant="solid" borderRadius="0" border="dotted 2px" _hover={{ bg: "#1a1a1a" }} _active={{ bg: "#333333" }}>TripsHasLootItems</Button>
+          <Button as={RouterLink} to="/tripshaslootitems" bg="rgba(0, 0, 0, 0.25)" color="#00FF00"  borderColor="#00FF00" variant="solid" borderRadius="0" border="dotted 2px" _hover={{ bg: "#1a1a1a" }} _active={{ bg: "#333333" }}>Collected Loot</Button>
         </WrapItem>
       </Wrap>
     </Box>
