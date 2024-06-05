@@ -36,6 +36,7 @@ const EmployeesTable = () => {
 
   return (
     <Box p={4}>
+    <Text>The table below displays all employees of The Company. Click the button above to add a new employee. To update or delete an employee, click the respective button in the same row as the employee.</Text>
       {employees.length === 0 ? ( // if no employees found in database, display message stating data wasn't found
           <Box as="header" py={5} px={10} textAlign="center">
             <Flex align="center" justify="center" direction="column">

@@ -28,7 +28,6 @@ function EmployeesPage() {
         </Button>
       )}
       </Flex>
-      <Text>The table below displays all employees of The Company. Click the button above to add a new employee. To update or delete an employee, click the respective button in the same row as the employee.</Text>
       <Routes>
         <Route path="/" element={<EmployeesTable />} />
         <Route path="/add" element={<CreateEmployee />} />
