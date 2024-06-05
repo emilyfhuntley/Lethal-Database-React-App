@@ -21,7 +21,7 @@ const Navbar = () => {
             <Image src="/lethal-company-steamdb.png" alt="Lethal Company Icon" boxSize="50px" />
           </ChakraLink>
           <Box flex ="1" textAlign="center"> 
-            <Heading as="h1" size="lg">Lethal Database</Heading>
+            <Heading as="h1" size="xl">Lethal Database</Heading>
           </Box>
         </Flex>
       </Flex>
