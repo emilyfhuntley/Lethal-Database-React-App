@@ -40,7 +40,7 @@ const TripsTable = ({ searchText }) => {
   const displayTrips = searchText ? filteredTrips : trips;
 
   return (
-    <Box p={4} maxWidth="90vw">
+    <Box p={4} maxWidth="1400px" mx="auto" textAlign="center">
       <Text>The table below displays all completed trips. Click the button above to add a new trip. To update or delete a trip, click the respective button in the same row as the trip. To search for a trip by employee please use the search bar below.</Text>
       {trips.length === 0 ? (
           <Box as="header" py={5} px={10} textAlign="center">
@@ -51,7 +51,7 @@ const TripsTable = ({ searchText }) => {
         </Box>
     ): (
         <TableContainer>
-        <Table variant='simple' maxW='1400px'>
+        <Table variant='simple' maxW='1400px' mx="auto">
         <Thead>
             {/*Create table headers for data to display on trips page */}
             <Tr>

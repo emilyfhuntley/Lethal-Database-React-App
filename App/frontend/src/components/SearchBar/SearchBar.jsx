@@ -26,6 +26,8 @@ function SearchBar({ inputText, setInputText }) {
       <Heading as="h2" size="md" mb={4}>Employee Search</Heading>
         <Input
           type="text"
+          maxW='1400px'
+          mx="auto"
           value={inputText}
           onChange={inputHandler}
           bg="rgba(0, 0, 0, 0.80)"
