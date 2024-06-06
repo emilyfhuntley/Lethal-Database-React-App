@@ -29,7 +29,7 @@ const TripsHasLootItemsTable = () => {
   }, []);
 
   return (
-    <Box p={4}>
+    <Box p={4} maxWidth="1000px" mx="auto" textAlign="center">
       <Text>The table below displays all loot collected on recorded trips. To create, update, or delete a piece of collected loot, please use the update button on the trips page.</Text>
       {tripshaslootitems.length === 0 ? (
         <Box as="header" py={5} px={10} textAlign="center">
@@ -43,12 +43,10 @@ const TripsHasLootItemsTable = () => {
           <Table variant='simple'>
             <Thead>
               <Tr>
-              <Th>Trip Loot Item ID</Th>
+              <Th>ID</Th>
               <Th>Trip Details</Th>
               <Th>Loot Name</Th>
               <Th>Quantity</Th>
-              {/* <th>Edit</th>
-              <th>Delete</th> */}
               </Tr>
             </Thead>
             <Tbody>

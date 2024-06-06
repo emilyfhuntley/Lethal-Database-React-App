@@ -12,7 +12,7 @@ function HomePage() {
       <Heading as="h1" size="xl" mb={10}>
         Home Page
       </Heading>
-      <Box display="flex" alignItems="center" justifyContent="center" mb={5} mx="auto" maxW='80%'>
+      <Box display="flex" alignItems="center" justifyContent="center" mb={5} mx="auto" maxW='1000px'>
         <Image
           src="/lethal-company-lethal-company-dance.gif"
           alt="Lethal Company Dancing GIF"

@@ -55,7 +55,7 @@ const TripsTable = ({ searchText }) => {
         <Thead>
             {/*Create table headers for data to display on trips page */}
             <Tr>
-            <Th>Trip ID</Th>
+            <Th>ID</Th>
             <Th>Date</Th>
             <Th>Quota Met</Th>
             <Th>Employee</Th>

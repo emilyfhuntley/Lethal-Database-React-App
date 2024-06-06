@@ -30,7 +30,7 @@ const LootItemsTable = () => {
   }, []);
 
   return (
-    <Box p={4}>
+    <Box p={4} maxWidth="1000px" mx="auto" textAlign="center">
       <Text>The table below displays all types of loot items discovered. Click the button above to add a new loot item. To update or delete loot item, click the respective button in the same row as the loot item.</Text>
       {lootItems.length === 0 ? ( // if no loot items found in database, display message stating data wasn't found
            <Box as="header" py={5} px={10} textAlign="center">
@@ -45,7 +45,7 @@ const LootItemsTable = () => {
         <Thead>
             {/*Create table headers for data to display on LootItems page */}
             <Tr>
-            <Th>Loot Item ID</Th>
+            <Th>ID</Th>
             <Th>Name</Th>
             <Th>Value</Th>
             <Th>Weight (lbs)</Th>

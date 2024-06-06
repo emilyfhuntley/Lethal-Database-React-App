@@ -35,8 +35,7 @@ const MonstersTable = () => {
   }, []);
 
   return (
-    <Box p={4}>
-      
+    <Box p={4} maxWidth="1000px" mx="auto" textAlign="center">
       <Text>The table below displays all encountered monsters. Click the button above to add a new monster. To update or delete a monster, click the respective button in the same row as the monster.</Text>
       {monsters.length === 0 ? ( // if no monsters found in database, display message stating data wasn't found
           <Box as="header" py={5} px={10} textAlign="center">
@@ -51,7 +50,7 @@ const MonstersTable = () => {
         <Thead>
             {/*Create table headers for data to display on monsters page */}
             <Tr>
-            <Th>Monster ID</Th>
+            <Th>ID</Th>
             <Th>Species</Th>
             <Th>Killable</Th>
             <Th>Location</Th>

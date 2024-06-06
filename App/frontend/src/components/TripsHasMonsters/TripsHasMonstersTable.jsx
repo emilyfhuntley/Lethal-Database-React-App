@@ -37,7 +37,7 @@ const TripsHasMonstersTable = () => {
   }, []);
 
   return (
-    <Box p={4}>
+    <Box p={4} maxWidth="1000px" mx="auto" textAlign="center">
       <Text>The table below displays all encounters with monsters on recorded trips. To create, update, or delete a monster encounter for a trip, please use the update button on the trips page.</Text>
       {tripshasmonsters.length === 0 ? (
           <Box as="header" py={5} px={10} textAlign="center">
@@ -51,12 +51,10 @@ const TripsHasMonstersTable = () => {
           <Table variant='simple'>
             <Thead>
               <Tr>
-                <Th>Trip Monster ID</Th>
+                <Th>ID</Th>
                 <Th>Trip Details</Th>
                 <Th>Monster Species</Th>
-                <Th>Killed</Th>
-                {/*<Th>Edit</Th>
-                <Th>Delete</Th>*/}
+                <Th>Killed?</Th>
               </Tr>
             </Thead>
             <Tbody>
