@@ -8,7 +8,7 @@ export const customTheme = extendTheme({
   styles: {
     global: {
       body: {
-        background: "radial-gradient(#005000, black 130%)",
+        background: "radial-gradient(#003500, black 100%)",
         color: "#00ff00",
         backgroundSize: "100% 100%",
         minHeight: "100vh",
