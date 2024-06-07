@@ -1,20 +1,5 @@
 # CS 340: Lethal Database
 
-<!--
-## Upgrades for future
-* Add a comment below or remove items if needed:
-- ensure that github repo lets the public clone, but not commit/change main???
-- Re-build to ensure new ports work on dist
-- Edit frontend tables to show better data and examples on how to JOIN and do other stuff
-- Edit frontend forms to match dynamic dropdown requirement and not use typed id numbers
-- Currently a tutorial for flip servers only. Modify instructions to ensure that this works with Windows or mac operating systems also.
-- Update any UI screenshots if changes are made.
--
--
--
--->
-
-<!-- Dont forget to upgrade the Table of Contents prior to Commits -->
 ## Table of Contents
 1. [Contributions and Citations](#contributions-and-citations)
 2. [Project Description](#project-description)
@@ -22,8 +7,8 @@
 4. [Getting Started](#getting-started)
 6. [Usage](#usage)
 7. [Code Structure](#structure)
-8. [Entity Relationship Diagram](#erd)
-9. [Database Schema](#schema)
+8. [Entity Relationship Diagram](#entity-relationship-diagram)
+9. [Database Schema](#database-schema)
 
 ## Contributions and Citations
 
@@ -213,4 +198,50 @@ the form above and the intersection tables below.
 ![Loot Colleted](images-readme/TripsHasLoot.png)
 ![Monsters Encountered](images-readme/TripsHasMonsters.png)
 
+## Code Structure
 
+### Frontend
+Most of the code for the frontend can be found by navigation to the src folder –
+```App/frontend/src``` 
+From the SRC folder, you can find folders for components and pages, as well as
+the main app files.
+- **Pages**: The individual web page files can be found in the pages folder.
+- **Components**: The component files are located within the components folder.
+- **NavBar**: The navigational bar at the top of the webpage can be found within
+  the navbar folder and the NavBar component located within.
+- **Entity-Specific Components**: Each database entity has its own folder for
+  components. Components in the database entity named folders will contain
+  components for the create page, the read table page, a separate component to
+  render the rows of the read table and a component for the update page as shown
+  below. This layout will be consistent for each of the named entities –
+  Employees, LootItems, Monsters, Moons, Trips, TripsHasLootItems,
+  TripsHasMonsters. 
+- **Reset Button**: For the reset database button on the home page, the reusable
+  component can be found in the Buttons folder under the ResetButton component.
+- **Search Bar**: The search bar on the Trips page is located as a component within
+  the SearchBar folder, component file named SearchBar.
+- **Dropdowns**: The Dropdowns folder contains the components that are able to
+  dynamically fetch data from their respective tables in the database and
+  populate them in either select dropdown menus for employees and moons, or in
+  input checkboxes for monsters and loot items.
+
+### Backend
+The backend folder contains the information to be requested from the database
+and sent to the frontend.
+- **Database Configurations**: The database folder contains a file for
+  configuring the database credentials for requests to it in the config.js file.
+  The ```ddl.sql``` file contains the MySQL code needed to initialize and
+  populate the database contents. The ```dml.sql``` file contains the queries
+  that are used within the controller files to send queries to the database.
+- **Controllers**: The controllers folder contains separate files that are used
+  for the CRUD operations of each respective table. These files are where
+  queries are sent to the database and the response is sent to the frontend.
+- **Routes**: The routes folder contains the Express.js routing modules that
+  import the respective controller and defines the routes for HTTP methods GET,
+  POST, PUT and DELETE operations for the CRUD operations.
+
+## Entity Relationship Diagram
+![ERD](images-readme/Lethal_ERD.png)
+
+## Database Schema
+![Schema](images-readme/LethalDB_Schema.png)
