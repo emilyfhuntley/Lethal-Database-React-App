@@ -15,10 +15,7 @@
 This guide was developed by [Fadi Othman](https://github.com/fadiothman22) and
 [Emily Huntley](https://github.com/emilyfhuntley) for the completion of the
 final project in Oregon State University's CS340: Introduction to Databases
-class. 
-
-The basic foundation of this website was provided by the Oregon State University
-Course CS340 Course. The source code was provided as part of the [React Starter
+class. The source code was provided as part of the [React Starter
 App](https://github.com/osu-cs340-ecampus/react-starter-app) code. The basic
 layout of the website, tables for viewing, add forms, edit forms, deleting
 entries, backend controller logic, file structure and more was based on and
@@ -165,23 +162,31 @@ The remaining pages on this website are used to implement the CRUD operations of
 
 ### Basic Table Interactions
 ![Employees Page](images-readme/Employees.png)
+
 - Read: To read the data from  a table, please navigate to the respective page.
   Within the page, you’ll find a table that reads what is stored in the database
   in separate rows for that entity.
+
 ![Employees Read](images-readme/Employees_Read.png)
+
 - Create: To create an entry into this database for the Employees, Monsters,
   Loot Items, Moons, or Trips tables, simply click the add button located above
   the table, and fill in the required fields, and then click the Create button
   at the bottom of the add form that is automatically opened up.
+
 ![Employees Add Button](images-readme/Employees_Add_Button.png)
 ![Employees Add](images-readme/Employees_Add.png)
+
 - Update: To edit an entry, simply click the pencil symbol under the edit column
   for the row you wish to edit. Previously existing data if any is prefilled
   upon opening the edit form.
+
 ![Employees Edit Button](images-readme/Employees_Edit_Button.png)
 ![Employees Update](images-readme/Employees_Update.png)
+
 - Delete: To delete an entry, click the trash can symbol under the delete column
   for the row you wish to delete. 
+
 ![Employees Delete Button](images-readme/Employees_Delete_Button.png)
 
 ### Intersection Tables
@@ -192,9 +197,12 @@ tables, please use the Trips page for these operations. For loot items and
 monsters, there are checkboxes featured on the Trips creation/update forms that
 will automatically insert, update, or delete entries depending on which
 checkboxes are selected or unselected.
+
 ![Trips Update](images-readme/Trips_Update.png)
+
 Note how the information for the trip on 2/21/2019 to Assurance matches between
 the form above and the intersection tables below.
+
 ![Loot Colleted](images-readme/TripsHasLoot.png)
 ![Monsters Encountered](images-readme/TripsHasMonsters.png)
 
