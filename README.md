@@ -1,7 +1,4 @@
-<<<<<<< HEAD
-# Lethal-Database-React-Starter-App
-=======
-# CS 340 React Starter Guide
+# CS 340: Lethal Database
 
 <!--
 ## Upgrades for future
@@ -19,21 +16,21 @@
 
 <!-- Dont forget to upgrade the Table of Contents prior to Commits -->
 ## Table of Contents
-1. [Contributions](#contributions)
-2. [TLDR](#tldr)
-3. [Overview](#overview)
-4. [Resources](#resources)
-5. [Getting Started](#getting-started)
-6. [Backend Setup (Node.js/Express)](#backend-setup-nodejsexpress)
-7. [Frontend Setup (Vite)](#frontend-setup-vite)
-8. [React and Node.js Assignment - Connecting to a MySQL Database](#react-and-nodejs-assignment---connecting-to-a-mysql-database)
-9. [Understanding Terminal Commands and NPM Scripts](#understanding-terminal-commands-and-npm-scripts)
-10. [Build and Deploy](#build-and-deploy)
-11. [Screenshots of Build and API Served With Forever](#build-and-api-served-with-forever)
+1. [Acknowledgements and Citations](#acknowledgements)
+2. [Project Description](#description)
+3. [Technologies Used](#technologies)
+4. [Getting Started](#getting-started)
+6. [Usage](#usage)
+7. [Code Structure](#structure)
+8. [Entity Relationship Diagram](#erd)
+9. [Database Schema](#schema)
 
 ## Contributions
 
-This guide was developed by [Devin Daniels](https://github.com/devingdaniels) and [Zachary Maes](https://github.com/zacmaes) under the supervision of [Dr. Michael Curry](mailto:michael.curry@oregonstate.edu) and [Dr. Danielle Safonte](mailto:danielle.safonte@oregonstate.edu).
+This guide was developed by [Fadi Othman] (https://github.com/fadiothman22) and
+[Emily Huntley](https://github.com/emilyfhuntley) for the completion of the
+final project in Oregon State University's CS340: Introduction to Databases
+class. 
 
 
 ## TLDR
@@ -966,4 +963,3 @@ Please see the git and github guide and videos on Canvas.
 
 [Summarize the purpose of the guide and what students should have achieved upon completion.] -->
 
->>>>>>> master
