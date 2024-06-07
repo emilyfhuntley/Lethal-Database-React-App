@@ -16,7 +16,7 @@
 
 <!-- Dont forget to upgrade the Table of Contents prior to Commits -->
 ## Table of Contents
-1. [Acknowledgements and Citations](#acknowledgements)
+1. [Contributions and Citations](#contributions-and-citations)
 2. [Project Description](#description)
 3. [Technologies Used](#technologies)
 4. [Getting Started](#getting-started)
@@ -25,7 +25,7 @@
 8. [Entity Relationship Diagram](#erd)
 9. [Database Schema](#schema)
 
-## Contributions
+## Contributions and Citations
 
 This guide was developed by [Fadi Othman] (https://github.com/fadiothman22) and
 [Emily Huntley](https://github.com/emilyfhuntley) for the completion of the
