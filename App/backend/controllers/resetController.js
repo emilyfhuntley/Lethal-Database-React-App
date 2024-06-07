@@ -135,14 +135,12 @@ const resetDatabase = async (req, res) => {
 
     // Insert sample data into Trips
     await db.query(`
-    INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID)
-    VALUES 
-    ('2018-09-27', 1, 'foggy', 3, 3),
-    ('2019-01-03', 1, 'clear', 1, 5),
-    ('2019-02-21', 1, 'rainy', 2, 2),
-    ('2020-05-27', 0, 'eclipsed', 4, 2),
-    ('2020-06-19', 1, 'clear', 3, 1);
-    
+    INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID) VALUES 
+    ('2018-09-27', 1, 'foggy', (SELECT Moons.moonID FROM Moons WHERE Moons.name = 'Vow'), (SELECT Employees.employeeID FROM Employees WHERE Employees.firstName = 'Desmond' AND Employees.lastName = 'James') ),
+    ('2019-01-03', 1, 'clear', (SELECT Moons.moonID FROM Moons WHERE Moons.name = 'Experimentation'), (SELECT Employees.employeeID FROM Employees WHERE Employees.firstName = 'Ava' AND Employees.lastName = 'Patel') ),
+    ('2019-02-21', 1, 'rainy', (SELECT Moons.moonID FROM Moons WHERE Moons.name = 'Assurance'), (SELECT Employees.employeeID FROM Employees WHERE Employees.firstName = 'Richard' AND Employees.lastName = 'Smith') ),
+     ('2020-05-27', 0, 'eclipsed', (SELECT Moons.moonID FROM Moons WHERE Moons.name = 'Dine'), (SELECT Employees.employeeID FROM Employees WHERE Employees.firstName = 'Richard' AND Employees.lastName = 'Smith') ),
+    ('2020-06-19', 0, 'clear', (SELECT Moons.moonID FROM Moons WHERE Moons.name = 'Vow'), (SELECT Employees.employeeID FROM Employees WHERE Employees.firstName = 'Sigurd' AND Employees.lastName = 'Davis') );
     `);
 
     // Insert sample data into Monsters
@@ -172,24 +170,23 @@ const resetDatabase = async (req, res) => {
     await db.query(`
     INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity)
     VALUES 
-    (1, 1, 3),
-    (2, 2, 1),
-    (3, 1, 2),
-    (3, 2, 2),
-    (4, 3, 1);
-    
+    ((SELECT Trips.tripID FROM Trips WHERE Trips.tripID = 1), (SELECT LootItems.lootItemID FROM LootItems WHERE LootItems.lootItemID = 1), 3),
+    ((SELECT Trips.tripID FROM Trips WHERE Trips.tripID = 2), (SELECT LootItems.lootItemID FROM LootItems WHERE LootItems.lootItemID = 2), 1),
+    ((SELECT Trips.tripID FROM Trips WHERE Trips.tripID = 3), (SELECT LootItems.lootItemID FROM LootItems WHERE LootItems.lootItemID = 1), 2),
+    ((SELECT Trips.tripID FROM Trips WHERE Trips.tripID = 3), (SELECT LootItems.lootItemID FROM LootItems WHERE LootItems.lootItemID = 2), 2),
+    ((SELECT Trips.tripID FROM Trips WHERE Trips.tripID = 4), (SELECT LootItems.lootItemID FROM LootItems WHERE LootItems.lootItemID = 3), 1);
     `);
 
     // Insert sample data into TripsHasMonsters
     await db.query(`
     INSERT INTO TripsHasMonsters (tripID, monsterID, killed)
     VALUES 
-    (1, 1, 0),
-    (1, 4, 0),
-    (3, 2, 1),
-    (3, 1, 1),
-    (4, 3, 0),
-    (5, 6, 1);
+    ((SELECT Trips.tripID FROM Trips WHERE Trips.tripID = 1), (SELECT Monsters.monsterID FROM Monsters WHERE Monsters.monsterID = 1), 0),
+    ((SELECT Trips.tripID FROM Trips WHERE Trips.tripID = 1), (SELECT Monsters.monsterID FROM Monsters WHERE Monsters.monsterID = 4), 0),
+    ((SELECT Trips.tripID FROM Trips WHERE Trips.tripID = 3), (SELECT Monsters.monsterID FROM Monsters WHERE Monsters.monsterID = 2), 1),
+    ((SELECT Trips.tripID FROM Trips WHERE Trips.tripID = 3), (SELECT Monsters.monsterID FROM Monsters WHERE Monsters.monsterID = 1), 1),
+    ((SELECT Trips.tripID FROM Trips WHERE Trips.tripID = 4), (SELECT Monsters.monsterID FROM Monsters WHERE Monsters.monsterID = 3), 0),
+    ((SELECT Trips.tripID FROM Trips WHERE Trips.tripID = 5), (SELECT Monsters.monsterID FROM Monsters WHERE Monsters.monsterID = 6), 1);
     `);
 
     // Re-enable foreign key checks
