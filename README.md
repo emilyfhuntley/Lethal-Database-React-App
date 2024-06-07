@@ -163,13 +163,13 @@ The remaining pages on this website are used to implement the CRUD operations of
 ### Basic Table Interactions
 ![Employees Page](images-readme/Employees.png)
 
-- Read: To read the data from  a table, please navigate to the respective page.
+- **Read**: To read the data from  a table, please navigate to the respective page.
   Within the page, you’ll find a table that reads what is stored in the database
   in separate rows for that entity.
 
 ![Employees Read](images-readme/Employees_Read.png)
 
-- Create: To create an entry into this database for the Employees, Monsters,
+- **Create**: To create an entry into this database for the Employees, Monsters,
   Loot Items, Moons, or Trips tables, simply click the add button located above
   the table, and fill in the required fields, and then click the Create button
   at the bottom of the add form that is automatically opened up.
@@ -177,14 +177,14 @@ The remaining pages on this website are used to implement the CRUD operations of
 ![Employees Add Button](images-readme/Employees_Add_Button.png)
 ![Employees Add](images-readme/Employees_Add.png)
 
-- Update: To edit an entry, simply click the pencil symbol under the edit column
+- **Update**: To edit an entry, simply click the pencil symbol under the edit column
   for the row you wish to edit. Previously existing data if any is prefilled
   upon opening the edit form.
 
 ![Employees Edit Button](images-readme/Employees_Edit_Button.png)
 ![Employees Update](images-readme/Employees_Update.png)
 
-- Delete: To delete an entry, click the trash can symbol under the delete column
+- **Delete**: To delete an entry, click the trash can symbol under the delete column
   for the row you wish to delete. 
 
 ![Employees Delete Button](images-readme/Employees_Delete_Button.png)
