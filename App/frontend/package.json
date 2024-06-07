@@ -1,5 +1,5 @@
 {
-  "name": "cs340-react-starter-app-frontend",
+  "name": "lethal_database-app-frontend",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,8 +11,8 @@
     "preview": "vite preview"
   },
   "contributors": [
-    "Devin Daniels <github.com/devingdaniels>",
-    "Zac Maes <github.com/zacmaes>"
+    "Fadi Othman <github.com/fadiothman22>",
+    "Emily Huntley <github.com/emilyfhuntley>"
   ],
   "dependencies": {
     "@chakra-ui/react": "^2.8.2",
