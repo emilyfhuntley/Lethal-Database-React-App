@@ -1,4 +1,4 @@
-//Citation for the following function SearchBar:
+//Citation for the following function ResetButton:
 //Date: 05/18/2024
 //Adapted from:
 //Source URL: https://www.robinwieruch.de/react-button/

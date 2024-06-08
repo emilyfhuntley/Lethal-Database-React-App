@@ -1,5 +1,5 @@
 {
-  "name": "cs340-react-starter-app-backend",
+  "name": "lethal-database-app-backend",
   "version": "1.0.0",
   "description": "This is the backend express API that connects the frontend to the mariadb database",
   "main": "server.js",
@@ -8,8 +8,8 @@
     "serve": "npx forever start server.js"
   },
   "contributors": [
-    "Devin Daniels <https://github.com/devingdaniels>",
-    "Zac Maes <https://github.com/zacmaes>"
+    "Fadi Othman <github.com/fadiothman22>",
+    "Emily Huntley <github.com/emilyfhuntley>"
   ],
   "license": "ISC",
   "dependencies": {

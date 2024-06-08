@@ -1,8 +1,7 @@
--- These are some Database Manipulation queries for a partially implemented Project Website 
--- using the bsg database.
--- Your submission should contain ALL the queries required to implement ALL the
--- functionalities listed in the Project Specs.
-
+-- Citation for the following dml.sql file:
+-- Date: 05/05/2024
+-- Based on and adapted from the OSU bsg_sample_data_manipulation_queries.sql:
+-- Source URL: https://canvas.oregonstate.edu/courses/1958399/assignments/9589658
 
 ---------------------------------
 -- Employees 

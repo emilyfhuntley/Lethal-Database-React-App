@@ -1,7 +1,7 @@
 -- Project Group 27
 -- Members: Fadi Othman and Emily Huntley
 -- Project Title: Lethal Database
--- Assignment: Step 2 (Draft)
+-- Assignment: Step 6
 -- Idea source: The major themes of this database are inspired by the video game
 --              Lethal Company by Zeekerss, retrieved 5/8/2024 and found here: 
 --              https://store.steampowered.com/app/1966720/Lethal_Company/

@@ -1,3 +1,8 @@
+ /*Citation for html::after:
+  Date: written 9/11/2018, retrieved 5/27/2024
+  Styling intended to mimic the look of old-school monitors adapted from example
+  Source URL: https://css-tricks.com/old-timey-terminal-styling/  */ 
+
 html {
   display: flex;
   justify-content: center;
@@ -12,10 +17,6 @@ body{
   text-shadow: 0 0 5px #00ff00;
 }
 
- /*Background and repeating linear gradient intended to mimic old-school
- monitors, adapted from this example written by Chris Coyier on 9/11/2018,
- retrieved 5/27/2024:
- https://css-tricks.com/old-timey-terminal-styling/  */ 
 html::after {
   content: "";
   position: absolute;

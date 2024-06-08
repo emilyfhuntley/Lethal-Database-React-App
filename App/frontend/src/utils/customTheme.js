@@ -1,5 +1,15 @@
+// Citation for body styling
+// Date: written 9/11/2018, retrieved 5/27/2024
+// Background intended to mimic old-school monitors adapted from example:
+// Source URL: https://css-tricks.com/old-timey-terminal-styling/ 
+
+// Citations for Chakra UI Configurations:
+// Date: 05/28/2024
+// Based on Custom Theme documentation provided on Chakra UI's website:
+// Source URL: https://v2.chakra-ui.com/docs/styled-system/customize-theme
+
+
 import { Table, Thead, border, extendTheme } from "@chakra-ui/react";
-// import { radial } from "@chakra-ui/theme-tools";
 import '@fontsource/workbench';
 import '@fontsource/sixtyfour';
 import '@fontsource/dotgothic16';
