@@ -80,8 +80,7 @@ const createTrip = async (req, res) => {
     // Query for insterting new trips
     const tripQuery = "INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID) VALUES (?, ?, ?, ?, ?)";
 
-    // Disable Foreign Key Checks temporarily to allow for NULL employee to be set
-    //await db.query("SET FOREIGN_KEY_CHECKS=0;");
+
     console.log('employeeID:', employeeID);
     // Insert the new trip into database, store response in tripResponse
     const [tripResponse] = await db.query(tripQuery, [
@@ -91,9 +90,6 @@ const createTrip = async (req, res) => {
         moonID, 
         employeeID
       ]);
-
-    // Re-enable foreign key checks
-    //await db.query("SET FOREIGN_KEY_CHECKS=1");
 
     // Extract trip ID from newly created trip response
     const tripID = tripResponse.insertId;
@@ -215,19 +211,6 @@ const updateTrip = async (req, res) => {
         ];
 
 
-        // Perform the update for each loot item
-        // Handles the case of updating an existing entry in TripsHasLootItems - tripLootItemID is not null as set in lootItems previously
-        //if (lootItemsValues[3] != null) {
-          //const lootItemsQuery = "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?";
-          //await db.query(lootItemsQuery, lootItemsValues);
-        //}
-        // If the tripID and lootItemID combination was not previously added to TripsHasLootItems, create this entry in this table 
-        //else {
-          //const lootItemsQuery = "INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity) VALUES (?, ?, ?)";
-          //await db.query(lootItemsQuery, lootItemsValues);
-        //}
-      //}
-
       // If the loot item already exists in the intersection table TripsHasLootItems, run the update query. If it doesn't run the insert query. 
       const lootItemsQuery = lootItemsValues[3] ? "UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = ?" : "INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity) VALUES (?, ?, ?)";
       await db.query(lootItemsQuery, lootItemsValues);
@@ -279,21 +262,6 @@ const updateTrip = async (req, res) => {
           monster.tripMonsterID,
         ];
 
-        //console.log('monstersValues:', monstersValues);
-        //console.log('tripMonsterID:', monstersValues[3]);
-        // Perform the update for each monster
-        // Handles the case of updating an existing entry in TripsHasMonsters - tripMonserID is not null as set in monsters previously
-        //if (monstersValues[3] != null) {
-         //const monstersQuery = "UPDATE TripsHasMonsters SET tripID=?, monsterID=?, killed=? WHERE tripMonsterID = ?";
-          //await db.query(monstersQuery, monstersValues);
-        //} 
-        // If the tripID and monsterID combination was not previously added to TripsHasMonsters, create this entry in this table 
-        //else {
-          //const monstersQuery = "INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (?, ?, ?)";
-          //await db.query(monstersQuery, monstersValues);
-        //}
-      //}
-
       
       // If the loot item already exists in the intersection table TripsHasLootItems, run the update query. If it doesn't run the insert query. 
         const monstersQuery = monstersValues[3] ? "UPDATE TripsHasMonsters SET tripID=?, monsterID=?, killed=? WHERE tripMonsterID = ?" : "INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (?, ?, ?)";
@@ -334,19 +302,8 @@ const deleteTrip= async (req, res) => {
       return res.status(404).send("Trip not found");
     }
 
-    // Delete related records from the intersection table (see FK contraints bsg_cert_people)
-    //const [response] = await db.query(
-      //"DELETE FROM bsg_cert_people WHERE pid = ?",
-      //[personID]
-    //);
 
-    //console.log(
-      //"Deleted",
-      //response.affectedRows,
-      //"rows from bsg_cert_people intersection table"
-    //);
-
-    // Delete the moon from Moons
+    // Delete the trip from Trips
     await db.query("DELETE FROM Trips WHERE tripID  = ?", [tripID]);
 
     // Return the appropriate status code

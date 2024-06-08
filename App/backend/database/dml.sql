@@ -9,10 +9,10 @@
 ---------------------------------
 
 -- get all employees and their data for List Employee page
-SELECT employeeID, firstName, lastName, rank, status FROM Employees;
+SELECT * FROM Employees;
 
 -- get a single employee's data for the Update Employee form
-SELECT employeeID, firstName, lastName, rank, status FROM Employees WHERE employeeID = :employeeID_selected_from_employees_page;
+SELECT * FROM Employees WHERE employeeID = :employeeID_selected_from_employees_page;
 
 -- add a new employee
 INSERT INTO Employees (firstName, lastName, rank, status) VALUES (:firstNameInput, :lastNameInput, :rankInput, :statusInput );
@@ -23,17 +23,27 @@ UPDATE Employees SET firstName = :firstNameInput, lastName = :lastNameInput, ran
 -- delete a employee
 DELETE FROM Employees WHERE employeeID = :employeeID_selected_from_employees_page;
 
+-- check for existence of employee with matching employeeID
+SELECT 1 FROM Employees WHERE employeeID = ?
 
 ---------------------------------
 -- Trips
 ---------------------------------
 
 -- get all Moon IDs and Names to populate the Moon dropdown
-SELECT moonID, name from Moons;
+SELECT * from Moons;
 
 -- get all employee IDs and Names to populate the Employee dropdown
+SELECT * from Employees;
 
--- get all trip IDs for list Trips page
+-- get all lootItem IDs and Names to populate the LootItems dropdown
+SELECT * from LootItems;
+
+-- get all monster IDs and species to populate the Monsters dropdown
+SELECT * from Monsters;
+
+
+-- get all trip IDs for list Trips page, as well as intersection table data for TripsHasMonsters and TripsHasLootItems
 SELECT Trips.tripID, 
     Trips.date, 
      CASE Trips.quotaMet
@@ -43,8 +53,8 @@ SELECT Trips.tripID,
     CONCAT(Employees.firstName, ' ', Employees.lastName) AS employee, 
     Moons.name AS moon_name, 
     Trips.weather, 
-    GROUP_CONCAT(DISTINCT CONCAT(LootItems.name, ' (', TripsHasLootItems.quantity, ')')) AS loot_items,
-    GROUP_CONCAT(DISTINCT CONCAT(Monsters.species, 
+    GROUP_CONCAT(DISTINCT CONCAT(' ', LootItems.name, ' (', TripsHasLootItems.quantity, ')')) AS loot_items,
+    GROUP_CONCAT(DISTINCT CONCAT(' ', Monsters.species, 
                                  CASE 
                                      WHEN TripsHasMonsters.killed = 1 THEN CONCAT(' (Killed)') 
                                      ELSE '' 
@@ -65,11 +75,7 @@ GROUP BY Trips.tripID,
 
 
 -- get a single trip's data for the Update Trip form
-SELECT Trips.tripID, Trips.date, Trips.quotaMet, CONCAT(Employees.firstName, ' ', Employees.lastName) AS employee, Moons.name AS moon, weather FROM  Trips 
-    INNER JOIN Moons ON Trips.moonID = Moons.moonID 
-    INNER JOIN Employees ON Trips.employeeID = Employees.employeeID
-WHERE 
-    Employees.employeeID = :employeeID_selected_from_employees_page AND Trips.tripID = :tripID_selected_from_trips_page;
+SELECT * FROM Trips WHERE tripID = :tripID_selected_from_trips_pag;
 
 -- add a new trip
 INSERT INTO Trips (date, quotaMet, weather, moonID, employeeID) VALUES (:dateInput, :quotaMetInput, :weatherInput, :moonInput, :employeeIDInput);
@@ -80,15 +86,43 @@ UPDATE Trips SET date = :dateInput, quotaMet = :quotaMetInput, employeeID = :emp
 -- delete a trip
 DELETE FROM Trips WHERE tripID = :tripID_selected_from_trips_page;
 
+-- Check if trip exists with matching tripID
+SELECT 1 FROM Trips WHERE tripID = ?
+
+-- associate a loot item with a trip (M-to-M relationship addition)
+INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity) VALUES (:tripIDnput, :lootItemIDInput, :quantityInput);
+
+-- associate a monster with a trip (M-to-M relationship addition)
+INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (:tripIDInput, :monsterIDInput, :killedInput);
+
+-- get all TripsHasLootItems data for the update Trips form for updating M:N entriees
+SELECT tripLootItemID, lootItemID, quantity FROM TripsHasLootItems WHERE tripID = :tripIDInput
+
+-- update a TripsHasLootItems entry based on quantity selected
+UPDATE TripsHasLootItems SET tripID=?, lootItemID=?, quantity=? WHERE tripLootItemID = :tripIDInput
+
+-- delete a TripsHasLootItems entry if lootItem checkbox is unselected
+DELETE FROM TripsHasLootItems WHERE tripLootItemID = :tripIDInput
+
+-- get all TripsHasMonsters data for the update Trips form for updating M:N entriees
+SELECT tripMonsterID, monsterID, killed FROM TripsHasMonsters WHERE tripID = :tripIDInput
+
+-- update a TripsHasMonsters entry based on monster killed selection
+UPDATE TripsHasMonsters SET tripID=?, monsterID=?, killed=? WHERE tripMonsterID = ?
+
+-- delete a TripsHasMonsters entry if monster species checkbox is unselected
+DELETE FROM TripsHasMonsters WHERE tripMonsterID = ?
+
+
 ---------------------------------
 --LootItems
 ---------------------------------
 
 -- get all Loot Items data for list Loot Item page
-SELECT lootItemID, name, value, weight, action FROM LootItems;
+SELECT * FROM LootItems;
 
 -- get a single loot item's data for the Update Loot Item form
-SELECT lootItemID, name, value, weight, action FROM LootItems WHERE lootItemID = :lootItemID_selected_from_loot_items_page;
+SELECT * FROM LootItems WHERE lootItemID = :lootItemID_selected_from_loot_items_page;
 
 -- add a new loot item
 INSERT INTO LootItems (name, value, weight, action) VALUES (:nameInput, :valueInput, :weightInput, :actionInput);
@@ -99,10 +133,12 @@ UPDATE LootItems SET name = :nameInput, value = :valueInput, weight = weightInpu
 -- delete a loot item
 DELETE FROM LootItems WHERE lootItemID = :lootItemID_selected_from_loot_items_page;
 
+-- check for existence of loot item with matching ID
+SELECT 1 FROM LootItems WHERE lootItemID = ?
+
 ---------------------------------
 -- Monsters
 ---------------------------------
-
 
 -- get all Monsters data for list Monsters page
 SELECT monsterID, species,
@@ -128,6 +164,9 @@ UPDATE Monsters SET species = :speciesInput, killable = :killableInput, location
 -- delete a monster
 DELETE FROM Monsters WHERE monsterID = :monsterID_selected_from_monsters_page;
 
+-- check for existence of monster with matching ID
+SELECT 1 FROM Monsters WHERE monsterID = ?
+
 ---------------------------------
 -- Moons
 ---------------------------------
@@ -147,6 +186,9 @@ UPDATE Moons SET name = :nameInput, visitCost = :visitCostInput, riskLevel = :ri
 -- delete a moon
 DELETE FROM Moons WHERE moonID = :moonID_selected_from_moons_page;
 
+-- check for existence of moon with matching ID
+SELECT 1 FROM Moons WHERE moonID = ?
+
 
 ---------------------------------
 -- TripsHasLootItems
@@ -156,19 +198,18 @@ DELETE FROM Moons WHERE moonID = :moonID_selected_from_moons_page;
 SELECT tripLootItemID, tripID, lootItemID, quantity FROM TripsHasLootItems;
 
 -- M-to-M intersection table example usage
-SELECT 
-    TripsHasLootItems.tripLootItemID,
-    CONCAT(Moons.name, ', ',Trips.date) AS Trip,
-    LootItems.name AS 'Loot Name',
-    TripsHasLootItems.quantity
-FROM Trips
-INNER JOIN TripsHasLootItems ON Trips.tripID = TripsHasLootItems.tripID
-INNER JOIN LootItems ON TripsHasLootItems.lootItemID = LootItems.lootItemID
-INNER JOIN Moons ON Trips.moonID = Moons.moonID
-ORDER BY TripsHasLootItems.tripLootItemID;
+SELECT TripsHasLootItems.tripLootItemID,
+    CONCAT(Trips.tripID, ': ', Moons.name, ', ', Trips.date) AS trip,
+      LootItems.name,
+      TripsHasLootItems.quantity
+    FROM TripsHasLootItems
+    LEFT JOIN Trips ON TripsHasLootItems.tripID = Trips.tripID 
+    INNER JOIN Moons ON Trips.moonID = Moons.moonID 
+    LEFT JOIN LootItems ON TripsHasLootItems.lootItemID = LootItems.lootItemID
+    GROUP BY TripsHasLootItems.tripLootItemID
 
 -- get a single TripsHasLootItems data for the update TripsHasLootItems form
-SELECT tripLootItemID, tripID, lootItemID, quantity FROM TripsHasLootItems WHERE tripLootItemID = :tripLootItemID_selected_from_browse_TripsHasLootItems_page;
+SELECT tripLootItemID, tripID, lootItemID, quantity FROM TripsHasLootItems WHERE tripLootItemID = :tripLootItemID_selected_from_Trips_form;
 
 -- associate a loot item with a trip (M-to-M relationship addition)
 INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity) VALUES (:tripIDnput, :lootItemIDInput, :quantityInput);
@@ -177,7 +218,10 @@ INSERT INTO TripsHasLootItems (tripID, lootItemID, quantity) VALUES (:tripIDnput
 UPDATE TripsHasLootItems SET tripID = :tripIDInput, lootItemID = :lootItemIDInput, quantity = :quantityInput WHERE tripLootItemID = :tripLootItemID_input;
 
 -- disassociate a loot item from a trip (M-to-M relationship deletion)
-DELETE FROM TripsHasLootItems WHERE tripLootItemID = :tripLootItemID_selected_from_browse_TripsHasLootItems_page;
+DELETE FROM TripsHasLootItems WHERE tripLootItemID = :tripLootItemID_selected_from_Trips_form;
+
+-- check for existence of tripLootItem with matching ID
+SELECT 1 FROM TripsHasLootItems WHERE tripLootItemID = ?
 
 ---------------------------------
 -- TripsHasMonsters
@@ -186,23 +230,23 @@ DELETE FROM TripsHasLootItems WHERE tripLootItemID = :tripLootItemID_selected_fr
 -- get all data for TripsHasMonsters
 SELECT tripMonsterID, tripID, monsterID, killed FROM TripsHasMonsters;
 
--- M-to-M intersection table example usage
-SELECT
-    TripsHasMonsters.tripMonsterID,
-    CONCAT(Moons.name, ', ', Trips.date) AS trip,
-    Monsters.species AS 'Monster Species',
+-- M-to-M intersection table display for table
+SELECT TripsHasMonsters.tripMonsterID,
+    CONCAT(Trips.tripID, ': ', Moons.name, ', ', Trips.date) AS trip,
+    Monsters.species,
     CASE TripsHasMonsters.killed
-        WHEN 1 THEN 'Yes'
-        WHEN 0 THEN 'No'
+      WHEN 1 THEN 'Yes'
+      WHEN 0 THEN 'No'
     END AS killed
-FROM TripsHasMonsters
-INNER JOIN Monsters ON Monsters.monsterID = TripsHasMonsters.monsterID
-INNER JOIN Trips on Trips.tripID = TripsHasMonsters.tripID
-INNER JOIN Moons ON Trips.moonID = Moons.moonID;
+    FROM TripsHasMonsters
+    LEFT JOIN Trips ON TripsHasMonsters.tripID = Trips.tripID 
+    INNER JOIN Moons ON Trips.moonID = Moons.moonID 
+    LEFT JOIN Monsters ON TripsHasMonsters.monsterID = Monsters.monsterID
+    GROUP BY TripsHasMonsters.tripMonsterID;
 
 
 -- get a single TripsHasMonsters data for the update TripsHasMonsters form
-SELECT tripMonsterID, tripID, monsterID, killed FROM TripsHasMonsters WHERE tripMonsterID = :tripMonsterID_selected_from_browse_TripsHasMonsters_page;
+SELECT tripMonsterID, tripID, monsterID, killed FROM TripsHasMonsters WHERE tripMonsterID = :tripMonsterID_selected_from_Trips_form;
 
 -- associate a monster with a trip (M-to-M relationship addition)
 INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (:tripIDInput, :monsterIDInput, :killedInput);
@@ -211,4 +255,7 @@ INSERT INTO TripsHasMonsters (tripID, monsterID, killed) VALUES (:tripIDInput, :
 UPDATE TripsHasMonsters SET tripID = :tripIDInput, monsterID = :monsterIDInput, killed = :killedInput WHERE tripMonsterID = :tripMonsterID_input;
 
 -- disassociate a monster from a trip (M-to-M relationship addition)
-DELETE FROM TripsHasMonsters WHERE tripMonsterID = :tripMonsterID_selected_from_browse_TripsHasMonsters_page; 
+DELETE FROM TripsHasMonsters WHERE tripMonsterID = :tripMonsterID_selected_from_Trips_form; 
+
+-- check for existence of tripLootItem with matching ID
+SELECT 1 FROM TripsHasMonsters WHERE tripMonsterID = ?

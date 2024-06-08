@@ -124,18 +124,6 @@ const deleteMonster = async (req, res) => {
       return res.status(404).send("Monster not found");
     }
 
-    // Delete related records from the intersection table (see FK contraints bsg_cert_people)
-    //const [response] = await db.query(
-      //"DELETE FROM bsg_cert_people WHERE pid = ?",
-      //[personID]
-    //);
-
-    //console.log(
-      //"Deleted",
-      //response.affectedRows,
-      //"rows from bsg_cert_people intersection table"
-    //);
-
     // Delete the monster from Monsters
     await db.query("DELETE FROM Monsters WHERE monsterID  = ?", [monsterID]);
 
