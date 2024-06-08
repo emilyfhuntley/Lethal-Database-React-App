@@ -149,7 +149,6 @@ const UpdateMonster = () => {
             bg="rgba(0, 0, 0, 0.80)" 
             variant='filled'
           >
-            <option value="">&nbsp;</option>
             <option value="0">No</option>
             <option value="1">Yes</option>
           </Select>
