@@ -139,20 +139,11 @@ SELECT 1 FROM LootItems WHERE lootItemID = ?
 -- Monsters
 ---------------------------------
 
--- get all Monsters data for list Monsters page
-SELECT monsterID, species,
-    CASE killable
-        WHEN 1 THEN 'Yes'
-        WHEN 0 THEN 'No'
-    END AS killable, 
-    location,  
-    CASE hostile
-        WHEN 1 THEN 'Yes'
-        WHEN 0 THEN 'No'
-    END AS hostile FROM Monsters;
+-- get all monsters data for Monsters page
+SELECT * FROM Monsters;
 
 -- get a single monster's data for the Update Monster form
-SELECT monsterID, species, killable, location, hostile FROM Monsters WHERE monsterID = :monsterID_selected_from_monsters_page;
+SELECT * FROM Monsters WHERE monsterID = :monsterID_selected_from_monsters_page;
 
 -- add a new monster
 INSERT INTO Monsters (species, killable, location, hostile) VALUES (:speciesInput, :killableInput, :locationInput, :hostileInput);
@@ -171,10 +162,10 @@ SELECT 1 FROM Monsters WHERE monsterID = ?
 ---------------------------------
 
 -- get all Moons data for list Moons page
-SELECT moonID, name, visitCost, riskLevel FROM Moons;
+SELECT * FROM Moons;
 
 -- get a single moon's data for the Update Moons form
-SELECT moonID, name, visitCost, riskLevel FROM Moons WHERE moonID = :moon_selected_from_moons_page;
+SELECT * FROM Moons WHERE moonID = :moon_selected_from_moons_page;
 
 -- add a new moon
 INSERT INTO Moons (name, visitCost, riskLevel) VALUES (:nameInput, :visitCostInput, :riskLevelInput);

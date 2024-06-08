@@ -10,7 +10,7 @@ require("dotenv").config();
 // Util to deep-compare two objects
 const lodash = require("lodash");
 
-// Returns all rows of items in LootItems, for use on Trips page
+// Returns all rows of items in TripsHasLootItem
 const getTripsHasLootItems = async (req, res) => {
   try {
     // Select all rows from the LootItems table
@@ -48,7 +48,7 @@ const getTripsHasLootItemsUpdate = async (req, res) => {
   }
 };
 
-// Returns a single item by their unique ID from LootItems
+// Returns a single item by their unique ID from TripsHasLootItems
 const getTripsHasLootItemsByID = async (req, res) => {
   try {
     const tripLootItemID = req.params.id;
@@ -66,7 +66,7 @@ const getTripsHasLootItemsByID = async (req, res) => {
   }
 };
 
-// Returns status of creation of new item in LootItems
+// Returns status of creation of new M:M entry in TripsHasLootItems
 const createTripsHasLootItems = async (req, res) => {
   try {
     const { tripID, lootItemID, quantity } = req.body;
@@ -87,11 +87,11 @@ const createTripsHasLootItems = async (req, res) => {
   }
 };
 
-
+// Update TripsHasLootItems entry
 const updateTripsHasLootItems = async (req, res) => {
-  // Get the item ID
+  // Get the TripsHasLootItems ID
   const tripLootItemID = req.params.id;
-  // Get the item object
+  // Get the TripsHasLootItems object
   const newTripsHasLootItems = req.body;
 
   try {
@@ -128,24 +128,24 @@ const updateTripsHasLootItems = async (req, res) => {
   }
 };
 
-// Endpoint to delete an item from the database
+// Endpoint to delete a TripsHasLootItems entry from the database
 const deleteTripsHasLootItems = async (req, res) => {
   console.log("Deleting deleteTripsHasLootItems with id:", req.params.id);
   const tripLootItemID = req.params.id;
 
   try {
-    // Ensure the item exitst
+    // Ensure the TripsHasLootItems exitst
     const [isExisting] = await db.query(
       "SELECT 1 FROM TripsHasLootItems WHERE tripLootItemID = ?",
       [tripLootItemID]
     );
 
-    // If the item doesn't exist, return an error
+    // If the TripsHasLootItems doesn't exist, return an error
     if (isExisting.length === 0) {
       return res.status(404).send("TripsHasLootItems not found");
     }
 
-    // Delete the item from items
+    // Delete the entry from TripsHasLootItems
     await db.query("DELETE FROM TripsHasLootItems WHERE tripLootItemID  = ?", [tripLootItemID]);
 
     // Return the appropriate status code

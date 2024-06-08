@@ -12,7 +12,7 @@ require("dotenv").config();
 const lodash = require("lodash");
 
 
-// Returns all rows of monsters in Monsters for Create, Update, and Delete
+// Returns all rows of TripsHasMonsters in TripsHasMonsters for Create, Update, and Delete on Trips form
 const getTripsHasMonstersUpdate = async (req, res) => {
   try {
     // Select all rows from the "Monsters" table
@@ -28,7 +28,7 @@ const getTripsHasMonstersUpdate = async (req, res) => {
 };
 
 
-// Returns all rows of monsters in Monsters for viewing on page
+// Returns all rows of TripsHasMonsters in TripsHasMonsters for viewing on page
 const getTripsHasMonsters = async (req, res) => {
   try {
     // Select all rows from the "Monsters" table
@@ -59,7 +59,7 @@ const getTripsHasMonsters = async (req, res) => {
   }
 };
 
-// Returns a single monster by their unique ID from Monsters
+// Returns a single TripsHasMonsters by their unique ID
 const getTripsHasMonstersByID = async (req, res) => {
   try {
     const tripMonsterID = req.params.id;
@@ -77,7 +77,7 @@ const getTripsHasMonstersByID = async (req, res) => {
   }
 };
 
-// Returns status of creation of new monster in Monsters
+// Returns status of creation of new M:M entry in TripsHasMonsters
 const createTripsHasMonsters = async (req, res) => {
   try {
     const { tripID, monsterID, killed } = req.body;
@@ -98,7 +98,7 @@ const createTripsHasMonsters = async (req, res) => {
   }
 };
 
-
+// Update TripsHasMonsters entry based on ID
 const updateTripsHasMonsters = async (req, res) => {
   // Get the monster ID
   const tripMonsterID = req.params.id;
@@ -139,7 +139,7 @@ const updateTripsHasMonsters = async (req, res) => {
   }
 };
 
-// Endpoint to delete an monster from the database
+// Endpoint to delete an entry from the database for TripsHasMonsters
 const deleteTripsHasMonsters = async (req, res) => {
   console.log("Deleting deleteTripsHasMonsters with id:", req.params.id);
   const tripMonsterID = req.params.id;
@@ -157,7 +157,7 @@ const deleteTripsHasMonsters = async (req, res) => {
     }
 
 
-    // Delete the monster from Monsters
+    // Delete the entry from TripsHasMonsters
     await db.query("DELETE FROM TripsHasMonsters WHERE tripMonsterID  = ?", [tripMonsterID]);
 
     // Return the appropriate status code

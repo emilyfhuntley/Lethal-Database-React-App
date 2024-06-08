@@ -29,7 +29,7 @@ const getMonsters = async (req, res) => {
 const getMonsterByID = async (req, res) => {
   try {
     const monsterID = req.params.id;
-    const query = "SELECT * FROM Monsters WHERE id = ?";
+    const query = "SELECT * FROM Monsters WHERE monsterID = ?";
     const [result] = await db.query(query, [monsterID]);
     // Check if monster was found
     if (result.length === 0) {
