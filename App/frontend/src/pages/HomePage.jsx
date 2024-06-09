@@ -3,6 +3,9 @@
 //Based on and adapted from the OSU CS340 React Starter App code provided:
 //Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
 
+//Lethal Company Dancing Employee GIF on Home Page for src="/lethal-company-lethal-company-dance.gif" alt="Lethal Company Dancing GIF" taken from:
+//Source URL: https://tenor.com/view/lethal-company-lethal-company-dance-transparent-gif-1884502904526256121
+
 import ResetButton from "../components/Buttons/ResetButton";
 import { Box, Heading, Image, Text } from '@chakra-ui/react';
 
