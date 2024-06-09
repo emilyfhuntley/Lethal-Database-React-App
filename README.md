@@ -58,6 +58,8 @@ Several pre-built, customizable [Chakra UI components](https://v2.chakra-ui.com/
   https://stackoverflow.com/a/62162805)
 - Background and repeating linear gradient intended to mimic old-school
   monitors, adapted from this [CSS Tricks post](https://css-tricks.com/old-timey-terminal-styling) written by Chris Coyier
+- Lethal Company Dancing Employee GIF on Home Page was taken from the following URL: https://tenor.com/view/lethal-company-lethal-company-dance-transparent-gif-1884502904526256121
+- Lethal Company Icon used for NavBar and Favicon for website was taken from the following URL: https://www.steamgriddb.com/icon/48097
 
 
 ## Project Description
