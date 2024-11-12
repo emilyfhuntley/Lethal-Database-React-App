@@ -4,10 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "start": "vite",
+    "start": "node reactServer.cjs",
     "build": "vite build",
-    "serve": "npx forever start reactServer.cjs",
-    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "dev": "vite",
     "preview": "vite preview"
   },
   "contributors": [
