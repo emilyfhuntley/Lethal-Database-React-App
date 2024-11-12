@@ -1,8 +1,3 @@
-//Citation for the following server.js file:
-//Date: 05/12/2024
-//Based on and adapted from the OSU CS340 React Starter App code provided:
-//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
-
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
@@ -10,11 +5,16 @@ const pool = require("./database/config");
 
 const app = express();
 const PORT = process.env.PORT || 8500;
+const frontendUrl = process.env.FRONTEND_URL || "http://localhost:18924";
 
 app.use(cors({
-  origin: "http://localhost:18924",  // Frontend URL
+  origin: [
+    "http://localhost:18924",
+    "https://lethal-database-frontend-aba9d55b6a2d.herokuapp.com"
+  ],
   credentials: true
 }));
+
 app.use(express.json());
 
 // Test route to check database connection
