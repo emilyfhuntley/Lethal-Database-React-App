@@ -8,10 +8,7 @@ const PORT = process.env.PORT || 8500;
 const frontendUrl = process.env.FRONTEND_URL || "http://localhost:18924";
 
 app.use(cors({
-  origin: [
-    "http://localhost:18924",
-    "https://lethal-database-frontend-aba9d55b6a2d.herokuapp.com"
-  ],
+  origin: frontendUrl,
   credentials: true
 }));
 
