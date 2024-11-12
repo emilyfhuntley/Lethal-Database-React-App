@@ -10,20 +10,60 @@ require("dotenv").config();
 // Util to deep-compare two objects
 const lodash = require("lodash");
 
-// Returns all rows of employee in Employees
+// Returns filtered and sorted rows of employees in Employees
 const getEmployees = async (req, res) => {
   try {
-    // Select all rows from the "Employees" table
-    const query = "SELECT * FROM Employees";
-    // Execute the query using the "db" object from the configuration file
-    const [rows] = await db.query(query);
-    // Send back the rows to the client
+    const { 
+      sortBy = 'employeeID',  // default sort column
+      sortOrder = 'asc',      // default sort order
+      firstName,
+      lastName,
+      rank,
+      status
+    } = req.query;
+
+    // Start building the query
+    let query = "SELECT * FROM Employees WHERE 1=1";
+    const queryParams = [];
+
+    // Add filter conditions if they exist
+    if (firstName) {
+      query += " AND firstName LIKE ?";
+      queryParams.push(`%${firstName}%`);
+    }
+    if (lastName) {
+      query += " AND lastName LIKE ?";
+      queryParams.push(`%${lastName}%`);
+    }
+    if (rank) {
+      query += " AND rank = ?";
+      queryParams.push(rank);
+    }
+    if (status !== undefined) {
+      query += " AND status = ?";
+      queryParams.push(statusMapping[status] || status);
+    }
+
+    // Validate sortBy to prevent SQL injection
+    const allowedSortColumns = ['employeeID', 'firstName', 'lastName', 'rank', 'status'];
+    const validatedSortBy = allowedSortColumns.includes(sortBy) ? sortBy : 'employeeID';
+    
+    // Validate sortOrder
+    const validatedSortOrder = sortOrder.toLowerCase() === 'desc' ? 'DESC' : 'ASC';
+
+    // Add sorting
+    query += ` ORDER BY ${validatedSortBy} ${validatedSortOrder}`;
+
+    // Execute the query
+    const [rows] = await db.query(query, queryParams);
+    console.log('response: ', rows);
     res.status(200).json(rows);
   } catch (error) {
     console.error("Error fetching employees from the database:", error);
     res.status(500).json({ error: "Error fetching employees" });
   }
 };
+
 
 // Returns a single employee by their unique ID from Employees
 const getEmployeeByID = async (req, res) => {

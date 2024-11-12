@@ -1,8 +1,3 @@
-//Citation for the following tripsHasLootItemsController.js file:
-//Date: 05/12/2024
-//Based on and adapted from the OSU CS340 React Starter App code provided:
-//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
-
 // Load db config
 const db = require("../database/config");
 // Load .env variables
@@ -10,22 +5,77 @@ require("dotenv").config();
 // Util to deep-compare two objects
 const lodash = require("lodash");
 
-// Returns all rows of items in TripsHasLootItem
+// Returns filtered and sorted rows from TripsHasLootItems and related tables
 const getTripsHasLootItems = async (req, res) => {
   try {
-    // Select all rows from the LootItems table
-    const query = `SELECT TripsHasLootItems.tripLootItemID,
-    CONCAT(Trips.tripID, ': ', Moons.name, ', ', Trips.date) AS trip,
-      LootItems.name,
-      TripsHasLootItems.quantity
-    FROM TripsHasLootItems
-    LEFT JOIN Trips ON TripsHasLootItems.tripID = Trips.tripID 
-    INNER JOIN Moons ON Trips.moonID = Moons.moonID 
-    LEFT JOIN LootItems ON TripsHasLootItems.lootItemID = LootItems.lootItemID
-    GROUP BY TripsHasLootItems.tripLootItemID`;
-    // Execute the query using the "db" object from the configuration file
-    const [rows] = await db.query(query);
-    // Send back the rows to the client
+    const { 
+      sortBy = 'tripLootItemID',  // default sort column
+      sortOrder = 'asc',          // default sort order
+      trip,                       // filter by trip (includes moon name and date)
+      name,                       // filter by loot item name
+      quantity,                   // filter by quantity
+      moonName,                   // filter specifically by moon name
+      date                        // filter specifically by date
+    } = req.query;
+
+    // Start building the base query with joins
+    let query = `
+      SELECT 
+        TripsHasLootItems.tripLootItemID,
+        CONCAT(Trips.tripID, ': ', Moons.name, ', ', Trips.date) AS trip,
+        LootItems.name,
+        TripsHasLootItems.quantity,
+        Trips.date AS raw_date,
+        Moons.name AS moon_name
+      FROM TripsHasLootItems
+      LEFT JOIN Trips ON TripsHasLootItems.tripID = Trips.tripID 
+      INNER JOIN Moons ON Trips.moonID = Moons.moonID 
+      LEFT JOIN LootItems ON TripsHasLootItems.lootItemID = LootItems.lootItemID
+      WHERE 1=1
+    `;
+
+    const queryParams = [];
+
+    // Add filter conditions if they exist
+    if (trip) {
+      query += " AND CONCAT(Trips.tripID, ': ', Moons.name, ', ', Trips.date) LIKE ?";
+      queryParams.push(`%${trip}%`);
+    }
+    if (name) {
+      query += " AND LootItems.name LIKE ?";
+      queryParams.push(`%${name}%`);
+    }
+    if (quantity) {
+      query += " AND TripsHasLootItems.quantity = ?";
+      queryParams.push(parseInt(quantity));
+    }
+    if (moonName) {
+      query += " AND Moons.name LIKE ?";
+      queryParams.push(`%${moonName}%`);
+    }
+    if (date) {
+      query += " AND DATE(Trips.date) = ?";
+      queryParams.push(date);
+    }
+
+    // Validate sortBy to prevent SQL injection
+    const allowedSortColumns = {
+      'tripLootItemID': 'TripsHasLootItems.tripLootItemID',
+      'trip': 'trip',
+      'name': 'LootItems.name',
+      'quantity': 'TripsHasLootItems.quantity',
+      'date': 'Trips.date',
+      'moon_name': 'Moons.name'
+    };
+    
+    const validatedSortBy = allowedSortColumns[sortBy] || 'TripsHasLootItems.tripLootItemID';
+    const validatedSortOrder = sortOrder.toLowerCase() === 'desc' ? 'DESC' : 'ASC';
+
+    // Add sorting
+    query += ` ORDER BY ${validatedSortBy} ${validatedSortOrder}`;
+
+    // Execute the query
+    const [rows] = await db.query(query, queryParams);
     res.status(200).json(rows);
   } catch (error) {
     console.error("Error fetching tripshaslootitems from the database:", error);

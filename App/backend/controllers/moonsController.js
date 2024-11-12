@@ -1,8 +1,3 @@
-//Citation for the following moonsController.js file:
-//Date: 05/12/2024
-//Based on and adapted from the OSU CS340 React Starter App code provided:
-//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
-
 // Load db config
 const db = require("../database/config");
 // Load .env variables
@@ -10,14 +5,47 @@ require("dotenv").config();
 // Util to deep-compare two objects
 const lodash = require("lodash");
 
-// Returns all rows of moons in Moons
+// Returns filtered and sorted rows of moons in Moons
 const getMoons = async (req, res) => {
   try {
-    // Select all rows from the "Moons" table
-    const query = "SELECT * FROM Moons";
-    // Execute the query using the "db" object from the configuration file
-    const [rows] = await db.query(query);
-    // Send back the rows to the client
+    const { 
+      sortBy = 'moonID',    // default sort column
+      sortOrder = 'asc',    // default sort order
+      name,
+      visitCost,
+      riskLevel
+    } = req.query;
+
+    // Start building the query
+    let query = "SELECT * FROM Moons WHERE 1=1";
+    const queryParams = [];
+
+    // Add filter conditions if they exist
+    if (name) {
+      query += " AND name LIKE ?";
+      queryParams.push(`%${name}%`);
+    }
+    if (visitCost) {
+      query += " AND visitCost = ?";
+      queryParams.push(parseFloat(visitCost));
+    }
+    if (riskLevel) {
+      query += " AND riskLevel = ?";
+      queryParams.push(parseInt(riskLevel));
+    }
+
+    // Validate sortBy to prevent SQL injection
+    const allowedSortColumns = ['moonID', 'name', 'visitCost', 'riskLevel'];
+    const validatedSortBy = allowedSortColumns.includes(sortBy) ? sortBy : 'moonID';
+    
+    // Validate sortOrder
+    const validatedSortOrder = sortOrder.toLowerCase() === 'desc' ? 'DESC' : 'ASC';
+
+    // Add sorting
+    query += ` ORDER BY ${validatedSortBy} ${validatedSortOrder}`;
+
+    // Execute the query
+    const [rows] = await db.query(query, queryParams);
     res.status(200).json(rows);
   } catch (error) {
     console.error("Error fetching moons from the database:", error);

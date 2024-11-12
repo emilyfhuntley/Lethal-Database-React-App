@@ -10,14 +10,52 @@ require("dotenv").config();
 // Util to deep-compare two objects
 const lodash = require("lodash");
 
-// Returns all rows of loot items in LootItems
+// Returns filtered and sorted rows of loot items in LootItems
 const getLootItems = async (req, res) => {
   try {
-    // Select all rows from the "LootItems" table
-    const query = "SELECT * FROM LootItems";
-    // Execute the query using the "db" object from the configuration file
-    const [rows] = await db.query(query);
-    // Send back the rows to the client
+    const { 
+      sortBy = 'lootItemID',  // default sort column
+      sortOrder = 'asc',      // default sort order
+      name,
+      value,
+      weight,
+      action
+    } = req.query;
+
+    // Start building the query
+    let query = "SELECT * FROM LootItems WHERE 1=1";
+    const queryParams = [];
+
+    // Add filter conditions if they exist
+    if (name) {
+      query += " AND name LIKE ?";
+      queryParams.push(`%${name}%`);
+    }
+    if (value) {
+      query += " AND value = ?";
+      queryParams.push(parseFloat(value));
+    }
+    if (weight) {
+      query += " AND weight = ?";
+      queryParams.push(parseFloat(weight));
+    }
+    if (action) {
+      query += " AND action LIKE ?";
+      queryParams.push(`%${action}%`);
+    }
+
+    // Validate sortBy to prevent SQL injection
+    const allowedSortColumns = ['lootItemID', 'name', 'value', 'weight', 'action'];
+    const validatedSortBy = allowedSortColumns.includes(sortBy) ? sortBy : 'lootItemID';
+    
+    // Validate sortOrder
+    const validatedSortOrder = sortOrder.toLowerCase() === 'desc' ? 'DESC' : 'ASC';
+
+    // Add sorting
+    query += ` ORDER BY ${validatedSortBy} ${validatedSortOrder}`;
+
+    // Execute the query
+    const [rows] = await db.query(query, queryParams);
     res.status(200).json(rows);
   } catch (error) {
     console.error("Error fetching loot items from the database:", error);

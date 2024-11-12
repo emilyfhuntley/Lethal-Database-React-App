@@ -1,8 +1,3 @@
-//Citation for the following monstersController.js file:
-//Date: 05/12/2024
-//Based on and adapted from the OSU CS340 React Starter App code provided:
-//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
-
 // Load db config
 const db = require("../database/config");
 // Load .env variables
@@ -10,14 +5,52 @@ require("dotenv").config();
 // Util to deep-compare two objects
 const lodash = require("lodash");
 
-// Returns all rows of monsters in Monsters
+// Returns filtered and sorted rows of monsters in Monsters
 const getMonsters = async (req, res) => {
   try {
-    // Select all rows from the "Monsters" table
-    const query = "SELECT * FROM Monsters";
-    // Execute the query using the "db" object from the configuration file
-    const [rows] = await db.query(query);
-    // Send back the rows to the client
+    const { 
+      sortBy = 'monsterID',  // default sort column
+      sortOrder = 'asc',     // default sort order
+      species,
+      killable,
+      location,
+      hostile
+    } = req.query;
+
+    // Start building the query
+    let query = "SELECT * FROM Monsters WHERE 1=1";
+    const queryParams = [];
+
+    // Add filter conditions if they exist
+    if (species) {
+      query += " AND species LIKE ?";
+      queryParams.push(`%${species}%`);
+    }
+    if (killable !== undefined) {
+      query += " AND killable = ?";
+      queryParams.push(killable);
+    }
+    if (location) {
+      query += " AND location LIKE ?";
+      queryParams.push(`%${location}%`);
+    }
+    if (hostile !== undefined) {
+      query += " AND hostile = ?";
+      queryParams.push(hostile);
+    }
+
+    // Validate sortBy to prevent SQL injection
+    const allowedSortColumns = ['monsterID', 'species', 'killable', 'location', 'hostile'];
+    const validatedSortBy = allowedSortColumns.includes(sortBy) ? sortBy : 'monsterID';
+    
+    // Validate sortOrder
+    const validatedSortOrder = sortOrder.toLowerCase() === 'desc' ? 'DESC' : 'ASC';
+
+    // Add sorting
+    query += ` ORDER BY ${validatedSortBy} ${validatedSortOrder}`;
+
+    // Execute the query
+    const [rows] = await db.query(query, queryParams);
     res.status(200).json(rows);
   } catch (error) {
     console.error("Error fetching monsters from the database:", error);

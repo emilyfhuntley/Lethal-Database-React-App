@@ -1,63 +1,183 @@
-//Citation for the following TripsHasLootItemsTable file and function:
-//Date: 05/12/2024
-//Based on and adapted from the OSU CS340 React Starter App code provided:
-//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
-
-
 import { useState, useEffect } from "react";
 import { RiCreativeCommonsZeroFill } from "react-icons/ri";
+import { FaSort, FaSortUp, FaSortDown } from "react-icons/fa";
 import TableRow from "./TripsHasLootItemsTableRow";
 import axios from "axios";
-import { Box, Flex, Heading, Table, Thead, Tbody, Tr, Th, TableContainer, Text } from "@chakra-ui/react";
+import { 
+  Box, 
+  Heading, 
+  Flex, 
+  Table, 
+  Thead, 
+  Tbody, 
+  Tr, 
+  Th, 
+  TableContainer, 
+  Text,
+  Input,
+  HStack,
+  NumberInput,
+  NumberInputField,
+  NumberInputStepper,
+  NumberIncrementStepper,
+  NumberDecrementStepper
+} from "@chakra-ui/react";
 
 const TripsHasLootItemsTable = () => {
-  const [tripshaslootitems, setTripsHasLootItems] = useState([]);
+  const [tripsHasLootItems, setTripsHasLootItems] = useState([]);
+  const [sortBy, setSortBy] = useState('tripLootItemID');
+  const [sortOrder, setSortOrder] = useState('asc');
+  const [filters, setFilters] = useState({
+    trip: '',
+    name: '',
+    quantity: '',
+    moonName: '',
+    date: ''
+  });
 
   const fetchTripsHasLootItems = async () => {
     try {
-      const URL = import.meta.env.VITE_API_URL + "tripshaslootitems";
+      // Build query parameters
+      const params = new URLSearchParams({
+        sortBy,
+        sortOrder,
+        ...Object.fromEntries(
+          Object.entries(filters).filter(([_, value]) => value !== '')
+        )
+      });
+
+      const URL = `${import.meta.env.VITE_API_URL}tripshaslootitems?${params}`;
       const response = await axios.get(URL);
       setTripsHasLootItems(response.data);
     } catch (error) {
-      alert("Error fetching tripshaslootitems from the server.");
-      console.error("Error fetching tripshaslootitems:", error);
+      alert("Error fetching trip loot items from the server.");
+      console.error("Error fetching trip loot items:", error);
     }
   };
 
   useEffect(() => {
     fetchTripsHasLootItems();
-  }, []);
+  }, [sortBy, sortOrder, filters]);
+
+  const handleSort = (column) => {
+    if (sortBy === column) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortBy(column);
+      setSortOrder('asc');
+    }
+  };
+
+  const getSortIcon = (column) => {
+    if (sortBy !== column) return <FaSort />;
+    return sortOrder === 'asc' ? <FaSortUp /> : <FaSortDown />;
+  };
+
+  const handleFilterChange = (field, value) => {
+    setFilters(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
 
   return (
-    <Box p={4} maxWidth="1000px" mx="auto" textAlign="center">
-      <Text>The table below displays all loot collected on recorded trips. To create, update, or delete a piece of collected loot, please use the update button on the trips page.</Text>
-      {tripshaslootitems.length === 0 ? (
+    <Box p={4} maxWidth="1200px" mx="auto" textAlign="center">
+      <Text mb={4}>
+        The table below displays all loot items collected during trips.
+      </Text>
+
+      {/* Filter Controls */}
+      <Box mb={4} p={4} borderWidth="1px" borderRadius="lg">
+        <HStack spacing={4} justify="center" wrap="wrap">
+          <Input
+            placeholder="Filter by Trip Info"
+            value={filters.trip}
+            onChange={(e) => handleFilterChange('trip', e.target.value)}
+            size="sm"
+            width="auto"
+          />
+          <Input
+            placeholder="Filter by Moon"
+            value={filters.moonName}
+            onChange={(e) => handleFilterChange('moonName', e.target.value)}
+            size="sm"
+            width="auto"
+          />
+          <Input
+            type="date"
+            value={filters.date}
+            onChange={(e) => handleFilterChange('date', e.target.value)}
+            size="sm"
+            width="auto"
+          />
+          <Input
+            placeholder="Filter by Item Name"
+            value={filters.name}
+            onChange={(e) => handleFilterChange('name', e.target.value)}
+            size="sm"
+            width="auto"
+          />
+          <NumberInput
+            min={0}
+            size="sm"
+            width="auto"
+            value={filters.quantity}
+            onChange={(valueString) => handleFilterChange('quantity', valueString)}
+          >
+            <NumberInputField placeholder="Filter by Quantity" />
+            <NumberInputStepper>
+              <NumberIncrementStepper />
+              <NumberDecrementStepper />
+            </NumberInputStepper>
+          </NumberInput>
+        </HStack>
+      </Box>
+
+      {tripsHasLootItems.length === 0 ? (
         <Box as="header" py={5} px={10} textAlign="center">
-        <Flex align="center" justify="center" direction="column">
-        <RiCreativeCommonsZeroFill size={70} color="gray" />
-        <Text bg='black' px={4} py={1} mt={5}>No items in TripsHasLootItems found.</Text>
-        </Flex> 
+          <Flex align="center" justify="center" direction="column">
+            <RiCreativeCommonsZeroFill size={70} color="gray" />
+            <Text bg='black' px={4} py={1} mt={5}>No trip loot items found matching the current filters.</Text>
+          </Flex> 
         </Box>
-    ) : (
+      ) : (
         <TableContainer>
           <Table variant='simple'>
             <Thead>
               <Tr>
-              <Th>ID</Th>
-              <Th>Trip Details</Th>
-              <Th>Loot Name</Th>
-              <Th>Quantity</Th>
+                {[
+                  { id: 'tripLootItemID', label: 'ID' },
+                  { id: 'trip', label: 'Trip Info' },
+                  { id: 'name', label: 'Item Name' },
+                  { id: 'quantity', label: 'Quantity' }
+                ].map(column => (
+                  <Th 
+                    key={column.id}
+                    onClick={() => handleSort(column.id)}
+                    cursor="pointer"
+                    _hover={{ bg: "gray.100" }}
+                  >
+                    <HStack spacing={2}>
+                      <span>{column.label}</span>
+                      {getSortIcon(column.id)}
+                    </HStack>
+                  </Th>
+                ))}
               </Tr>
             </Thead>
             <Tbody>
-            {tripshaslootitems.map((tripshaslootitems) => (
-              <TableRow key={tripshaslootitems.id} tripshaslootitems={tripshaslootitems} fetchTripsHasLootItems={fetchTripsHasLootItems} />
-            ))}
+              {tripsHasLootItems.map((item) => (
+                <TableRow 
+                  key={item.tripLootItemID} 
+                  tripshaslootitems={item}
+                  fetchTripsHasLootItems={fetchTripsHasLootItems}
+                />
+              ))}
             </Tbody>
           </Table>
         </TableContainer>
       )}
-     </Box>
+    </Box>
   );
 };
 

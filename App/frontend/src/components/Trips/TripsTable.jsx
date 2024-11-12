@@ -1,23 +1,52 @@
-//Citation for the following TripsTable file and function:
-//Date: 05/12/2024
-//Based on and adapted from the OSU CS340 React Starter App code provided:
-//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
-
 import { useState, useEffect } from "react";
 import { RiCreativeCommonsZeroFill } from "react-icons/ri";
+import { FaSort, FaSortUp, FaSortDown } from "react-icons/fa";
 import TableRow from "./TripsTableRow";
 import axios from "axios";
-import { Box, Heading, Flex, Link as ChakraLink, Table, Thead, Tbody, Tfoot, Tr, Th, Td, TableCaption, TableContainer, Text} from "@chakra-ui/react";
+import { 
+  Box, 
+  Heading, 
+  Flex, 
+  Table, 
+  Thead, 
+  Tbody, 
+  Tr, 
+  Th, 
+  TableContainer, 
+  Text,
+  Input,
+  Select,
+  HStack,
+  VStack,
+  Stack
+} from "@chakra-ui/react";
 
-// import searchText as a prop for search bar
 const TripsTable = ({ searchText }) => {
+  const [trips, setTrips] = useState([]);
+  const [sortBy, setSortBy] = useState('tripID');
+  const [sortOrder, setSortOrder] = useState('asc');
+  const [filters, setFilters] = useState({
+    date: '',
+    quotaMet: '',
+    employee: searchText || '', // Initialize with searchText if provided
+    moon: '',
+    weather: '',
+    lootItems: '',
+    monsters: ''
+  });
 
-  const [trips, setTrips] = useState([]); // set state variable for trips and its set function
-
-  // Retreive data from Trips table
   const fetchTrips = async () => {
     try {
-      const URL = import.meta.env.VITE_API_URL + "trips";
+      // Build query parameters
+      const params = new URLSearchParams({
+        sortBy,
+        sortOrder,
+        ...Object.fromEntries(
+          Object.entries(filters).filter(([_, value]) => value !== '')
+        )
+      });
+
+      const URL = `${import.meta.env.VITE_API_URL}trips?${params}`;
       const response = await axios.get(URL);
       setTrips(response.data);
     } catch (error) {
@@ -26,61 +55,154 @@ const TripsTable = ({ searchText }) => {
     }
   };
 
+  // Update employee filter when searchText prop changes
+  useEffect(() => {
+    setFilters(prev => ({
+      ...prev,
+      employee: searchText || ''
+    }));
+  }, [searchText]);
 
   useEffect(() => {
     fetchTrips();
-  }, []);
+  }, [sortBy, sortOrder, filters]);
 
-  // search the trips table, employee column for text that matches the employee name. Converts employee name and search text to lower case to avoid capitalization errors. 
-  const filteredTrips = trips.filter((trip) =>
-    trip.employee ? trip.employee.toLowerCase().includes(searchText.toLowerCase()) : false
-  );
-  
-  // If the user entered any search text into the search bar, this will be set to only show filtered trips. Otherwise, display trips normally if no text entered in search bar.
-  const displayTrips = searchText ? filteredTrips : trips;
+  const handleSort = (column) => {
+    if (sortBy === column) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortBy(column);
+      setSortOrder('asc');
+    }
+  };
+
+  const getSortIcon = (column) => {
+    if (sortBy !== column) return <FaSort />;
+    return sortOrder === 'asc' ? <FaSortUp /> : <FaSortDown />;
+  };
+
+  const handleFilterChange = (field, value) => {
+    setFilters(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
 
   return (
     <Box p={4} maxWidth="1400px" mx="auto" textAlign="center">
-      <Text>The table below displays all completed trips. Click the button above to add a new trip. To update or delete a trip, click the respective button in the same row as the trip. To search for a trip by employee please use the search bar below.</Text>
+      <Text mb={4}>
+        The table below displays all completed trips. Click the button above to add a new trip. 
+        To update or delete a trip, click the respective button in the same row as the trip. 
+        Use the filters below to search for specific trips.
+      </Text>
+
+      {/* Filter Controls */}
+      <Box mb={4} p={4} borderWidth="1px" borderRadius="lg">
+        <Stack spacing={4} direction={['column', 'row']} wrap="wrap" justify="center">
+          <Input
+            type="date"
+            value={filters.date}
+            onChange={(e) => handleFilterChange('date', e.target.value)}
+            size="sm"
+            width="auto"
+          />
+          <Select
+            placeholder="Filter by Quota Met"
+            value={filters.quotaMet}
+            onChange={(e) => handleFilterChange('quotaMet', e.target.value)}
+            size="sm"
+            width="auto"
+          >
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </Select>
+          <Input
+            placeholder="Filter by Employee"
+            value={filters.employee}
+            onChange={(e) => handleFilterChange('employee', e.target.value)}
+            size="sm"
+            width="auto"
+          />
+          <Input
+            placeholder="Filter by Moon"
+            value={filters.moon}
+            onChange={(e) => handleFilterChange('moon', e.target.value)}
+            size="sm"
+            width="auto"
+          />
+          <Input
+            placeholder="Filter by Weather"
+            value={filters.weather}
+            onChange={(e) => handleFilterChange('weather', e.target.value)}
+            size="sm"
+            width="auto"
+          />
+          <Input
+            placeholder="Filter by Loot Items"
+            value={filters.lootItems}
+            onChange={(e) => handleFilterChange('lootItems', e.target.value)}
+            size="sm"
+            width="auto"
+          />
+          <Input
+            placeholder="Filter by Monsters"
+            value={filters.monsters}
+            onChange={(e) => handleFilterChange('monsters', e.target.value)}
+            size="sm"
+            width="auto"
+          />
+        </Stack>
+      </Box>
+
       {trips.length === 0 ? (
-          <Box as="header" py={5} px={10} textAlign="center">
+        <Box as="header" py={5} px={10} textAlign="center">
           <Flex align="center" justify="center" direction="column">
-        <RiCreativeCommonsZeroFill size={70} color="gray" />
-        <Text bg='black' px={4} py={1} mt={5}>No trips in Trips found.</Text>
-        </Flex> 
+            <RiCreativeCommonsZeroFill size={70} color="gray" />
+            <Text bg='black' px={4} py={1} mt={5}>No trips found matching the current filters.</Text>
+          </Flex> 
         </Box>
-    ): (
+      ) : (
         <TableContainer>
-        <Table variant='simple' maxW='1400px' mx="auto">
-        <Thead>
-            {/*Create table headers for data to display on trips page */}
-            <Tr>
-            <Th>ID</Th>
-            <Th>Date</Th>
-            <Th>Quota Met</Th>
-            <Th>Employee</Th>
-            <Th>Moon</Th>
-            <Th>Weather</Th>
-            <Th>Loot Found</Th>
-            <Th>Monsters Seen</Th>
-            <Th>Edit</Th>
-            <Th>Delete</Th>
+          <Table variant='simple' maxW='1400px' mx="auto">
+            <Thead>
+              <Tr>
+                {[
+                  { id: 'tripID', label: 'ID' },
+                  { id: 'date', label: 'Date' },
+                  { id: 'quotaMet', label: 'Quota Met' },
+                  { id: 'employee', label: 'Employee' },
+                  { id: 'moon', label: 'Moon' },
+                  { id: 'weather', label: 'Weather' },
+                  { id: 'loot_items', label: 'Loot Found', sortable: false },
+                  { id: 'monsters', label: 'Monsters Seen', sortable: false }
+                ].map(column => (
+                  <Th 
+                    key={column.id}
+                    onClick={() => !column.sortable && handleSort(column.id)}
+                    cursor={column.sortable === false ? 'default' : 'pointer'}
+                    _hover={{ bg: column.sortable === false ? 'transparent' : "gray.100" }}
+                  >
+                    <HStack spacing={2}>
+                      <span>{column.label}</span>
+                      {!column.sortable && getSortIcon(column.id)}
+                    </HStack>
+                  </Th>
+                ))}
+                <Th>Edit</Th>
+                <Th>Delete</Th>
               </Tr>
             </Thead>
             <Tbody>
-            {/*Search bar handling.  */}
-            {displayTrips.length === 0 ? (
-              <Tr>
-                <td colSpan="10">The employee searched for was not found in the Trips table.</td>
-                </Tr>
-            ) : (
-              displayTrips.map((trip) => (
-                <TableRow key={trip.id} trip={trip} fetchTrips={fetchTrips} />
-              ))
-            )}
-          </Tbody>
+              {trips.map((trip) => (
+                <TableRow 
+                  key={trip.tripID} 
+                  trip={trip} 
+                  fetchTrips={fetchTrips} 
+                />
+              ))}
+            </Tbody>
           </Table>
-          </TableContainer>
+        </TableContainer>
       )}
     </Box>
   );

@@ -129,8 +129,14 @@ const resetDatabase = async (req, res) => {
     ('Experimentation', 0, 'B'),
     ('Assurance', 0, 'D'),
     ('Vow', 0, 'C'),
+    ('Offense', 0, 'B'),
+    ('March', 0, 'B'),
+    ('Adamance', 0, 'B'),
+    ('Rend', 550, 'A'),
     ('Dine', 600, 'S'),
-    ('Titan', 700, 'S+');
+    ('Titan', 700, 'S+'),
+    ('Artifice', 1500, 'S++'),
+    ('Embrion', 150, 'S');
     `);
 
     // Insert sample data into Trips
@@ -147,12 +153,24 @@ const resetDatabase = async (req, res) => {
     await db.query(`
     INSERT INTO Monsters(species, killable, location, hostile)
     VALUES
+    ('Baboon Hawk', 1, 'Indoor', 0),
     ('Bracken', 1, 'Indoor', 1),
-    ('Eyeless Dog', 1, 'Outdoor', 1),
+    ('Bunker Spider', 1, 'Indoor', 1),
+    ('Butler', 1, 'Indoor', 1),
     ('Coil-Head', 0, 'Indoor', 1),
-    ('Forest Keeper', 0, 'Outdoor', 1),
     ('Earth Leviathan', 0, 'Outdoor', 1),
-    ('Hoarding Bug', 1, 'Indoor', 0);
+    ('Eyeless Dog', 1, 'Outdoor', 1),
+    ('Forest Keeper', 0, 'Outdoor', 1),
+    ('Ghost Girl', 0, 'Indoor', 1),
+    ('Hoarding Bug', 1, 'Indoor', 0),
+    ('Hygrodere', 0, 'Indoor', 1),
+    ('Jester', 0, 'Indoor', 1),
+    ('Masked', 1, 'Indoor', 1),
+    ('Nutcracker', 1, 'Indoor', 1),
+    ('Old Bird', 0, 'Indoor', 1),
+    ('Snare Flea', 1, 'Indoor', 0),
+    ('Spore Lizzard', 0, 'Indoor', 1),
+    ('Thumper', 1, 'Indoor', 1);
     `);
 
     // Insert sample data into LootItems
@@ -160,10 +178,60 @@ const resetDatabase = async (req, res) => {
     INSERT INTO LootItems (name, value, weight, action)
     VALUES 
     ('Airhorn', 60, 1, 'Makes Noise'),
+    ('Apparatus', 80, 31, 'Makes Noise'),
+    ('Bee Hive', 90, 0, 'Makes Noise'),
+    ('Big Bolt', 26, 19, 'Makes Noise'),
     ('Bottles', 50, 19, NULL),
-    ('Stop Sign', 42, 24, 'Weapon'),
+
+
+    
+    ('Brass Bell', 60, 1, 'Makes Noise'),
+    ('Candy', 60, 1, 'Makes Noise'),
+    ('Cash Register', 60, 1, 'Makes Noise'),
+    ('Chemical Jug', 60, 1, 'Makes Noise'),
+    ('Clown Horn', 60, 1, 'Makes Noise'),
+    ('Coffee Mug', 60, 1, 'Makes Noise'),
+    ('Comedy', 60, 1, 'Makes Noise'),
+    ('Cookie Mold Pan', 60, 1, 'Makes Noise'),
+    ('DIY-Flashbang', 60, 1, 'Makes Noise'),
+    ('Double-Barrel', 40, 16, 'Weapon'),
+    ('Dust Pan', 40, 16, 'Weapon'),
+    ('Easter Egg', 60, 1, 'Makes Noise'),
+    ('Egg Beater', 60, 1, 'Makes Noise'),
+    ('Fancy Lamp', 60, 1, 'Makes Noise'),
+    ('Flask', 60, 1, 'Makes Noise'),
+    ('Gift Box', 60, 1, 'Makes Noise'),
+    ('Gold Bar', 60, 1, 'Makes Noise'),
+    ('Golden Cup', 60, 1, 'Makes Noise'),
     ('Hair Brush', 25, 11, NULL),
-    ('Shotgun', 40, 16, 'Weapon');
+    ('Hair Dryer', 25, 11, NULL),
+    ('Jar of Pickles', 60, 1, 'Makes Noise'),
+    ('Kitchen Knife', 60, 1, 'Makes Noise'),
+    ('Large Axle', 60, 1, 'Makes Noise'),
+    ('Laser Pointer', 60, 1, 'Makes Noise'),
+    ('Magic 7 Ball', 60, 1, 'Makes Noise'),
+    ('Magnifying Glass', 60, 1, 'Makes Noise'),
+    ('Old Phone', 60, 1, 'Makes Noise'),
+    ('Painting', 60, 1, 'Makes Noise'),
+    ('Perfume Bottle', 60, 1, 'Makes Noise'),
+    ('Pill Bottle', 60, 1, 'Makes Noise'),
+    ('Plastic Bottle', 60, 1, 'Makes Noise'),
+    ('Red Soda', 60, 1, 'Makes Noise'),
+    ('Remote', 60, 1, 'Makes Noise'),
+    ('Ring', 60, 1, 'Makes Noise'),
+    ('Robot Toy', 60, 1, 'Makes Noise'),
+    ('Rubber Ducky', 60, 1, 'Makes Noise'),
+    ('Steering Wheel', 60, 1, 'Makes Noise'),
+    ('Stop Sign', 42, 24, 'Weapon'),
+    ('Tattered Metal Sheet', 60, 1, 'Makes Noise'),
+    ('Tea Kettle', 60, 1, 'Makes Noise'),
+    ('Teeth', 60, 1, 'Makes Noise'),
+    ('Toothpaste', 60, 1, 'Makes Noise'),
+    ('Toy Cube', 60, 1, 'Makes Noise'),
+    ('Tragedy', 60, 1, 'Makes Noise'),
+    ('V-Type Engine', 60, 1, 'Makes Noise'),
+    ('Whoopie-Cushion', 60, 1, 'Makes Noise'),
+    ('Yield Sign', 60, 1, 'Makes Noise');
     `);
 
     // Insert sample data into TripsHasLootItems

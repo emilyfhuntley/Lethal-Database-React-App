@@ -23,7 +23,7 @@ function SearchBar({ inputText, setInputText }) {
 
   return (
     <Box p={4}>
-      <Heading as="h2" size="md" mb={4}>Employee Search</Heading>
+      <Heading as="h2" size="md" mb={4}>Search</Heading>
         <Input
           type="text"
           maxW='1400px'
@@ -31,7 +31,7 @@ function SearchBar({ inputText, setInputText }) {
           value={inputText}
           onChange={inputHandler}
           bg="rgba(0, 0, 0, 0.80)"
-          placeholder="Enter the first and/or last name of employee"
+          placeholder="Enter an item to search for in the table"
           _placeholder={{ color: '#00ff00' }}
         />
     </Box>

@@ -1,9 +1,3 @@
-//Citation for the following tripsController.js file:
-//Date: 05/12/2024
-//Based on and adapted from the OSU CS340 React Starter App code provided:
-//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
-
-// Iterating over list of javascript objects https://www.geeksforgeeks.org/how-to-iterate-over-a-javascript-object/
 // Load db config
 const db = require("../database/config");
 // Load .env variables
@@ -12,41 +6,108 @@ require("dotenv").config();
 const lodash = require("lodash");
 const { getTripsHasLootItems } = require("./tripsHasLootItemsController");
 
-// Returns all rows of trip in Trips
+// Returns filtered and sorted rows from Trips and related tables
 const getTrips = async (req, res) => {
   try {
-    // Select all rows from the "Trips" table
-    const query = `SELECT Trips.tripID, 
-    Trips.date, 
-     CASE Trips.quotaMet
-     WHEN 1 THEN 'Yes'
-     WHEN 0 THEN 'No'
- END AS quotaMet, 
-    CONCAT(Employees.firstName, ' ', Employees.lastName) AS employee, 
-    Moons.name AS moon_name, 
-    Trips.weather, 
-    GROUP_CONCAT(DISTINCT CONCAT(' ', LootItems.name, ' (', TripsHasLootItems.quantity, ')')) AS loot_items,
-    GROUP_CONCAT(DISTINCT CONCAT(' ', Monsters.species, 
-                                 CASE 
-                                     WHEN TripsHasMonsters.killed = 1 THEN CONCAT(' (Killed)') 
-                                     ELSE '' 
-                                 END)) AS monsters
-FROM Trips 
-LEFT JOIN Employees ON Trips.employeeID = Employees.employeeID 
-INNER JOIN Moons ON Trips.moonID = Moons.moonID 
-LEFT JOIN TripsHasLootItems ON Trips.tripID = TripsHasLootItems.tripID 
-LEFT JOIN LootItems ON TripsHasLootItems.lootItemID = LootItems.lootItemID
-LEFT JOIN TripsHasMonsters ON Trips.tripID = TripsHasMonsters.tripID 
-LEFT JOIN Monsters ON TripsHasMonsters.monsterID = Monsters.monsterID
-GROUP BY Trips.tripID, 
-      Trips.date, 
-      Trips.quotaMet, 
+    const { 
+      sortBy = 'tripID',    // default sort column
+      sortOrder = 'asc',    // default sort order
+      date,
+      quotaMet,
       employee,
-      moon_name,
-      Trips.weather;`;
-    // Execute the query using the "db" object from the configuration file
-    const [rows] = await db.query(query);
-    // Send back the rows to the client
+      moon,
+      weather,
+      lootItems,
+      monsters
+    } = req.query;
+
+    // Start building the base query with all joins
+    let query = `
+      SELECT 
+        Trips.tripID, 
+        Trips.date, 
+        CASE Trips.quotaMet
+          WHEN 1 THEN 'Yes'
+          WHEN 0 THEN 'No'
+        END AS quotaMet, 
+        CONCAT(Employees.firstName, ' ', Employees.lastName) AS employee, 
+        Moons.name AS moon_name, 
+        Trips.weather, 
+        GROUP_CONCAT(DISTINCT CONCAT(' ', LootItems.name, ' (', TripsHasLootItems.quantity, ')')) AS loot_items,
+        GROUP_CONCAT(DISTINCT CONCAT(' ', Monsters.species, 
+          CASE 
+            WHEN TripsHasMonsters.killed = 1 THEN CONCAT(' (Killed)') 
+            ELSE '' 
+          END)) AS monsters
+      FROM Trips 
+      LEFT JOIN Employees ON Trips.employeeID = Employees.employeeID 
+      INNER JOIN Moons ON Trips.moonID = Moons.moonID 
+      LEFT JOIN TripsHasLootItems ON Trips.tripID = TripsHasLootItems.tripID 
+      LEFT JOIN LootItems ON TripsHasLootItems.lootItemID = LootItems.lootItemID
+      LEFT JOIN TripsHasMonsters ON Trips.tripID = TripsHasMonsters.tripID 
+      LEFT JOIN Monsters ON TripsHasMonsters.monsterID = Monsters.monsterID
+      WHERE 1=1
+    `;
+
+    const queryParams = [];
+
+    // Add filter conditions if they exist
+    if (date) {
+      query += " AND Trips.date = ?";
+      queryParams.push(date);
+    }
+    if (quotaMet !== undefined) {
+      query += " AND Trips.quotaMet = ?";
+      queryParams.push(quotaMet === 'Yes' ? 1 : 0);
+    }
+    if (employee) {
+      query += " AND CONCAT(Employees.firstName, ' ', Employees.lastName) LIKE ?";
+      queryParams.push(`%${employee}%`);
+    }
+    if (moon) {
+      query += " AND Moons.name LIKE ?";
+      queryParams.push(`%${moon}%`);
+    }
+    if (weather) {
+      query += " AND Trips.weather LIKE ?";
+      queryParams.push(`%${weather}%`);
+    }
+    if (lootItems) {
+      query += " AND LootItems.name LIKE ?";
+      queryParams.push(`%${lootItems}%`);
+    }
+    if (monsters) {
+      query += " AND Monsters.species LIKE ?";
+      queryParams.push(`%${monsters}%`);
+    }
+
+    // Add GROUP BY clause
+    query += `
+      GROUP BY 
+        Trips.tripID, 
+        Trips.date, 
+        Trips.quotaMet, 
+        employee,
+        moon_name,
+        Trips.weather
+    `;
+
+    // Add ORDER BY clause with validation
+    const allowedSortColumns = {
+      'tripID': 'Trips.tripID',
+      'date': 'Trips.date',
+      'quotaMet': 'Trips.quotaMet',
+      'employee': 'employee',
+      'moon': 'moon_name',
+      'weather': 'Trips.weather'
+    };
+
+    const validatedSortBy = allowedSortColumns[sortBy] || 'Trips.tripID';
+    const validatedSortOrder = sortOrder.toLowerCase() === 'desc' ? 'DESC' : 'ASC';
+    query += ` ORDER BY ${validatedSortBy} ${validatedSortOrder}`;
+
+    // Execute the query
+    const [rows] = await db.query(query, queryParams);
     res.status(200).json(rows);
   } catch (error) {
     console.error("Error fetching trips from the database:", error);

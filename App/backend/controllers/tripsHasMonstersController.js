@@ -1,9 +1,3 @@
-//Citation for the following tripsHasMonstersController.js file:
-//Date: 05/12/2024
-//Based on and adapted from the OSU CS340 React Starter App code provided:
-//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
-
-
 // Load db config
 const db = require("../database/config");
 // Load .env variables
@@ -28,36 +22,91 @@ const getTripsHasMonstersUpdate = async (req, res) => {
 };
 
 
-// Returns all rows of TripsHasMonsters in TripsHasMonsters for viewing on page
+// Returns filtered and sorted rows of TripsHasMonsters
 const getTripsHasMonsters = async (req, res) => {
   try {
-    // Select all rows from the "Monsters" table
-    const query = 
-    `SELECT TripsHasMonsters.tripMonsterID,
-    CONCAT(Trips.tripID, ': ', Moons.name, ', ', Trips.date) AS trip,
-    Monsters.species,
-    CASE TripsHasMonsters.killed
-      WHEN 1 THEN 'Yes'
-      WHEN 0 THEN 'No'
-    END AS killed
-    FROM TripsHasMonsters
-    LEFT JOIN Trips ON TripsHasMonsters.tripID = Trips.tripID 
-    INNER JOIN Moons ON Trips.moonID = Moons.moonID 
-    LEFT JOIN Monsters ON TripsHasMonsters.monsterID = Monsters.monsterID
-    GROUP BY TripsHasMonsters.tripMonsterID;`;
-    // Execute the query using the "db" object from the configuration file
-    const [rows] = await db.query(query);
+    const { 
+      sortBy = 'tripMonsterID',  // default sort column
+      sortOrder = 'asc',         // default sort order
+      trip,                      // filter by trip info
+      species,                   // filter by monster species
+      killed,                    // filter by killed status
+      moonName,                  // filter by moon name
+      date                       // filter by date
+    } = req.query;
 
-    // Logging rows to check if data is correct
-    console.log("Fetched rows:", rows);
+    // Start building the query with joins
+    let query = `
+      SELECT 
+        TripsHasMonsters.tripMonsterID,
+        CONCAT(Trips.tripID, ': ', Moons.name, ', ', Trips.date) AS trip,
+        Monsters.species,
+        CASE TripsHasMonsters.killed
+          WHEN 1 THEN 'Yes'
+          WHEN 0 THEN 'No'
+        END AS killed,
+        Trips.date AS raw_date,
+        Moons.name AS moon_name
+      FROM TripsHasMonsters
+      LEFT JOIN Trips ON TripsHasMonsters.tripID = Trips.tripID 
+      INNER JOIN Moons ON Trips.moonID = Moons.moonID 
+      LEFT JOIN Monsters ON TripsHasMonsters.monsterID = Monsters.monsterID
+      WHERE 1=1
+    `;
 
-    // Send back the rows to the client
+    const queryParams = [];
+
+    // Add filter conditions if they exist
+    if (trip) {
+      query += " AND CONCAT(Trips.tripID, ': ', Moons.name, ', ', Trips.date) LIKE ?";
+      queryParams.push(`%${trip}%`);
+    }
+    if (species) {
+      query += " AND Monsters.species LIKE ?";
+      queryParams.push(`%${species}%`);
+    }
+    if (killed !== undefined) {
+      query += " AND TripsHasMonsters.killed = ?";
+      queryParams.push(killed === 'Yes' ? 1 : 0);
+    }
+    if (moonName) {
+      query += " AND Moons.name LIKE ?";
+      queryParams.push(`%${moonName}%`);
+    }
+    if (date) {
+      query += " AND DATE(Trips.date) = ?";
+      queryParams.push(date);
+    }
+
+    // Validate sortBy to prevent SQL injection
+    const allowedSortColumns = {
+      'tripMonsterID': 'TripsHasMonsters.tripMonsterID',
+      'trip': 'trip',
+      'species': 'Monsters.species',
+      'killed': 'TripsHasMonsters.killed',
+      'date': 'Trips.date',
+      'moon_name': 'Moons.name'
+    };
+    
+    const validatedSortBy = allowedSortColumns[sortBy] || 'TripsHasMonsters.tripMonsterID';
+    const validatedSortOrder = sortOrder.toLowerCase() === 'desc' ? 'DESC' : 'ASC';
+
+    // Add group by and order by
+    query += `
+      GROUP BY 
+        TripsHasMonsters.tripMonsterID
+      ORDER BY ${validatedSortBy} ${validatedSortOrder}
+    `;
+
+    // Execute the query
+    const [rows] = await db.query(query, queryParams);
     res.status(200).json(rows);
   } catch (error) {
     console.error("Error fetching tripshasmonsters from the database:", error);
     res.status(500).json({ error: "Error fetching tripshasmonsters" });
   }
 };
+
 
 // Returns a single TripsHasMonsters by their unique ID
 const getTripsHasMonstersByID = async (req, res) => {
