@@ -17,7 +17,9 @@ import {
   Input,
   Select,
   HStack,
-  VStack
+  VStack,
+  Wrap,
+  WrapItem
 } from "@chakra-ui/react";
 
 const EmployeesTable = () => {
@@ -86,45 +88,57 @@ const EmployeesTable = () => {
 
       {/* Filter Controls */}
       <Box mb={4} p={4} borderWidth="1px" borderRadius="lg">
-        <HStack spacing={4} justify="center">
-          <Input
-            placeholder="Filter by First Name"
-            value={filters.firstName}
-            onChange={(e) => handleFilterChange('firstName', e.target.value)}
-            size="sm"
-            width="auto"
-          />
-          <Input
-            placeholder="Filter by Last Name"
-            value={filters.lastName}
-            onChange={(e) => handleFilterChange('lastName', e.target.value)}
-            size="sm"
-            width="auto"
-          />
-          <Select
-            placeholder="Filter by Rank"
-            value={filters.rank}
-            onChange={(e) => handleFilterChange('rank', e.target.value)}
-            size="sm"
-            width="auto"
-          >
-            <option value="Intern">Intern</option>
-            <option value="Part-Timer">Part-Timer</option>
-            <option value="Employee">Employee</option>
-            <option value="Leader">Leader</option>
-            <option value="Boss">Boss</option>
+        <Wrap spacing={{ base: 2, md: 4 }} justify="center">
+          <WrapItem>
+            <Input
+              placeholder="Filter by First Name"
+              value={filters.firstName}
+              onChange={(e) => handleFilterChange('firstName', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "auto" }}
+            />
+          </WrapItem>
+          <WrapItem>
+            <Input
+              placeholder="Filter by Last Name"
+              value={filters.lastName}
+              onChange={(e) => handleFilterChange('lastName', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "auto" }}
+            />
+          </WrapItem>
+          <WrapItem>
+            <Select
+              placeholder="Filter by Rank"
+              value={filters.rank}
+              onChange={(e) => handleFilterChange('rank', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "auto" }}
+            >
+              <option value="Intern">Intern</option>
+              <option value="Part-Timer">Part-Timer</option>
+              <option value="Employee">Employee</option>
+              <option value="Leader">Leader</option>
+              <option value="Boss">Boss</option>
             </Select>
-          <Select
-            placeholder="Filter by Status"
-            value={filters.status}
-            onChange={(e) => handleFilterChange('status', e.target.value)}
-            size="sm"
-            width="auto"
-          >
-            <option value="Alive">Alive</option>
-            <option value="Dead">Dead</option>
-          </Select>
-        </HStack>
+          </WrapItem>
+          <WrapItem>
+            <Select
+              placeholder="Filter by Status"
+              value={filters.status}
+              onChange={(e) => handleFilterChange('status', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "auto" }}
+            >
+              <option value="Alive">Alive</option>
+              <option value="Dead">Dead</option>
+            </Select>
+          </WrapItem>
+        </Wrap>
       </Box>
 
       {employees.length === 0 ? (
