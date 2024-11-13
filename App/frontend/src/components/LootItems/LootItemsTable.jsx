@@ -20,8 +20,12 @@ import {
   NumberInputField,
   NumberInputStepper,
   NumberIncrementStepper,
-  NumberDecrementStepper
+  NumberDecrementStepper,
+  Wrap,
+  WrapItem, 
+  Stack
 } from "@chakra-ui/react";
+import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 
 const LootItemsTable = () => {
   const [lootItems, setLootItems] = useState([]);
@@ -85,53 +89,65 @@ const LootItemsTable = () => {
         The table below displays all types of loot items discovered. Click the button above to add a new loot item. 
         To update or delete loot item, click the respective button in the same row as the loot item.
       </Text>
-
+  
       {/* Filter Controls */}
       <Box mb={4} p={4} borderWidth="1px" borderRadius="lg">
-        <HStack spacing={4} justify="center">
-          <Input
-            placeholder="Filter by Name"
-            value={filters.name}
-            onChange={(e) => handleFilterChange('name', e.target.value)}
-            size="sm"
-            width="auto"
-          />
-          <NumberInput
-            min={0}
-            size="sm"
-            width="auto"
-            value={filters.value}
-            onChange={(valueString) => handleFilterChange('value', valueString)}
-          >
-            <NumberInputField placeholder="Filter by Value" />
-            <NumberInputStepper>
-              <NumberIncrementStepper />
-              <NumberDecrementStepper />
-            </NumberInputStepper>
-          </NumberInput>
-          <NumberInput
-            min={0}
-            size="sm"
-            width="auto"
-            value={filters.weight}
-            onChange={(valueString) => handleFilterChange('weight', valueString)}
-          >
-            <NumberInputField placeholder="Filter by Weight" />
-            <NumberInputStepper>
-              <NumberIncrementStepper />
-              <NumberDecrementStepper />
-            </NumberInputStepper>
-          </NumberInput>
-          <Input
-            placeholder="Filter by Action"
-            value={filters.action}
-            onChange={(e) => handleFilterChange('action', e.target.value)}
-            size="sm"
-            width="auto"
-          />
-        </HStack>
+        <Wrap spacing={{ base: 2, md: 4 }} justify="center">
+          <WrapItem>
+            <Input
+              placeholder="Filter by Name"
+              value={filters.name}
+              onChange={(e) => handleFilterChange('name', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+            />
+          </WrapItem>
+          <WrapItem>
+            <NumberInput
+              min={0}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+              value={filters.value}
+              onChange={(valueString) => handleFilterChange('value', valueString)}
+            >
+              <NumberInputField placeholder="Filter by Value" />
+              <NumberInputStepper>
+                <NumberIncrementStepper />
+                <NumberDecrementStepper />
+              </NumberInputStepper>
+            </NumberInput>
+          </WrapItem>
+          <WrapItem>
+            <NumberInput
+              min={0}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+              value={filters.weight}
+              onChange={(valueString) => handleFilterChange('weight', valueString)}
+            >
+              <NumberInputField placeholder="Filter by Weight" />
+              <NumberInputStepper>
+                <NumberIncrementStepper />
+                <NumberDecrementStepper />
+              </NumberInputStepper>
+            </NumberInput>
+          </WrapItem>
+          <WrapItem>
+            <Input
+              placeholder="Filter by Action"
+              value={filters.action}
+              onChange={(e) => handleFilterChange('action', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+            />
+          </WrapItem>
+        </Wrap>
       </Box>
-
+  
       {lootItems.length === 0 ? (
         <Box as="header" py={5} px={10} textAlign="center">
           <Flex align="center" justify="center" direction="column">
@@ -157,10 +173,10 @@ const LootItemsTable = () => {
                     cursor="pointer"
                     _hover={{ bg: "gray.100" }}
                   >
-                    <HStack spacing={2}>
+                    <Stack direction="row" spacing={2}>
                       <span>{column.label}</span>
                       {getSortIcon(column.id)}
-                    </HStack>
+                    </Stack>
                   </Th>
                 ))}
                 <Th>Edit</Th>
