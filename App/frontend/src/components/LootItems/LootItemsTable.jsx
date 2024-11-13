@@ -25,7 +25,6 @@ import {
   WrapItem, 
   Stack
 } from "@chakra-ui/react";
-import { RiCreativeCommonsZeroFill } from "react-icons/ri";
 
 const LootItemsTable = () => {
   const [lootItems, setLootItems] = useState([]);
