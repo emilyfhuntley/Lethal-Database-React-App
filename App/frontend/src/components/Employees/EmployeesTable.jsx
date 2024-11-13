@@ -166,10 +166,10 @@ const EmployeesTable = () => {
                     cursor="pointer"
                     _hover={{ bg: "gray.100" }}
                   >
-                    <HStack spacing={2}>
+                    <Stack direction="row" spacing={2}>
                       <span>{column.label}</span>
                       {getSortIcon(column.id)}
-                    </HStack>
+                    </Stack>
                   </Th>
                 ))}
                 <Th>Edit</Th>
@@ -191,5 +191,6 @@ const EmployeesTable = () => {
     </Box>
   );
 };
+
 
 export default EmployeesTable;
