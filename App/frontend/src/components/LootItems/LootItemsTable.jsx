@@ -113,8 +113,14 @@ const LootItemsTable = () => {
             >
               <NumberInputField placeholder="Filter by Value" />
               <NumberInputStepper>
-                <NumberIncrementStepper />
-                <NumberDecrementStepper />
+                <NumberIncrementStepper       
+                  bg='#00ff00'
+                  _active={{ bg: '#00ff00' }}
+                  children='+'/>
+                <NumberDecrementStepper             
+                  bg='#00ff00'
+                  _active={{ bg: '#00ff00' }}
+                  children='-'/>
               </NumberInputStepper>
             </NumberInput>
           </WrapItem>
@@ -129,8 +135,14 @@ const LootItemsTable = () => {
             >
               <NumberInputField placeholder="Filter by Weight" />
               <NumberInputStepper>
-                <NumberIncrementStepper />
-                <NumberDecrementStepper />
+                <NumberIncrementStepper       
+                    bg='#00ff00'
+                    _active={{ bg: '#00ff00' }}
+                    children='+'/>
+                  <NumberDecrementStepper             
+                    bg='#00ff00'
+                    _active={{ bg: '#00ff00' }}
+                    children='-'/>
               </NumberInputStepper>
             </NumberInput>
           </WrapItem>
