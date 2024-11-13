@@ -7,8 +7,24 @@ const app = express();
 const PORT = process.env.PORT || 8500;
 const frontendUrl = process.env.FRONTEND_URL || "http://localhost:18924";
 
+// Allowed origins for CORS
+const allowedOrigins = [
+  frontendUrl,
+  'https://lethaldatabase.com',
+  'https://www.lethaldatabase.com'
+];
+
 app.use(cors({
-  origin: frontendUrl,
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like mobile apps or curl requests)
+    if (!origin) return callback(null, true);
+    
+    if (allowedOrigins.indexOf(origin) !== -1 || origin.match(/\.lethaldatabase\.com$/)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true
 }));
 
