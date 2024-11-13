@@ -17,7 +17,10 @@ import {
   Input,
   Select,
   HStack,
-  VStack
+  VStack,
+  Stack,
+  Wrap,
+  WrapItem
 } from "@chakra-ui/react";
 
 const MonstersTable = () => {
@@ -82,50 +85,62 @@ const MonstersTable = () => {
         The table below displays all encountered monsters. Click the button above to add a new monster. 
         To update or delete a monster, click the respective button in the same row as the monster.
       </Text>
-
+  
       {/* Filter Controls */}
       <Box mb={4} p={4} borderWidth="1px" borderRadius="lg">
-        <HStack spacing={4} justify="center">
-          <Input
-            placeholder="Filter by Species"
-            value={filters.species}
-            onChange={(e) => handleFilterChange('species', e.target.value)}
-            size="sm"
-            width="auto"
-          />
-          <Select
-            placeholder="Filter by Location"
-            value={filters.location}
-            onChange={(e) => handleFilterChange('location', e.target.value)}
-            size="sm"
-            width="auto"
-          >
-            <option value="Indoor">Indoor</option>
-            <option value="Outdoor">Outdoor</option>
-          </Select>
-          <Select
-            placeholder="Filter by Killable"
-            value={filters.killable}
-            onChange={(e) => handleFilterChange('killable', e.target.value)}
-            size="sm"
-            width="auto"
-          >
-            <option value="1">Yes</option>
-            <option value="0">No</option>
-          </Select>
-          <Select
-            placeholder="Filter by Hostile"
-            value={filters.hostile}
-            onChange={(e) => handleFilterChange('hostile', e.target.value)}
-            size="sm"
-            width="auto"
-          >
-            <option value="1">Yes</option>
-            <option value="0">No</option>
-          </Select>
-        </HStack>
+        <Wrap spacing={{ base: 2, md: 4 }} justify="center">
+          <WrapItem>
+            <Input
+              placeholder="Filter by Species"
+              value={filters.species}
+              onChange={(e) => handleFilterChange('species', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+            />
+          </WrapItem>
+          <WrapItem>
+            <Select
+              placeholder="Filter by Location"
+              value={filters.location}
+              onChange={(e) => handleFilterChange('location', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+            >
+              <option value="Indoor">Indoor</option>
+              <option value="Outdoor">Outdoor</option>
+            </Select>
+          </WrapItem>
+          <WrapItem>
+            <Select
+              placeholder="Filter by Killable"
+              value={filters.killable}
+              onChange={(e) => handleFilterChange('killable', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+            >
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </Select>
+          </WrapItem>
+          <WrapItem>
+            <Select
+              placeholder="Filter by Hostile"
+              value={filters.hostile}
+              onChange={(e) => handleFilterChange('hostile', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+            >
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </Select>
+          </WrapItem>
+        </Wrap>
       </Box>
-
+  
       {monsters.length === 0 ? (
         <Box as="header" py={5} px={10} textAlign="center">
           <Flex align="center" justify="center" direction="column">
@@ -151,10 +166,10 @@ const MonstersTable = () => {
                     cursor="pointer"
                     _hover={{ bg: "gray.100" }}
                   >
-                    <HStack spacing={2}>
+                    <Stack direction="row" spacing={2}>
                       <span>{column.label}</span>
                       {getSortIcon(column.id)}
-                    </HStack>
+                    </Stack>
                   </Th>
                 ))}
                 <Th>Edit</Th>

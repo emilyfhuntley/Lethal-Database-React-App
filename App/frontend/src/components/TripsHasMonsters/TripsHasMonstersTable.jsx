@@ -17,6 +17,9 @@ import {
   Input,
   Select,
   HStack,
+  Stack,
+  Wrap,
+  WrapItem
 } from "@chakra-ui/react";
 
 const TripsHasMonstersTable = () => {
@@ -83,51 +86,66 @@ const TripsHasMonstersTable = () => {
         The table below displays all encounters with monsters on recorded trips. 
         To create, update, or delete a monster encounter for a trip, please use the update button on the trips page.
       </Text>
-
+  
       {/* Filter Controls */}
       <Box mb={4} p={4} borderWidth="1px" borderRadius="lg">
-        <HStack spacing={4} justify="center" wrap="wrap">
-          <Input
-            placeholder="Filter by Trip Info"
-            value={filters.trip}
-            onChange={(e) => handleFilterChange('trip', e.target.value)}
-            size="sm"
-            width="auto"
-          />
-          <Input
-            placeholder="Filter by Moon"
-            value={filters.moonName}
-            onChange={(e) => handleFilterChange('moonName', e.target.value)}
-            size="sm"
-            width="auto"
-          />
-          <Input
-            type="date"
-            value={filters.date}
-            onChange={(e) => handleFilterChange('date', e.target.value)}
-            size="sm"
-            width="auto"
-          />
-          <Input
-            placeholder="Filter by Species"
-            value={filters.species}
-            onChange={(e) => handleFilterChange('species', e.target.value)}
-            size="sm"
-            width="auto"
-          />
-          <Select
-            placeholder="Filter by Killed Status"
-            value={filters.killed}
-            onChange={(e) => handleFilterChange('killed', e.target.value)}
-            size="sm"
-            width="auto"
-          >
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
-          </Select>
-        </HStack>
+        <Wrap spacing={{ base: 2, md: 4 }} justify="center">
+          <WrapItem>
+            <Input
+              placeholder="Filter by Trip Info"
+              value={filters.trip}
+              onChange={(e) => handleFilterChange('trip', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+            />
+          </WrapItem>
+          <WrapItem>
+            <Input
+              placeholder="Filter by Moon"
+              value={filters.moonName}
+              onChange={(e) => handleFilterChange('moonName', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+            />
+          </WrapItem>
+          <WrapItem>
+            <Input
+              type="date"
+              value={filters.date}
+              onChange={(e) => handleFilterChange('date', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+            />
+          </WrapItem>
+          <WrapItem>
+            <Input
+              placeholder="Filter by Species"
+              value={filters.species}
+              onChange={(e) => handleFilterChange('species', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+            />
+          </WrapItem>
+          <WrapItem>
+            <Select
+              placeholder="Filter by Killed Status"
+              value={filters.killed}
+              onChange={(e) => handleFilterChange('killed', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+            >
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </Select>
+          </WrapItem>
+        </Wrap>
       </Box>
-
+  
       {tripshasmonsters.length === 0 ? (
         <Box as="header" py={5} px={10} textAlign="center">
           <Flex align="center" justify="center" direction="column">
@@ -152,10 +170,10 @@ const TripsHasMonstersTable = () => {
                     cursor="pointer"
                     _hover={{ bg: "gray.100" }}
                   >
-                    <HStack spacing={2}>
+                    <Stack direction="row" spacing={2}>
                       <span>{column.label}</span>
                       {getSortIcon(column.id)}
-                    </HStack>
+                    </Stack>
                   </Th>
                 ))}
               </Tr>

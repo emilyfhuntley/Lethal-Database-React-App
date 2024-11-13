@@ -21,7 +21,10 @@ import {
   NumberInputField,
   NumberInputStepper,
   NumberIncrementStepper,
-  NumberDecrementStepper
+  NumberDecrementStepper,
+  Stack,
+  Wrap,
+  WrapItem
 } from "@chakra-ui/react";
 
 const MoonsTable = () => {
@@ -86,47 +89,56 @@ const MoonsTable = () => {
         To update or delete a moon, click the respective button in the same row as the moon. 
         Please note, a moon associated with a trip cannot be deleted!
       </Text>
-
+  
       {/* Filter Controls */}
       <Box mb={4} p={4} borderWidth="1px" borderRadius="lg">
-        <HStack spacing={4} justify="center">
-          <Input
-            placeholder="Filter by Name"
-            value={filters.name}
-            onChange={(e) => handleFilterChange('name', e.target.value)}
-            size="sm"
-            width="auto"
-          />
-          <NumberInput
-            min={0}
-            size="sm"
-            width="auto"
-            value={filters.visitCost}
-            onChange={(valueString) => handleFilterChange('visitCost', valueString)}
-          >
-            <NumberInputField placeholder="Filter by Visit Cost" />
-            <NumberInputStepper>
-              <NumberIncrementStepper />
-              <NumberDecrementStepper />
-            </NumberInputStepper>
-          </NumberInput>
-          <Select
-            placeholder="Filter by Risk Level"
-            value={filters.riskLevel}
-            onChange={(e) => handleFilterChange('riskLevel', e.target.value)}
-            size="sm"
-            width="auto"
-          >
-            <option value="S++">S++</option>
-            <option value="S+">S+</option>
-            <option value="A">A</option>
-            <option value="B">B</option>
-            <option value="C">C</option>
-            <option value="D">D</option>
-          </Select>
-        </HStack>
+        <Wrap spacing={{ base: 2, md: 4 }} justify="center">
+          <WrapItem>
+            <Input
+              placeholder="Filter by Name"
+              value={filters.name}
+              onChange={(e) => handleFilterChange('name', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+            />
+          </WrapItem>
+          <WrapItem>
+            <NumberInput
+              min={0}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+              value={filters.visitCost}
+              onChange={(valueString) => handleFilterChange('visitCost', valueString)}
+            >
+              <NumberInputField placeholder="Filter by Visit Cost" />
+              <NumberInputStepper>
+                <NumberIncrementStepper />
+                <NumberDecrementStepper />
+              </NumberInputStepper>
+            </NumberInput>
+          </WrapItem>
+          <WrapItem>
+            <Select
+              placeholder="Filter by Risk Level"
+              value={filters.riskLevel}
+              onChange={(e) => handleFilterChange('riskLevel', e.target.value)}
+              size="sm"
+              width={{ base: "full", md: "auto" }}
+              minW={{ base: "200px", md: "160px" }}
+            >
+              <option value="S++">S++</option>
+              <option value="S+">S+</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </Select>
+          </WrapItem>
+        </Wrap>
       </Box>
-
+  
       {moons.length === 0 ? (
         <Box as="header" py={5} px={10} textAlign="center">
           <Flex align="center" justify="center" direction="column">
@@ -151,10 +163,10 @@ const MoonsTable = () => {
                     cursor="pointer"
                     _hover={{ bg: "gray.100" }}
                   >
-                    <HStack spacing={2}>
+                    <Stack direction="row" spacing={2}>
                       <span>{column.label}</span>
                       {getSortIcon(column.id)}
-                    </HStack>
+                    </Stack>
                   </Th>
                 ))}
                 <Th>Edit</Th>
