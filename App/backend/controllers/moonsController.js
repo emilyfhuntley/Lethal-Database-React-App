@@ -31,7 +31,7 @@ const getMoons = async (req, res) => {
     }
     if (riskLevel) {
       query += " AND riskLevel = ?";
-      queryParams.push(parseInt(riskLevel));
+      queryParams.push(riskLevel);
     }
 
     // Validate sortBy to prevent SQL injection
