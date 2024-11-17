@@ -36,7 +36,7 @@ const getEmployees = async (req, res) => {
       queryParams.push(`%${lastName}%`);
     }
     if (rank) {
-      query += " AND rank = ?";
+      query += " AND `rank` = ?";
       queryParams.push(rank);
     }
     if (status !== undefined) {
@@ -45,7 +45,7 @@ const getEmployees = async (req, res) => {
     }
 
     // Validate sortBy to prevent SQL injection
-    const allowedSortColumns = ['employeeID', 'firstName', 'lastName', 'rank', 'status'];
+    const allowedSortColumns = ['employeeID', 'firstName', 'lastName', '`rank`', 'status'];
     const validatedSortBy = allowedSortColumns.includes(sortBy) ? sortBy : 'employeeID';
     
     // Validate sortOrder
