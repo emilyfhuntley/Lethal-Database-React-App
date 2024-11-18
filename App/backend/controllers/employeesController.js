@@ -95,7 +95,7 @@ const createEmployee = async (req, res) => {
     const statusMapped = statusMapping[status] || status;
  
     const query =
-      "INSERT INTO Employees (firstName, lastName, rank, status) VALUES (?, ?, ?, ?)";
+      "INSERT INTO Employees (firstName, lastName, \`rank\`, status) VALUES (?, ?, ?, ?)";
 
     const response = await db.query(query, [
       firstName,

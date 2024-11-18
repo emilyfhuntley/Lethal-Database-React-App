@@ -1,8 +1,3 @@
-//Citation for the following resetController.js file:
-//Date: 05/12/2024
-//Based on and adapted from the OSU CS340 React Starter App code provided:
-//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
-
 const db = require("../database/config");
 require("dotenv").config();
 
@@ -29,7 +24,7 @@ const resetDatabase = async (req, res) => {
         employeeID INT NOT NULL AUTO_INCREMENT,
         firstName VARCHAR(50) NOT NULL,
         lastName VARCHAR(50) NOT NULL,
-        rank VARCHAR(50) NOT NULL,
+        \`rank\` VARCHAR(50) NOT NULL,
         status TINYINT(1) NOT NULL,
         PRIMARY KEY (employeeID)
     )
@@ -113,7 +108,7 @@ const resetDatabase = async (req, res) => {
 
     // Insert sample data into Employees
     await db.query(`
-    INSERT INTO Employees (firstName, lastName, rank, status)
+    INSERT INTO Employees (firstName, lastName, \`rank\`, status)
     VALUES
     ('Sigurd', 'Davis', 'Boss', 1),
     ('Richard', 'Smith', 'Leader', 0),
