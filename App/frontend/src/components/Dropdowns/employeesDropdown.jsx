@@ -1,9 +1,3 @@
-//Citation for the following employeesDropdown file and function:
-//Date: 05/21/2024
-// fetchEmployees function and mapping method of response from fetchEmployees to dropdown list inspired from the OSU CS340 React Starter App code provided:
-//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
-
-
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Button, Box, FormControl, FormLabel, Input, Heading, Select, Text } from '@chakra-ui/react';

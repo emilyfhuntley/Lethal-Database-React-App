@@ -1,17 +1,3 @@
-//Citation for the following Navbar file and function:
-//Date: 05/12/2024
-//Based on and adapted from the OSU CS340 React Starter App code provided:
-//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
-
-// Citations for Chakra UI Configurations:
-// Date: 05/28/2024
-// Styling for Buttons was based on documentation provided on Chakra UI's website:
-// Source URL: https://v2.chakra-ui.com/docs/components/button/usage
-
-// Lethal Company Favicon and NavBar Icon picture for src="/lethal-company-steamdb.png" alt="Lethal Company Icon" - taken from the following:
-// Source URL: https://www.steamgriddb.com/icon/48097
-
-
 import { Link as RouterLink} from "react-router-dom";
 import { Box, Button, Flex, Heading, Image, Link as ChakraLink, Wrap, WrapItem} from "@chakra-ui/react";
 

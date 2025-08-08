@@ -1,35 +1,3 @@
-//Citation for the following UpdateTrip file and function:
-//Date: 05/12/2024
-//Based on and adapted from the OSU CS340 React Starter App code provided:
-//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
-
-// Date: 05/18/2024
-// Use of .map() and .filter() functions in this file were inspired and adapted from:
-// Source URL: https://medium.com/poka-techblog/simplify-your-javascript-use-map-reduce-and-filter-bd02c593cc2d 
-
-//Date: 05/17/2024
-// Implementation and handling of checkboxes was partially inspired by:  
-//Source URL: https://dev.to/collegewap/how-to-work-with-checkboxes-in-react-44bc
-//Source URL: https://www.freecodecamp.org/news/how-to-work-with-multiple-checkboxes-in-react/
-
-//Date: 05/17/2024
-// Removing previously checked items contained in state arrays for handleLootItemsSelect and handleMonstersSelect is inspired from:
-// Source URL: https://stackoverflow.com/a/61986943
-
-// Citations for Chakra UI Configurations:
-//Date: 05/28/2024
-// Styling for Buttons was based on documentation provided on Chakra UI's website:
-// Source URL: https://v2.chakra-ui.com/docs/components/button/usage
-
-// Styling for Forms based on documentation provided on Chakra UI's website:
-// Source URL: https://v2.chakra-ui.com/docs/components/form-control
-
-//Date: 05/30/2024
-// CSS Color Filter for Date Calendar Symbol
-//Source URL: https://stackoverflow.com/a/62162805
-
-
-
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";

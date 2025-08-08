@@ -36,32 +36,6 @@ summarized in fan-made wikis for
 
 Several pre-built, customizable [Chakra UI components](https://v2.chakra-ui.com/docs/components) were used in the frontend of this site. These components include, but are not limited to, tables, checkboxes, form controls, buttons, etc. Additionally, the method for updating placeholder text color was adapted from [this discussion on github](https://github.com/chakra-ui/chakra-ui/discussions/3110#discussioncomment-297903). 
 
-#### Other Miscellaneous Citations:
-- [Iterating over list of javascript
-  objects](https://www.geeksforgeeks.org/how-to-iterate-over-a-javascript-object/)
-- [React buttons](https://www.robinwieruch.de/react-button/), such as the
-  ResetButton
-- Use of .map() and .filter() functions in this file were inspired and adapted
-  from [this
-  writeup](https://medium.com/poka-techblog/simplify-your-javascript-use-map-reduce-and-filter-bd02c593cc2d)
-  by Etienne Talbot
-- Implementation and handling of checkboxes was partially inspired by
-  [Dev.to](https://dev.to/collegewap/how-to-work-with-checkboxes-in-react-44bc)
-  and
-  [freeCodeCamp](https://www.freecodecamp.org/news/how-to-work-with-multiple-checkboxes-in-react/)
-- Finding existing index of an item in the loot items array was inspired by 
-  [this example](https://stackoverflow.com/a/38364482)
-- Removing previously checked items contained in state arrays for
-  handleLootItemsSelect and handleMonstersSelect is inspired by [this
-  discussion](https://stackoverflow.com/questions/61986464/react-checkbox-if-checked-add-value-to-array/61986943#61986943)
-- [CSS Color Filter for Date Calendar Symbol](
-  https://stackoverflow.com/a/62162805)
-- Background and repeating linear gradient intended to mimic old-school
-  monitors, adapted from this [CSS Tricks post](https://css-tricks.com/old-timey-terminal-styling) written by Chris Coyier
-- Lethal Company Dancing Employee GIF on Home Page was taken from the following URL: https://tenor.com/view/lethal-company-lethal-company-dance-transparent-gif-1884502904526256121
-- Lethal Company Icon used for NavBar and Favicon for website was taken from the following URL: https://www.steamgriddb.com/icon/48097
-
-
 ## Project Description
 This project is based on the popular video game, Lethal Company. This project implements a relational database for a website that is able to perform CRUD operations on various entities contained within the database schema outlined below. The database will contain information on each employee and their completed trips, including the location visited, collected loot, and monsters encountered. On each trip an employee can collect an unlimited amount of loot (or none at all) and interact with an unlimited number of monsters (or none at all).
 The purpose of this website is for the company to be able to view data such as

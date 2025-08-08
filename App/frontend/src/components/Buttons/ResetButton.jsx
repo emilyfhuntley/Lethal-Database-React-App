@@ -1,8 +1,3 @@
-//Citation for the following function ResetButton:
-//Date: 05/18/2024
-//Adapted from:
-//Source URL: https://www.robinwieruch.de/react-button/
-
 import React, { useState } from 'react';
 import axios from 'axios';
 import { Button, Box, Text } from '@chakra-ui/react';

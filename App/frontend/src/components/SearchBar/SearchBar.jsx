@@ -1,13 +1,3 @@
-//Citation for the following function SearchBar:
-//Date: 05/16/2024
-// onChange handler copied and Adapted from:
-//Source URL: https://salehmubashar.com/blog/create-a-search-bar-in-react-js
-
-//Date: 05/26/2024
-// Styling for Search Bar adapted from:
-// https://v2.chakra-ui.com/docs/components/heading
-// https://v2.chakra-ui.com/docs/components/input
-
 import { React, useState } from "react";
 import { Box, Input, Heading } from "@chakra-ui/react";
 

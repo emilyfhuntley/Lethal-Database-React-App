@@ -1,28 +1,3 @@
-//Citation for the following CreateTrip file and function:
-//Date: 05/12/2024
-//Based on and adapted from the OSU CS340 React Starter App code provided:
-//Source URL: https://github.com/osu-cs340-ecampus/react-starter-app
-
-//Date: 05/18/2024
-// Code for finding existing index of an item in the loot items array was inspired by this example:
-//Source URL: https://stackoverflow.com/a/38364482
-
-//Date: 05/17/2024
-// Implementation and handling of checkboxes was partially inspired by:  
-//Source URL: https://dev.to/collegewap/how-to-work-with-checkboxes-in-react-44bc
-//Source URL: https://www.freecodecamp.org/news/how-to-work-with-multiple-checkboxes-in-react/
-
-//Date: 05/17/2024
-// Removing previously checked items contained in state arrays for handleLootItemsSelect and handleMonstersSelect is inspired from:
-// Source URL: https://stackoverflow.com/a/61986943
-
-//Date: 05/30/2024
-// CSS Color Filter for Date Calendar Symbol
-//Source URL: https://stackoverflow.com/a/62162805
-
-// Styling for Forms based on documentation provided on Chakra UI's website:
-// Source URL: https://v2.chakra-ui.com/docs/components/form-control
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -60,7 +35,7 @@ function CreateTrip() {
       monsters: formData.monsters
     };
 
-    console.log("Submitting new trip:", newTrip); // debugging statement, to be removed later
+    console.log("Submitting new trip:", newTrip); 
 
     try {
       const URL = import.meta.env.VITE_API_URL + "trips";
