@@ -57,7 +57,7 @@ To set up the backend .env file, navigate to the root of the Backend folder and
 create a .env file. Within the .env file, add the following lines of code and
 replace with your information:
 ```python
-DB_HOST="classmysql.engr.oregonstate.edu"   # replace with your host
+DB_HOST="database_host"   # replace with your host
 DB_USER="database_username"              	  # replace with your username
 DB_DATABASE="database_name"           	     # replace with your database name
 DB_PASSWORD="password"                      # replace with your password
